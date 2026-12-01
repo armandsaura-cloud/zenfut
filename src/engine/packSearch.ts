@@ -1,7 +1,7 @@
 import type { Player } from '../data/types';
 import { canPlay, computeChemistry, isHero, isIcon, MAX_TEAM_CHEM } from './chemistry';
 import { fitnessScore, makeRng, squadStrength, toFatalCards, winStats, type Bonus, type FatalCard, type FatalMode, type WinStats } from './fatal';
-import { shownScore, shownStats, slotValue, slotWeights, squadScore } from './optimizer';
+import { shownScore, shownStats, slotValue, slotWeights, squadScore } from './optimizerRivals';
 
 /**
  * Pack search: several cards of a squad were removed; find the best sets of cards that fill ALL the empty slots so the
