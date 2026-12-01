@@ -133,3 +133,19 @@ describe('missingCards in the sync document', () => {
     expect(body.length).toBeLessThan(MAX_BODY_BYTES);
   });
 });
+
+describe('parseSyncDoc lenient (what a client reads)', () => {
+  const raw = { version: 1, extra: true, items: { missingCards: { value: ['a'], updatedAt: 5, more: 1 }, futureKey: { value: 1, updatedAt: 9 } } };
+  it('ignores unknown keys and fields, keeps the known ones', () => {
+    const parsed = parseSyncDoc(raw, { lenient: true });
+    expect(parsed).toEqual({ ok: true, doc: { version: 1, items: { missingCards: { value: ['a'], updatedAt: 5 } } } });
+  });
+  it('the server side stays strict', () => {
+    expect(parseSyncDoc(raw)).toMatchObject({ ok: false });
+    expect(parseSyncDoc({ version: 1, items: { futureKey: { value: 1, updatedAt: 9 } } })).toMatchObject({ ok: false, reason: 'unknown_item:futureKey' });
+  });
+  it('still refuses a wrong version or a malformed known item', () => {
+    expect(parseSyncDoc({ version: 2, items: {} }, { lenient: true })).toMatchObject({ ok: false });
+    expect(parseSyncDoc({ version: 1, items: { missingCards: { value: 'x', updatedAt: 1 } } }, { lenient: true })).toMatchObject({ ok: false });
+  });
+});

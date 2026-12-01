@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   cleanUserData, initUserData, initialUserValue, mergeWithLocalStorage, restoreUserValue, saveUserValue,
   type UserDataBridge, type UserDataSnapshot,
@@ -60,6 +60,30 @@ describe('startup load and saving through the bridge', () => {
     expect(initialUserValue('evoChoices')).toBeUndefined();
     expect(restoreUserValue('evoChoices', () => ['from-parse'], () => ['from-storage'])).toEqual(['from-storage']);
     expect(() => saveUserValue('evoChoices', [])).not.toThrow();
+  });
+
+  it('never writes the localStorage copy into the file when load() fails or times out', async () => {
+    const save = vi.fn(() => Promise.resolve(true));
+    await initUserData({ load: () => Promise.reject(new Error('ipc')), save }, storage({ [K.ltmRatings]: '{"a":85}', [K.evoChoices]: '[]' }));
+    expect(save).not.toHaveBeenCalled();
+    expect(initialUserValue('ltmRatings')).toEqual({ a: 85 }); // still shown from localStorage
+
+    vi.useFakeTimers();
+    try {
+      const slow: UserDataBridge = { load: () => new Promise(() => undefined), save };
+      const starting = initUserData(slow, storage({ [K.ltmRatings]: '{"a":1}' }));
+      await vi.advanceTimersByTimeAsync(5000);
+      await starting;
+      expect(save).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('still migrates when load() succeeds and reports the file empty', async () => {
+    const save = vi.fn(() => Promise.resolve(true));
+    await initUserData({ load: () => Promise.resolve({}), save }, storage({ [K.ltmRatings]: '{"a":85}' }));
+    expect(save).toHaveBeenCalledWith({ ltmRatings: { a: 85 } });
   });
 
   it('a failing load falls back to localStorage', async () => {

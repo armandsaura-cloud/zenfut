@@ -50,8 +50,8 @@ export function withCacheEntry(cache: Record<string, unknown>, key: string, file
 }
 
 /**
- * Loads the cache once at startup, before the page reads it. With the desktop bridge: the file, or (when it has nothing
- * yet) the old localStorage cache, which is then written to the file. Never throws: no cache just means recomputing.
+ * Loads the cache once at startup, before the page reads it. With the desktop bridge: the file, or (only when load() succeeded and
+ * reported it empty; never after a timeout or error) the old localStorage cache, which is then written to the file. Never throws: no cache just means recomputing.
  */
 export async function initFatalCache(
   bridge: FatalCacheBridge | undefined = typeof window === 'undefined' ? undefined : window.zenfut?.fatalCache,
@@ -64,15 +64,19 @@ export async function initFatalCache(
     memory = readStorage(storage);
     return;
   }
+  let loaded: unknown;
   try {
-    const loaded = await Promise.race([
+    loaded = await Promise.race([
       bridge.load(),
       new Promise<never>((_, reject) => { setTimeout(() => reject(new Error('timeout')), LOAD_TIMEOUT_MS); }),
     ]);
-    memory = isRecord(loaded) ? loaded : {};
   } catch (err) {
+    // Slow disk or error: the file may hold good squads, so the old localStorage copy must NOT be written over it.
     console.error('No se pudieron leer las plantillas guardadas:', err);
+    return;
   }
+  if (!isRecord(loaded)) return; // not a valid answer either: same, nothing is migrated
+  memory = loaded;
   if (Object.keys(memory).length > 0) return;
   // First run with the file: take what earlier versions kept in localStorage.
   const legacy = readStorage(storage);

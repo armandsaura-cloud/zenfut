@@ -17,7 +17,7 @@ export type UserDataStamps = Partial<Record<UserDataKey, number>>;
 
 export interface UserDataBridge {
   load(): Promise<UserDataSnapshot & { updatedAt?: unknown }>;
-  save(partial: UserDataSnapshot & { updatedAt?: UserDataStamps }): Promise<unknown>;
+  save(partial: UserDataSnapshot & { updatedAt?: UserDataStamps; syncBase?: Partial<Record<UserDataKey, unknown>> }): Promise<unknown>;
 }
 
 /** The localStorage keys used by every earlier version (the file migrates from them). */
@@ -81,6 +81,8 @@ export function mergeWithLocalStorage(
 
 let snapshot: UserDataSnapshot = {};
 let stamps: UserDataStamps = {};
+/** The value each key had after the last successful cloud sync (see syncMerge.ts); a key without one merges as a union. */
+let syncBases: UserDataSnapshot = {};
 let activeBridge: UserDataBridge | null = null;
 
 /** Only the known keys with a finite, non-negative stamp. */
@@ -126,20 +128,31 @@ export async function initUserData(
   activeBridge = bridge ?? null;
   snapshot = {};
   stamps = {};
+  syncBases = {};
   if (!bridge) {
     stamps = readStorageStamps();
+    syncBases = readStorageBases();
     return;
   }
-  let fromFile: UserDataSnapshot & { updatedAt?: unknown } = {};
+  let fromFile: UserDataSnapshot & { updatedAt?: unknown; syncBase?: unknown } = {};
+  let fileRead = false;
   try {
     fromFile = await Promise.race([
       bridge.load(),
       new Promise<never>((_, reject) => { setTimeout(() => reject(new Error('timeout')), LOAD_TIMEOUT_MS); }),
     ]);
+    fileRead = true;
   } catch (err) {
     console.error('No se pudieron leer los datos guardados:', err);
   }
+  if (!fileRead) {
+    // The file could not be read (slow disk, timeout, error): it may well hold good data, so NOTHING is migrated from
+    // localStorage into it (that would overwrite it with an older copy). The pages just read the localStorage copy.
+    snapshot = mergeWithLocalStorage({}, storage).merged;
+    return;
+  }
   stamps = cleanStamps(fromFile.updatedAt);
+  syncBases = cleanUserData(fromFile.syncBase);
   const { merged, migrated } = mergeWithLocalStorage(fromFile, storage);
   snapshot = merged;
   if (migrated.length > 0) {
@@ -162,6 +175,35 @@ export function saveUserValue(key: UserDataKey, value: unknown): void {
 /* ---- what the cloud sync needs ---- */
 
 const STAMPS_STORAGE_KEY = `${BRAND.storagePrefix}.syncStamps`;
+const BASES_STORAGE_KEY = `${BRAND.storagePrefix}.syncBase`;
+
+function readStorageBases(): UserDataSnapshot {
+  try {
+    return cleanUserData(parseJson(window.localStorage.getItem(BASES_STORAGE_KEY)));
+  } catch {
+    return {};
+  }
+}
+
+/** The value `key` had after the last successful sync, or undefined when unknown. */
+export function userSyncBase(key: UserDataKey): unknown {
+  return syncBases[key];
+}
+
+/** Remembers (or, with undefined, forgets) the baseline of `key`: file via the main process, else localStorage. */
+export function setUserSyncBase(key: UserDataKey, value: unknown): void {
+  const rest = Object.fromEntries(Object.entries(syncBases).filter(([k]) => k !== key));
+  syncBases = value === undefined ? rest : { ...rest, [key]: value };
+  if (activeBridge) {
+    activeBridge.save({ syncBase: { [key]: value === undefined ? null : value } }).catch((err: unknown) => console.error('No se pudo guardar:', err));
+    return;
+  }
+  try {
+    window.localStorage.setItem(BASES_STORAGE_KEY, JSON.stringify(syncBases));
+  } catch {
+    // storage blocked: the baseline only lives for this session (the next merge is then a union)
+  }
+}
 
 function readStorageStamps(): UserDataStamps {
   try {
