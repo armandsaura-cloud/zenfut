@@ -270,16 +270,27 @@ export function simSide(cards: readonly FatalCard[]): SimSide {
   };
   return { att: drawable('att'), ctl: drawable('ctl'), def: drawable('def') };
 }
-const drawFrom = (pool: readonly FatalCard[], rng: () => number) => pool[Math.floor(rng() * pool.length)];
+const drawFrom = (pool: readonly FatalCard[], u: number) => pool[Math.floor(u * pool.length)];
 
-/** Fatal Sim between two prepared sides: control battle, the winner attacks and the loser defends; a full tie is void. */
+/**
+ * Fatal Sim between two prepared sides: control battle, the winner attacks and the loser defends; a full tie is void.
+ * Common random numbers: every combat consumes exactly 4 draws (my control, their control, the attacker, the defender)
+ * whatever its outcome, so two squads simulated with the same seed see the same draws in every combat. Drawing the
+ * attack/defence numbers only when the control duel is not void would shift every later draw by one combat for one
+ * squad and not for another (a tie depends on the squad), and the search would compare squads on different luck.
+ * The attacker number always picks from the attacking side and the defender number from the defending side.
+ */
 export function simulateSimSides(me: SimSide, opp: SimSide, rng: () => number): MatchScore {
   const score = { me: 0, opp: 0 };
   for (let k = 0; k < SIM_POSSESSIONS; k++) {
-    const control = duel(drawFrom(me.ctl, rng), 'ctl', drawFrom(opp.ctl, rng), 'ctl');
+    const uMyCtl = rng();
+    const uOppCtl = rng();
+    const uAtk = rng();
+    const uDef = rng();
+    const control = duel(drawFrom(me.ctl, uMyCtl), 'ctl', drawFrom(opp.ctl, uOppCtl), 'ctl');
     if (control === 0) continue;
     const [atk, dfn] = control > 0 ? [me, opp] : [opp, me];
-    const goal = duel(drawFrom(atk.att, rng), 'att', drawFrom(dfn.def, rng), 'def') > 0;
+    const goal = duel(drawFrom(atk.att, uAtk), 'att', drawFrom(dfn.def, uDef), 'def') > 0;
     if (goal && control > 0) score.me += 1;
     else if (goal) score.opp += 1;
   }

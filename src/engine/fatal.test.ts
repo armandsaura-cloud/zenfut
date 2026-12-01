@@ -6,7 +6,7 @@ import type { Formation, Player } from '../data/types';
 import { canPlay, computeChemistry } from './chemistry';
 import {
   boostFor, duel, finalDuel, makeRng, meetsTeamBonus, myClubPeak, myClubScore, MYCLUB_DUELS, playOut, simRoles, simStatWeights, simulateMyClub, simulateSim,
-  teamBoost, teamCount, toFatalCards, winStats, type FatalCard, type TeamBonus,
+  SIM_POSSESSIONS, teamBoost, teamCount, toFatalCards, winStats, type FatalCard, type TeamBonus,
 } from './fatal';
 import { distinctCount, isSpecialCard } from './sbcConditions';
 import { bestForSlot, buildPool, generate, placeLocked, sampleOpponents } from './optimizer';
@@ -217,6 +217,21 @@ describe('Sim simulator', () => {
     const weak = squadOn(slots442, () => [99, 10, 99]);
     const strong = squadOn(slots442, () => [60, 90, 60]);
     for (let seed = 1; seed < 20; seed++) expect(simulateSim(weak, strong, makeRng(seed)).me).toBe(0);
+  });
+
+  it('common random numbers: every match uses the same number of draws, void combats included', () => {
+    // Counts the draws of one match; a squad whose control duels tie must not shift the draws of the next combats.
+    const drawsOf = (me: readonly FatalCard[], opp: readonly FatalCard[]) => {
+      const rng = makeRng(11);
+      let n = 0;
+      simulateSim(me, opp, () => { n += 1; return rng(); });
+      return n;
+    };
+    const side = squadOn(slots442, () => [80, 80, 80]);
+    const other = squadOn(slots442, () => [70, 90, 60]);
+    expect(drawsOf(side, side)).toBe(4 * SIM_POSSESSIONS); // every combat void
+    expect(drawsOf(side, other)).toBe(4 * SIM_POSSESSIONS); // no combat void
+    // So two squads measured with one seed (winStats) see the same draws in every combat of every match.
   });
 
   it('a combat tied in everything is void (no attack, no defence): two identical sides always draw 0-0', () => {

@@ -11,8 +11,11 @@ import { betterOf, resultScore } from './squadRank';
  * in a Web Worker. A file is only used when its key matches the data it was computed from.
  */
 
-/** Bump when the optimizer changes its results, so old files are recomputed. */
-export const FATAL_SQUADS_VERSION = 7;
+/**
+ * Bump when the optimizer changes its results, so old files are recomputed (the Best files check it too).
+ * 8: Fatal Sim keeps its common random numbers across void combats (every combat consumes 4 draws).
+ */
+export const FATAL_SQUADS_VERSION = 8;
 const SEED = 27;
 export const FATAL_MODES: readonly FatalMode[] = ['sim', 'myclub'];
 /** Fatal My Club plantillas with a rating cap allow at most 5 icons (the uncapped one has no limit). */
