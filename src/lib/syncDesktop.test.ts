@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { generateSyncCode } from './syncDoc';
-import { webTransport } from './syncRuntime';
+import { desktopTransport, webTransport } from './syncRuntime';
 import { SyncError } from './cloudSync';
 import { applyRemoteUserValue, currentUserValue, initUserData, saveUserValue, setLocalChangeObserver, setUserValueStamp, subscribeUserValue, userValueStamp } from './userData';
 import { BRAND } from '../brand';
@@ -16,6 +16,7 @@ interface Store {
   update(partial: unknown): string[];
   flush(): boolean;
   getSyncCode(): string | null;
+  get(): Record<string, unknown>;
   file: string;
 }
 interface Client { get(): Promise<Record<string, unknown>>; put(doc: unknown): Promise<Record<string, unknown>> }
@@ -65,6 +66,52 @@ describe('desktop user-data file with sync fields', () => {
     expect(s.getSyncCode()).toBeNull();
     s.flush();
     expect(JSON.parse(readFileSync(s.file, 'utf8'))).not.toHaveProperty('syncCode');
+  });
+});
+
+describe('desktop clock: server time from the Date header', () => {
+  const DATE = 'Tue, 01 Dec 2026 10:00:00 GMT';
+  const withDate = (status: number, body: string, date: string | null) => () => Promise.resolve({
+    status, ok: status < 400, text: () => Promise.resolve(body), headers: new Headers(date ? { date } : {}),
+  });
+  const client = (fetchImpl: unknown) => createCloudSyncClient({ getCode: () => code, fetchImpl, baseUrl: SITE });
+
+  it('returns the server time on successful and on rejected answers', async () => {
+    const ok = await client(withDate(200, '{"version":1,"items":{}}', DATE)).get();
+    expect(ok).toMatchObject({ ok: true, serverTime: Date.parse(DATE) });
+    const rejected = await client(withDate(400, '{"error":"future_timestamp:ltmRatings"}', DATE)).put({});
+    expect(rejected).toMatchObject({ ok: false, kind: 'rejected', message: 'future_timestamp:ltmRatings', serverTime: Date.parse(DATE) });
+  });
+
+  it('has no serverTime without a (valid) header', async () => {
+    expect(await client(withDate(200, '{"version":1,"items":{}}', null)).get()).not.toHaveProperty('serverTime');
+    expect(await client(withDate(200, '{"version":1,"items":{}}', 'garbage')).get()).not.toHaveProperty('serverTime');
+  });
+
+  it('the page transport exposes the time of the latest answer', async () => {
+    let next: { ok: true; doc: unknown; serverTime?: number } = { ok: true, doc: {}, serverTime: 1234 };
+    const transport = desktopTransport({ getCode: () => Promise.resolve(code), setCode: () => Promise.resolve(), request: () => Promise.resolve(next) });
+    await transport.get(code);
+    expect(transport.serverTime?.()).toBe(1234);
+    next = { ok: true, doc: {} };
+    await transport.get(code);
+    expect(transport.serverTime?.()).toBeNull();
+  });
+});
+
+describe('desktop user-data file: sync baseline', () => {
+  it('keeps the baseline per key, null forgets it, junk is dropped, and it survives a restart', () => {
+    const s = make();
+    s.update({ missingCards: ['a'], syncBase: { missingCards: ['a'], ltmRatings: { x: 1 }, evoChoices: 'junk', other: [1] } });
+    expect(s.load().syncBase).toEqual({ missingCards: ['a'], ltmRatings: { x: 1 } });
+    s.update({ syncBase: { missingCards: null } });
+    expect(s.get().syncBase).toEqual({ ltmRatings: { x: 1 } });
+    s.flush();
+    expect(make().load()).toMatchObject({ syncBase: { ltmRatings: { x: 1 } } });
+    s.update({ syncBase: { ltmRatings: null } });
+    expect(s.get()).not.toHaveProperty('syncBase');
+    s.flush();
+    expect(JSON.parse(readFileSync(s.file, 'utf8'))).not.toHaveProperty('syncBase');
   });
 });
 

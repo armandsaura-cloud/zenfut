@@ -5,7 +5,7 @@ import {
 import { codeFromHash, normalizeSyncCode, type SyncDoc, type SyncKey } from './syncDoc';
 import { IS_WEB } from './platform';
 import {
-  applyRemoteUserValue, currentUserValue, setLocalChangeObserver, setUserValueStamp, userValueStamp,
+  applyRemoteUserValue, currentUserValue, setLocalChangeObserver, setUserSyncBase, setUserValueStamp, userSyncBase, userValueStamp,
 } from './userData';
 import { BRAND } from '../brand';
 
@@ -16,7 +16,10 @@ import { BRAND } from '../brand';
  * A device WITHOUT a code never calls /api/sync (the engine does nothing until it has one).
  */
 
-export type SyncReply = { ok: true; doc: unknown } | { ok: false; kind: SyncErrorKind; message: string };
+/** `serverTime` = the server's clock (ms) from the `Date` header of the answer, when it had one. */
+export type SyncReply =
+  | { ok: true; doc: unknown; serverTime?: number | null }
+  | { ok: false; kind: SyncErrorKind; message: string; serverTime?: number | null };
 export interface SyncBridge {
   getCode(): Promise<string | null>;
   setCode(code: string | null): Promise<void>;
@@ -71,13 +74,16 @@ export function webTransport(fetchImpl: typeof fetch = (...args) => fetch(...arg
 
 /** Desktop: the main process makes the calls (it knows the code too). */
 export function desktopTransport(bridge: SyncBridge): SyncTransport {
+  let serverTime: number | null = null;
   const unwrap = (reply: SyncReply): unknown => {
+    serverTime = typeof reply.serverTime === 'number' && Number.isFinite(reply.serverTime) ? reply.serverTime : null;
     if (reply.ok) return reply.doc;
     throw new SyncError(reply.kind, reply.message);
   };
   return {
     get: async () => unwrap(await bridge.request('GET')),
     put: async (_code, doc) => unwrap(await bridge.request('PUT', doc)),
+    serverTime: () => serverTime,
   };
 }
 
@@ -150,7 +156,10 @@ export function startCloudSync(): CloudSync | null {
   if (!IS_WEB && !bridge) return null;
   if (IS_WEB) importCodeFromLocation();
   const sync = createCloudSync({
-    store: { read: currentUserValue, stamp: userValueStamp, setStamp: setUserValueStamp, apply: applyRemoteUserValue },
+    store: {
+      read: currentUserValue, stamp: userValueStamp, setStamp: setUserValueStamp, apply: applyRemoteUserValue,
+      base: userSyncBase, setBase: setUserSyncBase,
+    },
     codes: bridge ? desktopCodes(bridge) : webCodes(),
     transport: bridge ? desktopTransport(bridge) : webTransport(),
   });

@@ -44,18 +44,27 @@ export const isSyncKey = (key: string): key is SyncKey => (SYNC_KEYS as readonly
 export interface ParseOptions {
   /** Server clock (ms): timestamps ahead of it by more than MAX_CLOCK_SKEW_MS are refused. Omit to skip that check. */
   now?: number;
+  /**
+   * Reading what the server sent (clients only): unknown top-level fields, unknown item keys and unknown fields inside an
+   * item are IGNORED, so an older client keeps working when a newer one has stored something it does not know. The
+   * server itself stays strict (default) when it validates what a device sends.
+   */
+  lenient?: boolean;
 }
 export type ParseResult = { ok: true; doc: SyncDoc } | { ok: false; reason: string };
 
 /** Strict validation: any unknown field, wrong type or out-of-range timestamp is refused (never silently dropped). */
-export function parseSyncDoc(raw: unknown, { now }: ParseOptions = {}): ParseResult {
-  if (!isPlainObject(raw) || !hasOnlyKeys(raw, ['version', 'items'])) return { ok: false, reason: 'bad_document' };
+export function parseSyncDoc(raw: unknown, { now, lenient = false }: ParseOptions = {}): ParseResult {
+  if (!isPlainObject(raw) || (!lenient && !hasOnlyKeys(raw, ['version', 'items']))) return { ok: false, reason: 'bad_document' };
   if (raw.version !== SYNC_VERSION) return { ok: false, reason: 'bad_version' };
   if (!isPlainObject(raw.items)) return { ok: false, reason: 'bad_items' };
   const items: SyncItems = {};
   for (const [key, item] of Object.entries(raw.items)) {
-    if (!isSyncKey(key)) return { ok: false, reason: `unknown_item:${key}` };
-    if (!isPlainObject(item) || !hasOnlyKeys(item, ['value', 'updatedAt']) || !('value' in item)) return { ok: false, reason: `bad_item:${key}` };
+    if (!isSyncKey(key)) {
+      if (lenient) continue;
+      return { ok: false, reason: `unknown_item:${key}` };
+    }
+    if (!isPlainObject(item) || (!lenient && !hasOnlyKeys(item, ['value', 'updatedAt'])) || !('value' in item)) return { ok: false, reason: `bad_item:${key}` };
     const at = item.updatedAt;
     if (!isFiniteNumber(at) || !Number.isInteger(at) || at < 0 || at > Number.MAX_SAFE_INTEGER) return { ok: false, reason: `bad_timestamp:${key}` };
     if (now !== undefined && at > now + MAX_CLOCK_SKEW_MS) return { ok: false, reason: `future_timestamp:${key}` };

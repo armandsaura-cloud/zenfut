@@ -38,19 +38,35 @@ function createCloudSyncClient({ getCode, fetchImpl = globalThis.fetch, baseUrl 
     } catch (err) {
       return { ok: false, kind: 'network', message: err instanceof Error ? err.message : String(err) };
     }
-    if (res.status === 401) return { ok: false, kind: 'auth', message: 'unauthorized' };
-    if (res.status === 400 || res.status === 413) return { ok: false, kind: 'rejected', message: errorName(text) };
-    if (!res.ok) return { ok: false, kind: 'server', message: `HTTP ${res.status}` };
+    const known = serverTimeOf(res);
+    const serverTime = known === null ? {} : { serverTime: known };
+    if (res.status === 401) return { ok: false, kind: 'auth', message: 'unauthorized', ...serverTime };
+    if (res.status === 400 || res.status === 413) return { ok: false, kind: 'rejected', message: errorName(text), ...serverTime };
+    if (!res.ok) return { ok: false, kind: 'server', message: `HTTP ${res.status}`, ...serverTime };
     if (text.length > MAX_RESPONSE_BYTES) return { ok: false, kind: 'server', message: 'respuesta demasiado grande' };
     try {
       const parsed = JSON.parse(text);
       if (!isPlainObject(parsed) || !isPlainObject(parsed.items)) throw new Error('shape');
-      return { ok: true, doc: parsed };
+      return { ok: true, doc: parsed, ...serverTime };
     } catch {
       return { ok: false, kind: 'server', message: 'respuesta no válida' };
     }
   }
   return { get: () => request('GET'), put: (doc) => request('PUT', doc) };
+}
+
+/**
+ * The server's clock (ms) from the `Date` header of the answer, or null. The page uses it to stamp changes with the
+ * server's time, so a wrong clock on this PC cannot make the server refuse the writes (`future_timestamp`).
+ */
+function serverTimeOf(res) {
+  try {
+    const header = res.headers?.get?.('date');
+    const at = header ? Date.parse(header) : NaN;
+    return Number.isFinite(at) ? at : null;
+  } catch {
+    return null;
+  }
 }
 
 function errorName(text) {

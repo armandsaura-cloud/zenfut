@@ -69,6 +69,31 @@ describe('fatal squads cache on the desktop (bridge)', () => {
     expect(bridge.save).not.toHaveBeenCalled();
   });
 
+  it('never migrates localStorage over the file when load() fails or times out (slow disk)', async () => {
+    const legacy = JSON.stringify({ stale: file(1) });
+    const failing = { load: vi.fn(() => Promise.reject(new Error('ipc'))), save: vi.fn(() => Promise.resolve(true)) };
+    await initFatalCache(failing, fakeStorage({ [FATAL_CACHE_STORAGE_KEY]: legacy }));
+    expect(failing.save).not.toHaveBeenCalled();
+    expect(readFatalCache()).toEqual({});
+
+    vi.useFakeTimers();
+    try {
+      const slow = { load: vi.fn(() => new Promise<Record<string, unknown>>(() => undefined)), save: vi.fn(() => Promise.resolve(true)) };
+      const starting = initFatalCache(slow, fakeStorage({ [FATAL_CACHE_STORAGE_KEY]: legacy }));
+      await vi.advanceTimersByTimeAsync(5000);
+      await starting;
+      expect(slow.save).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not migrate either when load() answers something that is not a cache', async () => {
+    const bridge = { load: vi.fn(() => Promise.resolve(null as unknown as Record<string, unknown>)), save: vi.fn(() => Promise.resolve(true)) };
+    await initFatalCache(bridge, fakeStorage({ [FATAL_CACHE_STORAGE_KEY]: JSON.stringify({ a: file(1) }) }));
+    expect(bridge.save).not.toHaveBeenCalled();
+  });
+
   it('starts empty (and keeps working) when the bridge fails', async () => {
     const bridge: FatalCacheBridge = { load: async () => { throw new Error('boom'); }, save: async () => { throw new Error('boom'); } };
     await initFatalCache(bridge, fakeStorage());

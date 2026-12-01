@@ -53,6 +53,19 @@ function sanitizeStamps(value) {
   return out;
 }
 
+/**
+ * Cloud sync baseline: the value each key had after the last successful sync (the page merges with it to know what was
+ * removed since). `null` = forget it (only accepted in an update, never stored).
+ */
+function sanitizeBase(value) {
+  if (!isPlainObject(value)) return {};
+  const out = {};
+  for (const key of KEYS) {
+    if (Object.hasOwn(value, key) && (value[key] === null || SHAPES[key](value[key]))) out[key] = value[key];
+  }
+  return out;
+}
+
 /** The known keys of `value` with a well-shaped value (a fresh object); anything else is dropped. */
 function sanitize(value) {
   if (!isPlainObject(value)) return {};
@@ -62,6 +75,8 @@ function sanitize(value) {
   }
   const stamps = sanitizeStamps(value.updatedAt);
   if (Object.keys(stamps).length > 0) out.updatedAt = stamps;
+  const base = sanitizeBase(value.syncBase);
+  if (Object.keys(base).length > 0) out.syncBase = base;
   if (typeof value.syncCode === 'string' && SYNC_CODE_RE.test(value.syncCode)) out.syncCode = value.syncCode;
   return out;
 }
@@ -144,6 +159,16 @@ function serialize(data, crypto = NO_CRYPTO) {
     out.syncCodeEnc = keptEnc;
   }
   return JSON.stringify(out);
+}
+
+/** `syncBase` after an update: per key, a value replaces the old one and null removes it (an empty result is left out). */
+function mergedBase(previous, update) {
+  const next = { ...previous };
+  for (const [key, value] of Object.entries(update)) {
+    if (value === null) delete next[key];
+    else next[key] = value;
+  }
+  return Object.keys(next).length > 0 ? { syncBase: next } : {};
 }
 
 /**
@@ -252,6 +277,11 @@ function createUserDataStore({
       ...(accepted.updatedAt ? { updatedAt: { ...rest.updatedAt, ...accepted.updatedAt } } : {}),
       ...(nextCode ? { syncCode: nextCode } : {}),
     };
+    if (accepted.syncBase) {
+      const next = mergedBase(rest.syncBase, accepted.syncBase);
+      if (next.syncBase) data.syncBase = next.syncBase;
+      else delete data.syncBase;
+    }
     dirty = true;
     if (timer === null) {
       timer = setTimer(() => {
