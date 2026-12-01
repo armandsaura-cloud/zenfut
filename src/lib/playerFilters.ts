@@ -49,9 +49,16 @@ export interface IndexedPlayer {
   origin: Origin;
 }
 
-/** Lowercase + strip diacritics, so "modric" finds the accented name. */
+/** Lowercase letters that NFD cannot decompose into base + mark, folded to their usual ASCII spelling. */
+const LETTER_FOLDS: Readonly<Record<string, string>> = {
+  'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th', 'ı': 'i', 'ħ': 'h', 'ŧ': 't',
+};
+const FOLD_RE = new RegExp(`[${Object.keys(LETTER_FOLDS).join('')}]`, 'g');
+
+/** Lowercase + strip diacritics + fold special letters, so "modric" / "odegaard" find "Modrić" / "Ødegaard". */
 export function normalizeText(s: string): string {
-  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(FOLD_RE, (ch) => LETTER_FOLDS[ch] ?? ch).trim();
 }
 
 export function buildIndex(players: Player[], lookups: Lookups): IndexedPlayer[] {

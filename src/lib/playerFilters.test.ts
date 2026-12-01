@@ -51,6 +51,19 @@ describe('text search', () => {
     expect(hits.length).toBeGreaterThan(0);
     expect(hits.every((e) => e.search.includes('modric'))).toBe(true);
   });
+
+  it('folds letters that NFD cannot decompose', () => {
+    expect(normalizeText('Ødegaard')).toBe('odegaard');
+    expect(normalizeText('Højlund')).toBe('hojlund');
+    expect(normalizeText('Sørloth')).toBe('sorloth');
+    expect(normalizeText('Æ æ ß Ł ł Đ đ Þ þ ı Œ œ ð')).toBe('ae ae ss l l d d th th i oe oe d');
+  });
+
+  it('finds a player typed without the special letter', () => {
+    const p = { ...players[0], name: 'Martin Ødegaard' };
+    const hits = filterPlayers(buildIndex([p], lookups), f({ query: 'odegaard' }));
+    expect(hits).toHaveLength(1);
+  });
 });
 
 describe('ranges', () => {
