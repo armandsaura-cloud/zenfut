@@ -7,17 +7,16 @@ const { createNodeSpawn, nodePoolSize } = require('./fatalSpawn.cjs');
 const { createFatalPrecompute } = require('./fatalPrecompute.cjs');
 const { createBestPrecompute } = require('./bestPrecompute.cjs');
 const { createSquadsUploader } = require('./squadsUpload.cjs');
-const { readBodyCapped, isPngWithinLimit, MAX_IMAGE_BYTES, MAX_JSON_BYTES, MAX_PNG_SIDE } = require('./netLimits.cjs');
+const { isPngWithinLimit, MAX_PNG_SIDE } = require('./netLimits.cjs');
 const { createUpdateLog } = require('./updateLog.cjs');
-const { writeAtomic } = require('./atomicWrite.cjs');
-const { HttpError, withRetry } = require('./netRetry.cjs');
+const { createHttpIO } = require('./httpIO.cjs');
+const { createFsStore, inside } = require('./storeFs.cjs');
 
 /**
  * Daily data update, main-process side: disk, network and PNG decoding for the updater core
  * (src/updater, bundled into dist/updater.cjs by `npm run build:updater`).
  * Downloads go to <userData>/updates; the installed data is never touched.
  */
-const TIMEOUT_MS = 30_000;
 /** The Fatal squads take ~1.5 min; a stuck worker is stopped long before the next scheduled run. */
 const FATAL_TIMEOUT_MS = 45 * 60_000; // the 1.14 generator (changes of 1-5 cards) takes ~15 min for the 14 squads
 /** The Best squads use a bigger pool and may repeat searches (one card per evo): much longer than the default squads. */
@@ -62,12 +61,6 @@ function runFatalWorker(job, { personal = false, best = false, onEntry } = {}) {
 const computeFatalSquads = (job) => runFatalWorker(job);
 const storeRoot = () => path.join(app.getPath('userData'), 'updates');
 
-/** Absolute path of `rel` inside `base`, or null when it would leave it. */
-function inside(base, rel) {
-  const file = path.normalize(path.join(base, rel));
-  return file.startsWith(base + path.sep) ? file : null;
-}
-
 /** BGRA bitmap (Windows) → RGBA. */
 function toRgba(bgra) {
   const rgba = new Uint8Array(bgra.length);
@@ -81,42 +74,10 @@ function toRgba(bgra) {
 }
 
 function createIO(resourceRoot) {
-  const store = storeRoot();
-  const storeFile = (rel) => {
-    const file = inside(store, rel);
-    if (!file) throw new Error(`ruta no válida: ${rel}`);
-    return file;
-  };
   // Only https on the image CDN and Firestore, and a redirect is an error: it could otherwise leave that list.
-  // The timeout starts with each request (each retry gets its own), not when the download was queued.
-  const get = (url) => {
-    core().assertAllowedUrl(url);
-    return net.fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'User-Agent': USER_AGENT }, redirect: 'error' });
-  };
-  // A network error, a timeout, 429 or 5xx is tried again (netRetry.cjs); any other HTTP error is final.
-  const getChecked = async (url, read) => {
-    core().assertAllowedUrl(url);
-    return withRetry(async () => {
-      const res = await get(url);
-      if (!res.ok) {
-        await res.body?.cancel().catch(() => undefined);
-        throw new HttpError(res.status);
-      }
-      return read(res);
-    });
-  };
+  const http = createHttpIO({ fetchImpl: (url, init) => net.fetch(url, init), assertAllowedUrl: (url) => core().assertAllowedUrl(url), userAgent: USER_AGENT });
   return {
-    async getJson(url) {
-      return JSON.parse(Buffer.from(await getChecked(url, (res) => readBodyCapped(res, MAX_JSON_BYTES))).toString('utf-8'));
-    },
-    async getBytes(url) {
-      // A missing, unreachable, forbidden or oversized image is retried on the next run; it never stops the update.
-      try {
-        return await getChecked(url, (res) => readBodyCapped(res, MAX_IMAGE_BYTES));
-      } catch {
-        return null;
-      }
-    },
+    ...http,
     decodePng(bytes) {
       // The size is read from the PNG header first: a huge picture is never decoded nor turned into a bitmap.
       if (!isPngWithinLimit(bytes, MAX_PNG_SIDE)) return null;
@@ -130,27 +91,7 @@ function createIO(resourceRoot) {
       readJson: async (file) => JSON.parse(await fsp.readFile(path.join(resourceRoot, 'data', file), 'utf-8')),
       hasAsset: (rel) => fs.existsSync(path.join(resourceRoot, 'assets', rel)),
     },
-    store: {
-      async readJson(rel) {
-        // Missing (or damaged: the next run rewrites it) means "not there yet".
-        try {
-          return JSON.parse(await fsp.readFile(storeFile(rel), 'utf-8'));
-        } catch {
-          return null;
-        }
-      },
-      writeJson: (rel, data) => writeAtomic(storeFile(rel), JSON.stringify(data)),
-      writeBytes: (rel, bytes) => writeAtomic(storeFile(rel), bytes),
-      has: (rel) => fs.existsSync(storeFile(rel)),
-      async listDirs(rel) {
-        try {
-          return (await fsp.readdir(storeFile(rel), { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name);
-        } catch {
-          return [];
-        }
-      },
-      removeDir: (rel) => fsp.rm(storeFile(rel), { recursive: true, force: true }),
-    },
+    store: createFsStore(storeRoot()),
     now: () => new Date(),
     computeFatalSquads,
   };

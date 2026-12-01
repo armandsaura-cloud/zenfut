@@ -38,7 +38,9 @@ export interface SolveOptions { seed?: number; iterations?: number; onProgress?:
 const MAX_SOLUTIONS = 3;
 /** Cost units added to the alternative's energy per player (baseId) it shares with the squads already chosen. */
 const SHARED_PLAYER_COST = 400;
-const DEFAULT_ITERATIONS = 36_000;
+export const DEFAULT_ITERATIONS = 36_000;
+/** Seed of every search when the caller gives none (the app never does): the solver is deterministic. */
+export const DEFAULT_SEED = 27;
 /** Squads this small (without chemistry) are solved directly: the cheapest cards that qualify. */
 const SMALL_SQUAD = 5;
 const SEED_GROUPS = 8;
@@ -616,7 +618,7 @@ export function solveSbc(players: readonly Player[], formations: readonly Format
   const total = iterations * OPTION_WORK * MAX_SOLUTIONS;
   let done = 0;
   const tick = () => { done += 1; if (done % 2000 === 0) opts.onProgress?.(Math.min(0.99, done / total)); };
-  const ctx: Ctx = { sbc, slots, pool, needed: requiredSpecials(sbc.conditions), seed: opts.seed ?? 27, iterations, tick };
+  const ctx: Ctx = { sbc, slots, pool, needed: requiredSpecials(sbc.conditions), seed: opts.seed ?? DEFAULT_SEED, iterations, tick };
 
   const small = isFreeExchange(sbc) || (slots.length < SMALL_SQUAD && sbc.conditions.every((c) => isPerCardCondition(c, slots.length)));
   const none = new Set<number>();
