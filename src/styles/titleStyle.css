@@ -1,0 +1,13 @@
+/* Titles and bold UI text are set in italic. Inter Variable ships no italic, so Chromium slants it (SF on Apple devices has
+   a real one). One token (--title-style, tokens.css) drives it; this file loads last so it also beats `font:` shorthands.
+   Not italic: the game cards, chips and tables of numbers, stat values, series logo, inputs and buttons other than tabs. */
+:root :is(
+  h1, h2, h3, h4, .page-title, .gen-h2, .sbc-title, .home-title, .pdx-title, .evo-detail-title, .evo-tile-name,
+  .swap-title, .sbc-section-title, .obj-task-title, .pl-empty-title, .evo-mine-name, .gen-bonus-name, .gen-option-name,
+  .sbc-row-name, .fg-tabs button
+) { font-style: var(--title-style); }
+
+:root :is(b, strong):not(
+  .card *, .card-wrap *, .gen-chips *, .gen-table *, .gen-count-chip *, .fg-series *, .guide-score-num *, .evo-tile-rating *,
+  [class*='num'], .gen-rate dd, .gen-diamonds *, input, select, textarea, .es-slot *
+) { font-style: var(--title-style); }

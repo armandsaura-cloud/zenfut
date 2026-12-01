@@ -1,0 +1,111 @@
+/* ---- Phones and small tablets (web build / PWA). The desktop app's window is never narrower than 1100 px, so nothing
+   here can change it. Layout: slim top bar, scrolling page, bottom tab bar; two-column pages show the list OR the detail. ---- */
+.mobile-back { display: none; }
+.nav-label-short { display: none; }
+.titlebar-data { padding-right: 14px; color: var(--text-3); font-size: 11px; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  :root {
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --titlebar-h: calc(44px + var(--sat));
+    --tabbar-h: calc(58px + var(--sab));
+  }
+  html, body, #root { height: 100%; overscroll-behavior: none; }
+  body { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+  .app-shell { height: 100dvh; grid-template-rows: auto minmax(0, 1fr); }
+  .titlebar { height: auto; min-height: 44px; padding: var(--sat) 14px 0 max(14px, env(safe-area-inset-left)); -webkit-app-region: no-drag; }
+  .titlebar-data { padding-right: 0; }
+  .app-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .app-main { grid-row: 1; padding: 14px max(14px, env(safe-area-inset-right)) 28px max(14px, env(safe-area-inset-left)); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  .app-main--fill { padding: 10px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
+
+  /* Bottom tab bar (the desktop sidebar). */
+  .sidebar {
+    grid-row: 2; flex-direction: row; padding: 0 max(0px, env(safe-area-inset-right)) var(--sab) max(0px, env(safe-area-inset-left));
+    border-right: 0; border-top: 1px solid var(--line); background: rgba(12, 9, 7, 0.97);
+  }
+  .sidebar-top { display: contents; }
+  .sidebar-brand { display: none; }
+  .sidebar ul { flex: 1; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+  .nav-item {
+    flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 6px 1px 5px; border: 0; border-radius: 0;
+    font-size: 10px; font-weight: 600; letter-spacing: -0.01em; text-align: center;
+  }
+  .nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-item .nav-tile { --tile: 28px; }
+  .nav-item.active { background: transparent; box-shadow: none; color: var(--neon); }
+  .nav-item.active::before { left: 22%; right: 22%; top: 0; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
+
+  /* Zoom-free inputs on iOS (it zooms any field under 16 px) and finger-sized controls. */
+  input:not([type='range']):not([type='checkbox']):not([type='radio']), select, textarea { font-size: 16px !important; }
+  button, select, input:not([type='range']):not([type='checkbox']):not([type='radio']) { min-height: 44px; }
+
+  .page-title { font-size: 22px; }
+  .gen-head { flex-direction: column; align-items: flex-start; gap: 4px; }
+
+  /* Back button of the list -> detail pages. */
+  .mobile-back {
+    align-items: center; gap: 6px; width: fit-content; margin: 0 0 12px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: 999px;
+    background: rgba(19, 15, 10, 0.85); color: var(--neon); font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .mobile-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .is-detail > .mobile-back { display: inline-flex; }
+  .sbc-layout:not(.is-detail) > :not(.sbc-list), .sbc-layout.is-detail > .sbc-list { display: none; }
+
+  /* Everything that is a sticky, height-capped column on desktop becomes a plain block in the page flow. */
+  .sbc-layout, .gen-layout, .obj-page .sbc-layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sbc-list, .gen-form, .obj-list { position: static; max-height: none; }
+  .gen-form-body { overflow-y: visible; }
+
+  .nav-label-long { display: none; }
+  .nav-label-short { display: inline; }
+
+  /* Home: the five big cards wrap two per row instead of five in a line. */
+  .home-title { font-size: 30px; }
+  .home-big { flex-wrap: wrap; gap: 14px 12px; }
+  .home-chip { min-height: 40px; }
+
+  /* Players: face, name, rating and the three game stats; the rest is on the player's sheet (tap a row). */
+  :root { --pl-cols: 62px minmax(0, 1fr) 40px repeat(3, 34px); --pl-gap: 4px; --pl-pad: 8px; }
+  .pl-grid { min-width: 0; }
+  .pl-head > :nth-child(n+4):nth-child(-n+13), .pl-head > :nth-child(17),
+  .pl-row > :nth-child(n+4):nth-child(-n+13), .pl-row > :nth-child(17) { display: none; }
+  .pl-row > :nth-child(14)::before { display: none; }
+  .pl-titlebar { flex-wrap: wrap; row-gap: 6px; }
+  .pl-search { width: 100%; height: 44px; }
+  .pl-btn { min-height: 44px; }
+  .pl-toolbar { gap: 8px; }
+
+  /* Player sheet: a full-screen page, stacked. */
+  .pdx-root { top: 0; padding: var(--sat) 0 0; }
+  .pdx-panel { width: 100%; max-height: 100%; border-radius: 0; border-width: 0; }
+  .pdx-body { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 18px 14px calc(18px + var(--sab)); }
+  .pdx-close { top: calc(10px + var(--sat)); width: 44px; height: 44px; }
+  .pdx-title { font-size: 24px; }
+  .pdx-infos { grid-template-columns: minmax(0, 1fr); }
+  .pdx-tiles--fc { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .pdx-tile--lg .pdx-tile-value { font-size: 26px; }
+  .pdx-tile--xl .pdx-tile-value { font-size: 40px; }
+
+  /* Detail pages. */
+  .sbc-detail, .fg-detail, .sbc-main, .gen-results { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+  .fg-body, .sbc-body { grid-template-columns: minmax(0, 1fr); }
+  .gen-pitch, .fg-body .gen-pitch, .sbc-pitch .gen-pitch { width: 100%; }
+  .gen-options, .sbc-options { grid-template-columns: minmax(0, 1fr); }
+  .sbc-hero { gap: 12px; padding: 14px; }
+  .sbc-title { font-size: 20px; }
+  .sbc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sbc-aside, .evo-info { grid-template-columns: minmax(0, 1fr); }
+  .fg-series.hero b { font-size: 52px; }
+  .sbc-card-list { padding: 14px 8px; gap: 12px; }
+
+  /* Finger-sized rows and steppers. */
+  .sbc-row, .sbc-fold, .gen-lock-row { min-height: 44px; }
+  .ltm-step { width: 44px; height: 44px; }
+  .ltm-jump, .obj-check, .gen-add, .gen-seg button, .gen-kinds button, .evo-levels button, .obj-tab, .home-chip, .fg-tabs button { min-height: 44px; }
+  .gen-x { width: 44px; height: 44px; }
+  .gen-step-ctl button { width: 40px; height: 44px; }
+  .gen-go, .gen-cancel { height: 48px; }
+  .ltm-table td button { min-height: 44px; min-width: 44px; }
+}

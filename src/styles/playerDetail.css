@@ -1,0 +1,60 @@
+/* ---- Player sheet: centred dialog, big card left, big stats right ---- */
+.pdx-root { position: fixed; top: var(--titlebar-h); right: 0; bottom: 0; left: 0; z-index: 100; display: grid; place-items: center; padding: 24px; }
+.pdx-backdrop { position: absolute; inset: 0; background: rgba(6, 5, 4, 0.7); backdrop-filter: blur(3px); }
+.pdx-panel {
+  position: relative; display: flex; flex-direction: column; width: min(1060px, 100%); max-height: 100%;
+  border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden;
+  background: radial-gradient(520px 420px at 18% 30%, rgba(168,118,31, 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(25, 20, 14, 0.98), rgba(13, 11, 7, 0.99));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(227,176,75, 0.12);
+}
+.pdx-body { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; padding: 22px 26px; }
+.pdx-close {
+  position: absolute; top: 14px; right: 14px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(19, 15, 10, 0.85); color: var(--text-2); cursor: pointer;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.pdx-close:hover { color: var(--text); border-color: var(--line-strong); box-shadow: var(--glow); }
+.pdx-close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.pdx-card { display: grid; justify-items: center; align-content: start; gap: 16px; padding-top: 6px; }
+
+.pdx-main { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.pdx-head { padding-right: 44px; }
+.pdx-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.pdx-sub { margin: 6px 0 0; color: var(--text-2); font-size: 15px; }
+.pdx-h3 { margin: 0 0 10px; color: var(--text-3); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Stat tiles */
+.pdx-tiles { display: grid; gap: 10px; }
+.pdx-tiles--mf { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pdx-tiles--fc { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.pdx-tile {
+  --c: var(--stat-0); display: grid; justify-items: center; gap: 4px; padding: 12px 8px 10px; min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 12px;
+  background: color-mix(in srgb, var(--c) 10%, rgba(12, 9, 7, 0.6));
+}
+.pdx-tile--t90 { --c: var(--stat-90); }
+.pdx-tile--t80 { --c: var(--stat-80); }
+.pdx-tile--t70 { --c: var(--stat-70); }
+.pdx-tile--t60 { --c: var(--stat-60); }
+.pdx-tile-label { max-width: 100%; overflow: hidden; color: var(--text-2); font-size: 12px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.pdx-tile-value { font-family: var(--font-card); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.pdx-tile--lg .pdx-tile-label { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.pdx-tile--lg .pdx-tile-value { font-size: 34px; }
+.pdx-tile-hint { max-width: 100%; overflow: hidden; color: var(--text-3); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.pdx-tile--xl { padding: 12px 10px; box-shadow: 0 0 22px -8px var(--c); }
+.pdx-tile--xl .pdx-tile-label { font-size: 14px; }
+.pdx-tile--xl .pdx-tile-value { font-size: 52px; }
+
+/* Details */
+.pdx-infos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
+.pdx-info { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pdx-info dt { color: var(--text-3); }
+.pdx-info dd { margin: 0; min-width: 0; text-align: right; color: var(--text); }
+.pdx-dim { color: var(--text-2); }
+.pdx-logo { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; }
+.pdx-logo img { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.pdx-logo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .pdx-close { transition: none; } }

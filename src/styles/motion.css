@@ -1,0 +1,37 @@
+/* ---- UI Moments (1.18.0): border light, card sheen, breathing loader, step track. Gold tokens only. ---- */
+
+/* 1. Border light + moving rim of every box: moved to styles/boxMotion.css (1.21.0). */
+
+/* 2. Tabs: the active fill blooms in place (styles/pressMotion.css, since 1.20.0); only the focus ring lives here. */
+.fg-tabs button:focus-visible { outline: 2px solid var(--neon); outline-offset: 1px; }
+
+/* 4a. Generic loader (BreathLoader = the pop-art ring, see styles/popart.css). */
+.fg-generating-loader { margin-bottom: 2px; }
+
+/* 4b. Step track of the My Club guide. */
+.step-track { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.step-dot { position: relative; display: grid; place-items: center; width: 24px; height: 24px; }
+.step-dot-mark {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid var(--line); color: var(--text-3); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.step-dot.done .step-dot-mark { color: var(--on-neon); border-color: transparent; animation: step-pop 0.35s var(--ease); }
+.step-dot.done.win .step-dot-mark { background: var(--win); }
+.step-dot.done.draw .step-dot-mark { background: var(--draw); }
+.step-dot.done.loss .step-dot-mark { background: var(--loss); }
+.step-dot.current .step-dot-mark { color: var(--neon-light); border-color: var(--neon); background: var(--neon-soft); }
+.step-dot.current::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--neon); pointer-events: none;
+  animation: step-pulse 1.6s ease-out infinite;
+}
+.step-dot.tiebreak .step-dot-mark { border-style: dashed; }
+@keyframes step-pulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes step-pop { from { transform: scale(0.6); } to { transform: scale(1); } }
+
+/* Reduced motion: static glow / indicator, no shimmer, no spinning, no pulsing. */
+@media (prefers-reduced-motion: reduce) {
+  .step-dot-mark { transition: none; }
+  .step-dot.current::after, .step-dot.done .step-dot-mark { animation: none; }
+  .step-dot.current::after { opacity: 0.6; transform: scale(1.25); }
+}

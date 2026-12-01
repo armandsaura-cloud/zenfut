@@ -1,0 +1,36 @@
+/* ---- Pop-art loaders (components/popart/PopLoaders.tsx): gold glow, transform / opacity keyframes only. The section
+   tiles live in popartTiles.css. ---- */
+@import './popartTiles.css';
+
+.pa-loader { display: inline-grid; place-items: center; flex: none; }
+.pa-loader svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(227, 176, 75, 0.55)); }
+.pa-loader * { transform-box: fill-box; transform-origin: center; }
+
+/* Ring of 12 dots (scale + fade wave, no arc) with the % in the middle. */
+.pa-dots { position: relative; }
+.pa-dot { fill: var(--neon); opacity: 0.25; animation: pa-dot 1.2s ease-in-out infinite; }
+.pa-dots-pct {
+  position: absolute; inset: 0; display: grid; place-content: center; grid-auto-flow: column; align-items: baseline; gap: 0.08em;
+  font-size: calc(var(--pa-size, 72px) * var(--pa-k, 0.33)); line-height: 1; white-space: nowrap;
+}
+.pa-dots-pct .gnum { --gn: var(--neon); font-family: var(--font-card, inherit); font-size: 1em; }
+.pa-dots-pct b { color: var(--neon-light); font: 700 0.5em/1 var(--font-card, inherit); text-shadow: 0 0 0.6em rgba(227, 176, 75, 0.6); }
+@keyframes pa-dot { 0%, 100% { transform: scale(0.35); opacity: 0.25; } 50% { transform: scale(1.15); opacity: 1; } }
+
+/* Blocks shuffle: three squares slide around a 2x2 grid (12 steps, one move at a time). */
+.pa-blk { fill: var(--neon); }
+.pa-blk-b { fill: var(--neon-light); }
+.pa-blk-a { animation: pa-blk-a 5.4s ease-in-out infinite; }
+.pa-blk-b { animation: pa-blk-b 5.4s ease-in-out infinite; }
+.pa-blk-c { animation: pa-blk-c 5.4s ease-in-out infinite; }
+@keyframes pa-blk-a { 0%, 16.667% { transform: translate(0, 0); } 21.25%, 41.667% { transform: translate(9px, 0); } 46.25%, 66.667% { transform: translate(9px, 9px); } 71.25%, 91.667% { transform: translate(0, 9px); } 96.25%, 100% { transform: translate(0, 0); } }
+@keyframes pa-blk-b { 0%, 8.333% { transform: translate(9px, 0); } 12.917%, 33.333% { transform: translate(9px, 9px); } 37.917%, 58.333% { transform: translate(0, 9px); } 62.917%, 83.333% { transform: translate(0, 0); } 87.917%, 100% { transform: translate(9px, 0); } }
+@keyframes pa-blk-c { 0% { transform: translate(9px, 9px); } 4.583%, 25% { transform: translate(0, 9px); } 29.583%, 50% { transform: translate(0, 0); } 54.583%, 75% { transform: translate(9px, 0); } 79.583%, 100% { transform: translate(9px, 9px); } }
+/* Static initial position (also the reduced-motion pose). */
+.pa-blk-a { transform: translate(0, 0); }
+.pa-blk-b { transform: translate(9px, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-loader * { animation: none !important; }
+  .pa-dot { opacity: 0.75; }
+}

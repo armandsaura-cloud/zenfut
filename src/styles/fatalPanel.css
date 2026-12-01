@@ -1,0 +1,114 @@
+/* The game's own Fatal menu button (7 round slots) + the stage below it that shows the chosen plantilla's tile.
+   Motion: transform / opacity / filter only (plus the stage's first-open height grow). */
+.fpn {
+  --fpn-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --fpn-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fpn-dur: 0.5s;
+  --fpn-tint: #2aa8ff;
+  margin: 0 0 6px; container: fpn / inline-size;
+}
+.fpn[data-mode='myclub'] { --fpn-tint: #ff6a3d; }
+
+/* Stacked (narrow): panel, caret and the preview under it. Wide (>= 960px of main area): panel left, big preview right;
+   both grow with the main area (the panel keeps its art ratio, so its height follows its width). */
+.fpn-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.fpn-left, .fpn-stage { max-width: 560px; width: 100%; min-width: 0; }
+@container fpn (min-width: 960px) {
+  /* The pair fills the main area in height AND width: the pitch gets the height left below the header (--fpn-h) and, with it, its own width (--fpn-w) are set in px by
+     useFit (generatorFitHook; 100dvh fallback) or, when the window is not wide enough for that, the width left beside a >= 380px panel. */
+  .fpn:not([data-scope='best']) .fpn-layout {
+    --fpn-lw: min(var(--fpn-w, 1100px), 1560px); /* layout width (its max-width) */
+    --fpn-gap: clamp(24px, calc(var(--fpn-lw) * 0.025), 40px);
+    --fpn-ratio: 0.78; /* pitch width / height (.gen-pitch) */
+    --fpn-side: 170px; /* numbers + button column of the preview */
+    --fpn-chrome: 66px; /* preview padding + series header + gaps around the pitch */
+    --fpn-ph: max(240px, min(calc(var(--fpn-h, calc(100dvh - 260px)) - var(--fpn-chrome)),
+      calc((var(--fpn-lw) - 380px - var(--fpn-gap) - var(--fpn-side) - 46px) / var(--fpn-ratio))));
+    --fpv-cols: calc(var(--fpn-ph) * var(--fpn-ratio)) minmax(150px, 1fr);
+    grid-template-columns: minmax(380px, 1fr) calc(var(--fpn-ph) * var(--fpn-ratio) + var(--fpn-side) + 46px);
+    gap: var(--fpn-gap); align-items: center; max-width: 1560px;
+  }
+  .fpn:not([data-scope='best']) :is(.fpn-left, .fpn-stage) { max-width: none; }
+  .fpn:not([data-scope='best']) .fpn-caret { display: none; }
+  .fpn:not([data-scope='best']) .fpn-layout .fpn-stage { margin-top: 0; padding-inline: 0; } /* (.fpn-stage's own padding is declared further down) */
+  .fpn:not([data-scope='best']) .fpn-layout .fpv-pitch { max-width: none; }
+}
+
+.fpn-panel { position: relative; width: 100%; aspect-ratio: 1103 / 448; border-radius: 14px; user-select: none; }
+.fpn-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+.fpn-slot {
+  box-sizing: border-box;
+  position: absolute; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+  display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform var(--fpn-dur) var(--fpn-ease);
+}
+/* Bigger hit area when the circles get small (phones). */
+.fpn-slot::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
+.fpn-slot:focus-visible { outline: 2px solid var(--fpn-tint); outline-offset: 3px; border-radius: 50%; }
+.fpn-num { position: relative; width: 82%; height: auto; display: block; pointer-events: none; transition: opacity 0.4s var(--fpn-ease); }
+.fpn-num-text { position: relative; color: #fff; font: 800 clamp(15px, 2.2cqw, 26px)/1 var(--font-card, inherit); pointer-events: none; }
+
+.fpn-ring {
+  position: absolute; inset: -2px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(0.88);
+  border: 2px solid var(--fpn-tint); box-shadow: 0 0 14px var(--fpn-tint), inset 0 0 10px color-mix(in srgb, var(--fpn-tint) 55%, transparent);
+  transition: opacity 0.35s var(--fpn-ease), transform var(--fpn-dur) var(--fpn-spring);
+}
+.fpn-slot.on { transform: translate(-50%, -50%) scale(1.08); transition-timing-function: var(--fpn-spring); }
+.fpn-slot.on .fpn-ring { opacity: 1; transform: scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  .fpn-slot:hover { transform: translate(-50%, -50%) scale(1.06); }
+  .fpn-slot.on:hover { transform: translate(-50%, -50%) scale(1.1); }
+}
+.fpn-slot:active, .fpn-slot.on:active { transform: translate(-50%, -50%) scale(0.94); transition-duration: 0.12s; }
+
+/* Not done yet: dimmed numeral and a thin gold ring that breathes. */
+.fpn-slot.pending .fpn-num, .fpn-slot.pending .fpn-num-text { opacity: 0.45; }
+.fpn-slot.pending:not(.on) .fpn-ring {
+  inset: 1px; opacity: 0.8; transform: none; border: 1px solid var(--neon); box-shadow: 0 0 6px rgba(227, 176, 75, 0.45);
+  animation: fpn-breath 1.8s var(--fpn-ease) infinite;
+}
+@keyframes fpn-breath { 0%, 100% { opacity: 0.35; transform: scale(0.97); } 50% { opacity: 0.95; transform: scale(1.03); } }
+
+/* Pointer under the panel: slides to the chosen circle (translateX % is relative to this full-width box). */
+.fpn-caret { position: relative; height: 10px; margin-top: 2px; pointer-events: none; opacity: 0; transition: opacity 0.3s var(--fpn-ease); }
+.fpn-caret[data-on='true'] { opacity: 1; }
+.fpn-caret > span {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform: translateX(var(--fpn-cx, 0%)); transition: transform var(--fpn-dur) var(--fpn-ease);
+}
+.fpn-caret > span::before {
+  content: ''; position: absolute; left: -8px; top: 0; width: 16px; height: 9px; background: var(--fpn-tint);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 0 4px var(--fpn-tint));
+}
+
+/* The panel art has ~3% of transparent margin each side: inset the tile so it lines up with the gold frame. */
+.fpn-stage { margin-top: 2px; padding-inline: 2.8%; }
+.fpn-hint { margin: 10px 0 0; color: var(--text-3); font-size: 13px; }
+/* First open grows the stage's height; the clip padding keeps the tile's border light from being cut. */
+.fpn-grow { display: grid; grid-template-rows: 1fr; }
+.fpn-grow.first { animation: fpn-grow var(--fpn-dur) var(--fpn-ease) both; }
+.fpn-clip { min-height: 0; overflow: hidden; padding: 6px; margin: -6px; }
+@keyframes fpn-grow { from { grid-template-rows: 0fr; } to { grid-template-rows: 1fr; } }
+
+.fpn-tile { transform-origin: var(--fpn-cx, 50%) 0; animation: fpn-slide-right var(--fpn-dur) var(--fpn-ease) both; }
+.fpn-tile[data-first='true'] { animation-name: fpn-reveal; }
+.fpn-tile[data-first='false'][data-dir='left'] { animation-name: fpn-slide-left; }
+.fpn-tile .evo-tile { width: 100%; }
+@keyframes fpn-reveal {
+  from { opacity: 0; transform: translateY(-10px) scale(0.92); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes fpn-slide-right { from { opacity: 0; transform: translateX(28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fpn-slide-left { from { opacity: 0; transform: translateX(-28px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fpn-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fpn-slot, .fpn-slot.on, .fpn-slot:hover, .fpn-slot.on:hover, .fpn-slot:active { transform: translate(-50%, -50%); transition: none; }
+  .fpn-ring { transform: none; transition: opacity 0.2s; }
+  .fpn-slot.pending:not(.on) .fpn-ring { animation: none; opacity: 0.8; }
+  .fpn-caret > span { transition: none; }
+  .fpn-grow.first { animation: none; }
+  .fpn-tile, .fpn-tile[data-first='true'], .fpn-tile[data-first='false'][data-dir='left'] { animation: fpn-fade 0.3s linear both; }
+}

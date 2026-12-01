@@ -1,0 +1,256 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/images/27_3",
+  "fields": {
+    "images": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "flare_1": {
+                  "stringValue": "#ECBE9B"
+                },
+                "url_micro": {
+                  "stringValue": "__CDN_BASE__/cards/heritage_micro.png"
+                },
+                "walkout_final_floor_gradient_1": {
+                  "stringValue": "#FFFFF9"
+                },
+                "walkout_final_floor_gradient_2": {
+                  "stringValue": "#B29154"
+                },
+                "flare_2": {
+                  "stringValue": "#E5A270"
+                },
+                "url_small": {
+                  "stringValue": "__CDN_BASE__/cards/heritage_small.png"
+                },
+                "middle_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_floor_color_middle": {
+                  "stringValue": "#F5B47D"
+                },
+                "url_big": {
+                  "stringValue": "__CDN_BASE__/cards/heritage_big.png"
+                },
+                "alt_pos_background": {
+                  "stringValue": "#492816"
+                },
+                "name": {
+                  "stringValue": "Heritage"
+                },
+                "walkout_card_reveal_flare": {
+                  "stringValue": "#ECBE9B"
+                },
+                "alt_pos_outline": {
+                  "stringValue": "#FBEACD"
+                },
+                "walkout_glow_lines_1": {
+                  "stringValue": "#F7E0BB"
+                },
+                "walkout_glow_lines_2": {
+                  "stringValue": "#B29154"
+                },
+                "bottom_2_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_card_reveal_glow_explosion": {
+                  "stringValue": "#ECBE9B"
+                },
+                "walkout_floor_color_left": {
+                  "stringValue": "#7B4223"
+                },
+                "walkout_final_wall_gradient_1": {
+                  "stringValue": "#FFFFF9"
+                },
+                "alt_pos_text": {
+                  "stringValue": "#FBEACD"
+                },
+                "id": {
+                  "stringValue": "heritage"
+                },
+                "walkout_floor_color_right": {
+                  "stringValue": "#7B4223"
+                },
+                "top_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_final_wall_gradient_2": {
+                  "stringValue": "#B29154"
+                },
+                "bottom_text_color": {
+                  "stringValue": "#FFFFFF"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "flare_1": {
+                  "stringValue": "#FF7900"
+                },
+                "url_micro": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_micro.png"
+                },
+                "walkout_final_floor_gradient_1": {
+                  "stringValue": "#D779CB"
+                },
+                "walkout_final_floor_gradient_2": {
+                  "stringValue": "#F96800"
+                },
+                "flare_2": {
+                  "stringValue": "#F283F2"
+                },
+                "url_small": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_small.png"
+                },
+                "middle_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_floor_color_middle": {
+                  "stringValue": "#EF420C"
+                },
+                "url_big": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_big.png"
+                },
+                "alt_pos_background": {
+                  "stringValue": "#603782"
+                },
+                "name": {
+                  "stringValue": "Ultimate Scream"
+                },
+                "walkout_card_reveal_flare": {
+                  "stringValue": "#FF7900"
+                },
+                "alt_pos_outline": {
+                  "stringValue": "#FDF2DA"
+                },
+                "walkout_glow_lines_1": {
+                  "stringValue": "#F5981C"
+                },
+                "walkout_glow_lines_2": {
+                  "stringValue": "#F283F2"
+                },
+                "bottom_2_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_card_reveal_glow_explosion": {
+                  "stringValue": "#FF7900"
+                },
+                "walkout_floor_color_left": {
+                  "stringValue": "#F283F2"
+                },
+                "walkout_final_wall_gradient_1": {
+                  "stringValue": "#D779CB"
+                },
+                "alt_pos_text": {
+                  "stringValue": "#FDF2DA"
+                },
+                "id": {
+                  "stringValue": "halloween"
+                },
+                "walkout_floor_color_right": {
+                  "stringValue": "#F283F2"
+                },
+                "top_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_final_wall_gradient_2": {
+                  "stringValue": "#F96800"
+                },
+                "bottom_text_color": {
+                  "stringValue": "#FFFFFF"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "flare_1": {
+                  "stringValue": "#83FF00"
+                },
+                "url_micro": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_hero_micro.png"
+                },
+                "walkout_final_floor_gradient_1": {
+                  "stringValue": "#E1FD54"
+                },
+                "walkout_final_floor_gradient_2": {
+                  "stringValue": "#27D317"
+                },
+                "flare_2": {
+                  "stringValue": "#008DC9"
+                },
+                "url_small": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_hero_small.png"
+                },
+                "middle_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_floor_color_middle": {
+                  "stringValue": "#21FE23"
+                },
+                "url_big": {
+                  "stringValue": "__CDN_BASE__/cards/halloween_hero_big.png"
+                },
+                "alt_pos_background": {
+                  "stringValue": "#403FD3"
+                },
+                "name": {
+                  "stringValue": "Ultimate Scream Hero"
+                },
+                "walkout_card_reveal_flare": {
+                  "stringValue": "#83FF00"
+                },
+                "alt_pos_outline": {
+                  "stringValue": "#F4F9FE"
+                },
+                "walkout_glow_lines_1": {
+                  "stringValue": "#881761"
+                },
+                "walkout_glow_lines_2": {
+                  "stringValue": "#008DC9"
+                },
+                "bottom_2_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_card_reveal_glow_explosion": {
+                  "stringValue": "#83FF00"
+                },
+                "walkout_floor_color_left": {
+                  "stringValue": "#1741BE"
+                },
+                "walkout_final_wall_gradient_1": {
+                  "stringValue": "#E1FD54"
+                },
+                "alt_pos_text": {
+                  "stringValue": "#F4F9FE"
+                },
+                "id": {
+                  "stringValue": "halloween_hero"
+                },
+                "walkout_floor_color_right": {
+                  "stringValue": "#1741BE"
+                },
+                "top_text_color": {
+                  "stringValue": "#FFFFFF"
+                },
+                "walkout_final_wall_gradient_2": {
+                  "stringValue": "#27D317"
+                },
+                "bottom_text_color": {
+                  "stringValue": "#FFFFFF"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "createTime": "2026-10-23T18:13:42.347117Z",
+  "updateTime": "2026-10-23T18:13:42.347117Z"
+}

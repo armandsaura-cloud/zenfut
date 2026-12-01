@@ -1,0 +1,1198 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/sbcGroups/27_8",
+  "fields": {
+    "sbcs": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#F36C20"
+                      },
+                      {
+                        "stringValue": "#F36C20"
+                      },
+                      {
+                        "stringValue": "#FFFFFF"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "NATIONAL TEAM"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "34"
+                            },
+                            "type": {
+                              "stringValue": "nation"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "5"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "leagues"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "2"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "special_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "82"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "rating"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "33"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "players"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Netherlands"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "double_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "7000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "__CDN_BASE__/sbc/netherlands.png"
+                },
+                "formation": {
+                  "stringValue": "4-3-3 (4)"
+                },
+                "id": {
+                  "integerValue": "10160"
+                },
+                "description": {
+                  "stringValue": "Donyell Malen made his debut for Netherlands in 2019, since he has played 56 matches and scored 13 goals."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#533081"
+                      },
+                      {
+                        "stringValue": "#613B90"
+                      },
+                      {
+                        "stringValue": "#FFFFFF"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110374"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "players"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Fiorentina"
+                },
+                "difficulty": {
+                  "stringValue": "easy"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_74"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110374"
+                },
+                "formation": {
+                  "stringValue": "4-1-4-1"
+                },
+                "id": {
+                  "integerValue": "10161"
+                },
+                "description": {
+                  "stringValue": "Donyell Malen scored an amazing hat-trick against Fiorentina, and was named POTM. Exchange a squad of Fiorentina players."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#012753"
+                      },
+                      {
+                        "stringValue": "#012753"
+                      },
+                      {
+                        "stringValue": "#C19764"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "347"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "3"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "colors"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "players"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Lecce"
+                },
+                "difficulty": {
+                  "stringValue": "easy"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "totw"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_64"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_347"
+                },
+                "formation": {
+                  "stringValue": "4-3-3"
+                },
+                "id": {
+                  "integerValue": "10162"
+                },
+                "description": {
+                  "stringValue": "Donyell Malen scored two goals against Lecce, and was named POTM. Exchange a squad of Lecce players."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#881F1A"
+                      },
+                      {
+                        "stringValue": "#881F1A"
+                      },
+                      {
+                        "stringValue": "#FFFBFF"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "54"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "players"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Torino"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_81"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_54"
+                },
+                "formation": {
+                  "stringValue": "4-4-2"
+                },
+                "id": {
+                  "integerValue": "10163"
+                },
+                "description": {
+                  "stringValue": "Donyell Malen led Roma to a 2-0 victory over Torino: he scored one goal. Exchange a squad of Torino players"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#087FFE"
+                      },
+                      {
+                        "stringValue": "#19A6FF"
+                      },
+                      {
+                        "stringValue": "#1A1659"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "ACHIEVEMENTS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "31"
+                            },
+                            "type": {
+                              "stringValue": "league"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "2"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "special_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "82"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "rating"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "players"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Serie A"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "85_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "pp_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "6000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "__CDN_BASE__/sbc/serieA.png"
+                },
+                "formation": {
+                  "stringValue": "4-3-3"
+                },
+                "id": {
+                  "integerValue": "10164"
+                },
+                "description": {
+                  "stringValue": "Donyell Malen scored 6 goals in 5 Serie A games in August/September - exceptional record that earned him POTM award."
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "url": {
+      "stringValue": "sbc_badge_seriea_group"
+    },
+    "players": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "75"
+                },
+                "PHY": {
+                  "integerValue": "70"
+                },
+                "itemId": {
+                  "integerValue": "52892"
+                },
+                "control": {
+                  "integerValue": "78"
+                },
+                "clubId": {
+                  "integerValue": "52"
+                },
+                "date": {
+                  "integerValue": "15"
+                },
+                "color": {
+                  "stringValue": "seriea_potm"
+                },
+                "DEF": {
+                  "integerValue": "39"
+                },
+                "inTokens": {
+                  "booleanValue": false
+                },
+                "altPositions": {
+                  "stringValue": ""
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "87"
+                },
+                "id": {
+                  "stringValue": "id50563095"
+                },
+                "DRI": {
+                  "integerValue": "86"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "231447"
+                },
+                "leagueId": {
+                  "integerValue": "31"
+                },
+                "position": {
+                  "stringValue": "ST"
+                },
+                "inPicks": {
+                  "booleanValue": false
+                },
+                "packable": {
+                  "integerValue": "-2"
+                },
+                "normalFaceUrl": {
+                  "stringValue": ""
+                },
+                "attack": {
+                  "integerValue": "85"
+                },
+                "SHO": {
+                  "integerValue": "85"
+                },
+                "attributes": {
+                  "mapValue": {}
+                },
+                "name": {
+                  "stringValue": "Malen"
+                },
+                "tradable": {
+                  "booleanValue": false
+                },
+                "rating": {
+                  "integerValue": "85"
+                },
+                "nationId": {
+                  "integerValue": "34"
+                },
+                "defense": {
+                  "integerValue": "44"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "name": {
+      "stringValue": "Donyell Malen"
+    },
+    "rewards": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "rewardQuery": {
+                  "mapValue": {
+                    "fields": {
+                      "numAvailable": {
+                        "integerValue": "0"
+                      },
+                      "orderPriority": {
+                        "integerValue": "0"
+                      },
+                      "expireTime": {
+                        "integerValue": "-1"
+                      },
+                      "position": {
+                        "stringValue": ""
+                      },
+                      "startTime": {
+                        "integerValue": "0"
+                      },
+                      "leagueId": {
+                        "integerValue": "-1"
+                      },
+                      "clubId": {
+                        "integerValue": "-1"
+                      },
+                      "minRating": {
+                        "integerValue": "47"
+                      },
+                      "name": {
+                        "stringValue": ""
+                      },
+                      "ids": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": "id50563095"
+                            }
+                          ]
+                        }
+                      },
+                      "color": {
+                        "stringValue": "seriea_potm"
+                      },
+                      "packableOnly": {
+                        "booleanValue": false
+                      },
+                      "newProbability": {
+                        "integerValue": "100"
+                      },
+                      "cover": {
+                        "stringValue": ""
+                      },
+                      "nationId": {
+                        "integerValue": "-1"
+                      },
+                      "price": {
+                        "integerValue": "50000"
+                      },
+                      "maxRating": {
+                        "integerValue": "99"
+                      },
+                      "description": {
+                        "stringValue": ""
+                      }
+                    }
+                  }
+                },
+                "type": {
+                  "stringValue": "rewardQuery"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "type": {
+                  "stringValue": "pp_new_85_88"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "type": {
+                  "stringValue": "special"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "30000"
+                },
+                "type": {
+                  "stringValue": "coins"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cellColor": {
+      "stringValue": "purple"
+    },
+    "category": {
+      "stringValue": "other"
+    },
+    "description": {
+      "stringValue": "Complete SBCs featuring Donyell Malen, Serie A Player of the Month in September, to receive his POTM card."
+    },
+    "id": {
+      "integerValue": "8"
+    }
+  },
+  "createTime": "2026-10-06T17:51:59.908822Z",
+  "updateTime": "2026-10-06T17:51:59.908822Z"
+}

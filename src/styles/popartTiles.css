@@ -1,0 +1,101 @@
+/* ---- Pop-art: Apple "UI Moments" section tiles (glass tile + game artwork + light travelling round the border).
+   Gold tokens; transform / opacity keyframes only; no JS loop. The ACTIVE section loops; the others play on hover /
+   focus / press (touch: only the active one; a finger down plays once). ---- */
+
+.nav-tile {
+  --tile: 30px; position: relative; flex: none; width: var(--tile); height: var(--tile); border-radius: calc(var(--tile) * 0.32);
+  overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #54503f, #25221c);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.25s var(--ease);
+}
+/* FOLLOW THE LIGHT: a conic highlight rotating behind the face, visible only in the 1.5px border band. */
+.nav-tile::before {
+  content: ''; position: absolute; inset: -55%; z-index: 0; opacity: var(--pa-light, 0);
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(246, 213, 138, 0.2) 63%, #f6d58a 86%, #fffbe8 96%, transparent 100%);
+  animation: var(--a-light, none); transition: opacity 0.25s var(--ease);
+}
+.nav-tile-face {
+  position: absolute; inset: 1.5px; z-index: 1; border-radius: calc(var(--tile) * 0.32 - 1.5px);
+  background: radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.13), transparent 58%), linear-gradient(165deg, #2a2721, #0d0b08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -7px 10px rgba(0, 0, 0, 0.45);
+}
+.nav-item.active .nav-tile { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(227, 176, 75, 0.55), 0 0 14px rgba(227, 176, 75, 0.45); }
+.pa-art-box { position: absolute; inset: 14%; z-index: 2; display: grid; place-items: center; perspective: 90px; }
+.nav-item .nav-tile .pa-art {
+  grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.55));
+}
+.nav-item .nav-tile .pa-art-svg { stroke: none; stroke-width: 0; fill: initial; overflow: visible; }
+.nav-item .nav-tile .pa-art-svg * { transform-box: fill-box; transform-origin: center; }
+.pa-art-back { translate: 24% -14%; scale: 0.78; opacity: 0.6; }
+
+/* Sheen: a soft light bar crossing the artwork, clipped to its silhouette (mask = the same webp). */
+.pa-sheen { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; }
+.pa-sheen i {
+  position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; transform: translateX(-130%) skewX(-18deg);
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); animation: var(--a-sheen, none);
+}
+.pa-tile-ltm .pa-sheen { display: none; }
+
+/* One rule switches every animation on: the variables hold the full `animation` value of each part. */
+:is(.nav-item.active, .nav-item:hover, .nav-item:focus-visible, .nav-item:active) .nav-tile {
+  --pa-light: 1;
+  --a-light: pa-spin 2.8s linear infinite;
+  --a-sheen: pa-sheen 3.2s ease-in-out infinite;
+  --a-home: pa-float 3.2s ease-in-out infinite;
+  --a-pl-front: pa-float 2.8s ease-in-out infinite;
+  --a-pl-back: pa-float-back 2.8s ease-in-out 0.4s infinite;
+  --a-sbc: pa-swing 3.6s ease-in-out infinite;
+  --a-ltm: pa-flip 3.4s ease-in-out infinite;
+  --a-turn-gen: pa-turn-6 3.6s ease-in-out infinite;
+  --a-turn-evo: pa-turn-4 3s ease-in-out infinite;
+  --a-turn-draft: pa-turn-5 3.4s ease-in-out infinite;
+  --a-dart: pa-dart 3.2s ease-in-out infinite;
+  --a-tring: pa-tring 3.2s ease-out infinite;
+}
+.pa-tile-home .pa-art { animation: var(--a-home, none); }
+.pa-tile-players .pa-art:not(.pa-art-back) { animation: var(--a-pl-front, none); }
+.pa-tile-players .pa-art-back { animation: var(--a-pl-back, none); }
+.pa-tile-sbcs .pa-art { animation: var(--a-sbc, none); }
+.pa-tile-ltm .pa-art { animation: var(--a-ltm, none); }
+
+/* Turning icons (Generador ball, Evos DNA, Draft trophy): a stack of renders of the same object at different angles.
+   Frame i of --n is phased by a negative delay so the crossfade runs frame to frame; at rest only frame 0 shows. */
+.pa-tile-generator .pa-frame { --dur: 3.6s; --n: 6; animation: var(--a-turn-gen, none); }
+.pa-tile-evos .pa-frame { --dur: 3s; --n: 4; animation: var(--a-turn-evo, none); }
+.pa-tile-draft .pa-frame { --dur: 3.4s; --n: 5; animation: var(--a-turn-draft, none); }
+/* after the shorthands above, which would reset the delay */
+.pa-turn .pa-frame { opacity: 0; animation-delay: calc(var(--dur) * (var(--i) / var(--n) - 1)); }
+.pa-turn .pa-frame:first-child { opacity: 1; }
+.pa-tgt-dart { animation: var(--a-dart, none); }
+.pa-tgt-ring { opacity: 0; animation: var(--a-tring, none); }
+
+@keyframes pa-spin { to { transform: rotate(360deg); } }
+@keyframes pa-sheen { 0%, 50% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(330%) skewX(-18deg); } }
+@keyframes pa-float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.8px) rotate(-2.5deg); } }
+@keyframes pa-float-back { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(1.6px) rotate(3deg); } }
+@keyframes pa-swing { 0%, 100% { transform: rotateY(0); } 25% { transform: rotateY(20deg); } 75% { transform: rotateY(-20deg); } }
+@keyframes pa-flip { 0%, 35%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.06); } 65% { transform: scaleX(1.06); } 80% { transform: scaleX(1); } }
+@keyframes pa-turn-6 { 0%, 5.00% { opacity: 1; } 16.67%, 88.33% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pa-turn-4 { 0%, 7.50% { opacity: 1; } 25.00%, 82.50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pa-turn-5 { 0%, 6.00% { opacity: 1; } 20.00%, 86.00% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pa-dart {
+  0% { transform: translate(9px, -9px); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: translate(0, 0); }
+  24% { transform: translate(-0.7px, 0.7px); }
+  28%, 82% { transform: translate(0, 0); opacity: 1; }
+  94%, 100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes pa-tring { 0%, 18% { transform: scale(1); opacity: 0; } 22% { opacity: 0.9; } 60%, 100% { transform: scale(4.4); opacity: 0; } }
+
+/* Touch: hover is sticky after a tap, so only the active section (or a finger down) animates. */
+@media (hover: none) {
+  .nav-item:not(.active):not(:active) .nav-tile::before,
+  .nav-item:not(.active):not(:active) .nav-tile * { animation: none !important; }
+  .nav-item:not(.active):not(:active) .nav-tile::before { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-tile::before, .nav-tile * { animation: none !important; }
+  .nav-item.active .nav-tile::before { opacity: 0.55; }
+}

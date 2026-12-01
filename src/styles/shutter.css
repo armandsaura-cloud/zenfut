@@ -1,0 +1,42 @@
+/* Storage shutter of the aurora transition (lib/shutterLayers.ts + shutterTimeline.ts). Everything lives in the lifted card's 3D plane.
+   Only transform/opacity animate; the glows are pre-softened (static box-shadow / gradients), nothing animates a blur. */
+
+/* Interior of the storage room: dark, with a faint warm light that rises from the floor when the curtain opens. */
+.sh-room { position: absolute; inset: 0; opacity: 0; background: linear-gradient(180deg, #000 0%, #070503 45%, #120c04 100%); }
+.sh-room-glow {
+  position: absolute; left: -10%; right: -10%; bottom: -25%; height: 85%; opacity: 0; will-change: opacity;
+  background: radial-gradient(ellipse 60% 55% at 50% 100%, rgba(227, 176, 75, 0.38), rgba(184, 121, 31, 0.14) 48%, transparent 75%);
+}
+
+/* Guide rails: fixed posts at both sides; the curtain slides between them. */
+.sh-rail { position: absolute; top: 0; bottom: 0; width: 5.9%; background-size: 100% 100%; opacity: 0; transform-origin: 50% 0; }
+.sh-rail-l { left: 0; }
+.sh-rail-r { right: 0; }
+
+.sh-curtain-box { position: absolute; top: 0; bottom: 0; left: 5.9%; right: 5.9%; overflow: hidden; }
+.sh-curtain { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 0; }
+/* Pieces of the curtain (positions and sizes are set by lib/shutterGeometry.ts shutterLayout): the slat tile above and between, the picture parts. */
+.sh-piece { position: absolute; left: 0; right: 0; background-repeat: no-repeat; }
+.sh-tile { background-repeat: repeat-y; }
+/* The ring of the logo: a thin gold ring over the printed one; it breathes while the shutter is closed. */
+.sh-ring-glow {
+  position: absolute; border-radius: 50%; opacity: 0; box-sizing: border-box;
+  border: 2px solid rgba(255, 211, 107, 0.9); box-shadow: 0 0 16px 3px rgba(227, 176, 75, 0.7), inset 0 0 14px 2px rgba(227, 176, 75, 0.45);
+  will-change: transform, opacity;
+}
+/* Gold glint sweeping across the slats, diagonal. */
+.sh-glint {
+  position: absolute; top: -10%; bottom: -10%; left: -40%; width: 180%; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(112deg, transparent 40%, rgba(227, 176, 75, 0.16) 46%, rgba(255, 220, 130, 0.5) 50%, rgba(227, 176, 75, 0.16) 54%, transparent 60%);
+}
+/* Shadow the leading edge of the curtain throws on what is under it (the card face / the dark room). */
+.sh-cast { position: absolute; left: 0; right: 0; top: 100%; height: 16%; background: linear-gradient(180deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.22) 45%, transparent); }
+/* Shadow of the housing over the curtain. */
+.sh-shade { position: absolute; left: 0; right: 0; top: 0; height: 15%; opacity: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.3) 50%, transparent); }
+
+/* The housing: a box on top of the opening, a little in front of the card plane. */
+.sh-housing {
+  position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 492 / 60; background-size: 100% 100%; opacity: 0; will-change: transform, opacity;
+  filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
+}
+.sh-housing-glint { position: absolute; inset: 0; opacity: 0; background: radial-gradient(ellipse 22% 90% at 50% 40%, rgba(255, 220, 130, 0.45), transparent 70%); }

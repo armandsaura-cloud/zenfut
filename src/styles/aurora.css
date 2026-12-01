@@ -1,0 +1,75 @@
+/* "Storage shutter" transition tile -> detail (the shutter itself: styles/shutter.css) (lib/auroraTransition.ts, lib/auroraLayers.ts, components/AuroraArrive.tsx) + the hero's moving rim.
+   Smoothness: only transform and opacity are animated. Nothing animates a blur radius, a drop-shadow or a gradient angle:
+   the page blur is a STATIC backdrop-filter whose opacity animates, the glows are pre-softened radial gradients. */
+
+:root {
+  /* ---- AURORA COLOURS: the ONLY place to change them. Gold + black (user's choice, 26-11-2026). No white, no copper. ---- */
+  --aurora-gold: #e3b04b;
+  --aurora-gold-light: #ffd36b; /* hot line of the crest, rim highlight */
+  --aurora-amber: #b8791f; /* haze above the crest */
+  --aurora-bronze: #5a3a0c; /* core of the horizon band */
+  --aurora-black: #000;
+  --aurora-ink: #0b0906;
+  /* Moving border (detail hero and the lifted card): black with a gold comet; light-gold highlight at its head. */
+  --aurora-rim: conic-gradient(var(--aurora-ink) 0deg, var(--aurora-amber) 50deg, var(--aurora-gold) 100deg, var(--aurora-gold-light) 140deg,
+    var(--aurora-gold) 175deg, var(--aurora-amber) 225deg, var(--aurora-ink) 290deg, var(--aurora-ink) 360deg);
+  --aurora-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---- Backdrop: the page behind the lifted card, blurred (static radius) and dimmed. Only its opacity animates. ---- */
+.aurora-backdrop {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; pointer-events: none; opacity: 0;
+  /* Strong enough that the page swap under the closed shutter cannot be seen (user, 28-11-2026: "que no se vea cuando
+     cambia de pantalla"); still a static filter, only the layer's opacity animates. */
+  background: rgba(5, 4, 3, 0.86);
+  -webkit-backdrop-filter: blur(28px) saturate(0.8); backdrop-filter: blur(28px) saturate(0.8);
+}
+/* ---- Stage: perspective for the tilt. The card sits at the exact rect of the pressed element. ---- */
+.aurora-stage { position: fixed; inset: 0; z-index: 9001; pointer-events: none; perspective: 1200px; }
+.aurora-card {
+  position: absolute; border-radius: 14px; background: var(--bg-2, #110d08); pointer-events: none;
+  will-change: transform, opacity; transform-origin: 50% 50%; transform-style: preserve-3d;
+}
+/* Real shadow under the lifted card: a pre-softened gradient (no filter), only its opacity/scale move. */
+.aurora-shadow {
+  position: absolute; inset: -9% -7% -13% -7%; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(227, 176, 75, 0.07) 72%, transparent 100%);
+  transform: translateY(5%);
+}
+/* Specular sheen across the card face (gold, never white): a wide gradient that slides with the tilt. */
+.aurora-sheen {
+  position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; pointer-events: none; will-change: transform, opacity;
+  background: linear-gradient(105deg, transparent 32%, rgba(227, 176, 75, 0.1) 42%, rgba(255, 211, 107, 0.34) 49%, rgba(255, 211, 107, 0.1) 56%, transparent 66%);
+}
+.aurora-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
+.aurora-clip > * { will-change: opacity; }
+
+/* ---- Moving rim: a ring mask over a big conic square that only rotates (transform, compositor only) ---- */
+.hero-rim, .aurora-rim {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; padding: 2px; pointer-events: none;
+  container-type: size; box-sizing: border-box;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.hero-rim > i, .aurora-rim > i {
+  position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; background: var(--aurora-rim);
+  width: calc(hypot(100cqw, 100cqh) + 12px); /* the diagonal only: a smaller rotating layer than 200% of a wide hero */
+  transform: translate(-50%, -50%) rotate(0deg); will-change: transform;
+  animation: hero-rim-spin 6s linear infinite;
+}
+.aurora-rim { padding: 3px; z-index: 2; }
+.fg-hero { box-shadow: 0 0 22px rgba(227, 176, 75, 0.14); }
+@keyframes hero-rim-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes aurora-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Detail entering (AuroraArrive adds .aurora-enter for one mount): everything but the hero emerges (opacity + a small lift).
+   In the shutter run it mounts under the closed curtain and has finished long before the camera arrives; after a skip or a
+   failed run it is a quick plain entrance. ---- */
+.aurora-enter .sbc-detail > :not(.fg-hero) { animation: aurora-emerge 0.4s var(--aurora-ease) 0.05s backwards; }
+@keyframes aurora-emerge { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-backdrop, .aurora-stage { display: none; }
+  .aurora-enter .sbc-detail > :not(.fg-hero) { animation: aurora-fade 0.25s linear backwards; }
+  .hero-rim > i, .aurora-rim > i { animation: none; }
+}
+@keyframes aurora-fade { from { opacity: 0; } to { opacity: 1; } }

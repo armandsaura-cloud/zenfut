@@ -1,0 +1,3040 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/sbcGroups/27_14",
+  "fields": {
+    "rewards": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "rewardQuery": {
+                  "mapValue": {
+                    "fields": {
+                      "numAvailable": {
+                        "integerValue": "0"
+                      },
+                      "orderPriority": {
+                        "integerValue": "0"
+                      },
+                      "expireTime": {
+                        "integerValue": "-1"
+                      },
+                      "position": {
+                        "stringValue": ""
+                      },
+                      "startTime": {
+                        "integerValue": "0"
+                      },
+                      "leagueId": {
+                        "integerValue": "-1"
+                      },
+                      "clubId": {
+                        "integerValue": "-1"
+                      },
+                      "minRating": {
+                        "integerValue": "47"
+                      },
+                      "name": {
+                        "stringValue": ""
+                      },
+                      "ids": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": "id011"
+                            }
+                          ]
+                        }
+                      },
+                      "color": {
+                        "stringValue": "sbc_premium"
+                      },
+                      "packableOnly": {
+                        "booleanValue": false
+                      },
+                      "newProbability": {
+                        "integerValue": "100"
+                      },
+                      "cover": {
+                        "stringValue": ""
+                      },
+                      "nationId": {
+                        "integerValue": "-1"
+                      },
+                      "price": {
+                        "integerValue": "50000"
+                      },
+                      "maxRating": {
+                        "integerValue": "99"
+                      },
+                      "description": {
+                        "stringValue": ""
+                      }
+                    }
+                  }
+                },
+                "type": {
+                  "stringValue": "rewardQuery"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "type": {
+                  "stringValue": "89_special"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "1"
+                },
+                "type": {
+                  "stringValue": "token_89"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "amount": {
+                  "integerValue": "40000"
+                },
+                "type": {
+                  "stringValue": "coins"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "cellColor": {
+      "stringValue": "purple"
+    },
+    "category": {
+      "stringValue": "league"
+    },
+    "id": {
+      "integerValue": "14"
+    },
+    "url": {
+      "stringValue": "__CDN_BASE__/sbc/dobrinGroup.png"
+    },
+    "players": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "94"
+                },
+                "PHY": {
+                  "integerValue": "75"
+                },
+                "itemId": {
+                  "integerValue": "706286"
+                },
+                "control": {
+                  "integerValue": "93"
+                },
+                "clubId": {
+                  "integerValue": "114605"
+                },
+                "date": {
+                  "integerValue": "30"
+                },
+                "color": {
+                  "stringValue": "sbc_premium"
+                },
+                "DEF": {
+                  "integerValue": "45"
+                },
+                "inTokens": {
+                  "booleanValue": false
+                },
+                "altPositions": {
+                  "stringValue": "CM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "88"
+                },
+                "id": {
+                  "stringValue": "id011"
+                },
+                "DRI": {
+                  "integerValue": "95"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "2"
+                },
+                "leagueId": {
+                  "integerValue": "330"
+                },
+                "position": {
+                  "stringValue": "CAM"
+                },
+                "inPicks": {
+                  "booleanValue": false
+                },
+                "packable": {
+                  "integerValue": "-2"
+                },
+                "normalFaceUrl": {
+                  "stringValue": ""
+                },
+                "attack": {
+                  "integerValue": "91"
+                },
+                "SHO": {
+                  "integerValue": "91"
+                },
+                "attributes": {
+                  "mapValue": {}
+                },
+                "name": {
+                  "stringValue": "Dobrin"
+                },
+                "tradable": {
+                  "booleanValue": false
+                },
+                "rating": {
+                  "integerValue": "93"
+                },
+                "nationId": {
+                  "integerValue": "39"
+                },
+                "defense": {
+                  "integerValue": "71"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "sbcs": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110752"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "6"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Botoșani"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110752"
+                },
+                "formation": {
+                  "stringValue": "4-2-3-1"
+                },
+                "id": {
+                  "integerValue": "10280"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Botoșani, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "114385"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "5"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "CFR 1907 Cluj"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_114385"
+                },
+                "formation": {
+                  "stringValue": "3-4-1-2"
+                },
+                "id": {
+                  "integerValue": "10281"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, CFR 1907 Cluj, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "113449"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Corvinul 1921 Hunedoara"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "3000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_113449"
+                },
+                "formation": {
+                  "stringValue": "4-3-3 (4)"
+                },
+                "id": {
+                  "integerValue": "10282"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Corvinul 1921 Hunedoara, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "100757"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "2"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Dinamo 1948"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "3000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_100757"
+                },
+                "formation": {
+                  "stringValue": "5-3-2"
+                },
+                "id": {
+                  "integerValue": "10283"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Dinamo 1948, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "100759"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "5"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "FC Argeş"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "gold"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_100759"
+                },
+                "formation": {
+                  "stringValue": "4-1-2-1-2 (2)"
+                },
+                "id": {
+                  "integerValue": "10284"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, FC Argeş, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "100761"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "3"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "FCSB"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_64"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_100761"
+                },
+                "formation": {
+                  "stringValue": "4-2-2-2"
+                },
+                "id": {
+                  "integerValue": "10285"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, FCSB, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "114546"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "4"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "FK Csíkszereda"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "totw"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_114546"
+                },
+                "formation": {
+                  "stringValue": "3-5-2"
+                },
+                "id": {
+                  "integerValue": "10286"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, FK Csíkszereda, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110075"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Farul Constanța"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110075"
+                },
+                "formation": {
+                  "stringValue": "4-3-1-2"
+                },
+                "id": {
+                  "integerValue": "10287"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Farul Constanța, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110072"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "5"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Oțelul Galați"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110072"
+                },
+                "formation": {
+                  "stringValue": "4-2-3-1 (2)"
+                },
+                "id": {
+                  "integerValue": "10288"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Oțelul Galați, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110078"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Petrolul"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110078"
+                },
+                "formation": {
+                  "stringValue": "4-4-2"
+                },
+                "id": {
+                  "integerValue": "10289"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Petrolul, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "310"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "9"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "6"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Rapid 1923"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "3000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_310"
+                },
+                "formation": {
+                  "stringValue": "4-5-1"
+                },
+                "id": {
+                  "integerValue": "10290"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Rapid 1923, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "113378"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Sepsi OSK"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "gold"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_113378"
+                },
+                "formation": {
+                  "stringValue": "4-1-4-1"
+                },
+                "id": {
+                  "integerValue": "10291"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Sepsi OSK, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110750"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "5"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "UTA Arad"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110750"
+                },
+                "formation": {
+                  "stringValue": "3-4-3"
+                },
+                "id": {
+                  "integerValue": "10292"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, UTA Arad, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "110751"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "7"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "4"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Univ. Cluj"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_110751"
+                },
+                "formation": {
+                  "stringValue": "4-3-3"
+                },
+                "id": {
+                  "integerValue": "10293"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Univ. Cluj, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "308"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "8"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "3"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Univ. Craiova"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "bronze"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "5000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_308"
+                },
+                "formation": {
+                  "stringValue": "5-2-3"
+                },
+                "id": {
+                  "integerValue": "10294"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Univ. Craiova, to earn packs and coins."
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "numAvailable": {
+                  "integerValue": "1"
+                },
+                "categoryColors": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#32226B"
+                      },
+                      {
+                        "stringValue": "#F1DEB1"
+                      }
+                    ]
+                  }
+                },
+                "expireTime": {
+                  "integerValue": "-1"
+                },
+                "startTime": {
+                  "integerValue": "-1"
+                },
+                "category": {
+                  "stringValue": "CLUBS"
+                },
+                "marqueeType": {
+                  "stringValue": "none"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "11"
+                            },
+                            "attribute": {
+                              "stringValue": "113182"
+                            },
+                            "type": {
+                              "stringValue": "club"
+                            },
+                            "minmax": {
+                              "stringValue": "exactly"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "4"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "nations"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "9"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "bronze_cards"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "value": {
+                              "integerValue": "30"
+                            },
+                            "attribute": {
+                              "stringValue": ""
+                            },
+                            "type": {
+                              "stringValue": "chemistry"
+                            },
+                            "minmax": {
+                              "stringValue": "min"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "name": {
+                  "stringValue": "Voluntari"
+                },
+                "difficulty": {
+                  "stringValue": "medium"
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "gold_super"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "silver"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "4000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "url": {
+                  "stringValue": "club_large_113182"
+                },
+                "formation": {
+                  "stringValue": "4-4-1-1"
+                },
+                "id": {
+                  "integerValue": "10295"
+                },
+                "description": {
+                  "stringValue": "Exchange a squad of players featuring one of the Romanian Superliga clubs, Voluntari, to earn packs and coins."
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "name": {
+      "stringValue": "Romanian Superliga"
+    },
+    "description": {
+      "stringValue": "Exchange teams from the Romanian Superliga to earn a Hero card of Nicolae Dobrin, one of Romania’s greatest players and an FC Argeș legend."
+    }
+  },
+  "createTime": "2026-10-21T16:55:26.255518Z",
+  "updateTime": "2026-10-21T16:55:26.255518Z"
+}

@@ -1,0 +1,265 @@
+/* Fatal generator: automatic mode (tile grid + full-width detail, tiles share evoTiles.css) and the card-swap editor
+   shared with the advanced creator. Uses the shared tokens in tokens.css. */
+
+/* ---- Series logo (tiles and detail hero) ---- */
+/* "70 SERIES": the game's neon-outlined slanted number (blue stroke, dark fill, glow) + white "SERIES". */
+.fg-series {
+  --series-stroke: #d9a441;
+  --series-glow: rgba(227,176,75, 0.7);
+  flex: none; display: inline-flex; align-items: flex-end; gap: 3px;
+  transform: skewX(-9deg); transform-origin: bottom left;
+}
+.fg-series b {
+  font: 700 30px/0.86 var(--font-card); font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+  color: rgba(70,45,8, 0.55);
+  -webkit-text-stroke: 1.4px var(--series-stroke);
+  text-shadow: 0 0 6px var(--series-glow), 0 0 16px rgba(227,176,75, 0.35);
+  transition: text-shadow 0.18s var(--ease), -webkit-text-stroke-color 0.18s var(--ease);
+}
+.fg-series i {
+  margin-bottom: 2px; font: 700 9px/1 var(--font-card); font-style: normal; letter-spacing: 0.08em; color: #fff;
+}
+.fg-series.row { width: 62px; }
+.sbc-row:hover .fg-series b, .fg-tile:hover .fg-series b { --series-stroke: #f6d58a; }
+.sbc-row.on .fg-series { --series-stroke: #ffe6a8; --series-glow: rgba(246,213,138, 0.95); }
+.sbc-row.on .fg-series b { text-shadow: 0 0 8px var(--series-glow), 0 0 22px rgba(227,176,75, 0.55); }
+.fg-series.hero { position: relative; z-index: 1; padding: 0 6px; }
+.fg-series.hero b { font-size: 72px; -webkit-text-stroke-width: 2.4px; text-shadow: 0 0 10px var(--series-glow), 0 0 30px rgba(227,176,75, 0.45); }
+.fg-series.hero i { margin-bottom: 8px; font-size: 18px; }
+
+/* ---- Detail (right) ---- */
+.fg-body { grid-template-columns: minmax(0, var(--pitch-fit)) minmax(340px, 1fr); }
+/* No empty bands: the pitch is as big as the window height allows (--pitch-fit) and the side column takes ALL the rest. */
+.fg-body .gen-pitch { width: 100%; margin: 0; }
+/* Side column (narrow layout): two groups, bonuses + rewards and the stats; side by side when there is room. */
+.fg-aside { grid-template-columns: repeat(auto-fit, minmax(max(280px, 40%), 1fr)); align-content: start; gap: 8px; }
+.fg-col { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fg-aside > .es-removed, .fg-aside > .swap { grid-column: 1 / -1; }
+.fg-aside .sbc-card { padding: 9px 11px 10px; }
+.fg-aside .gen-h2 { margin: 0 0 7px; font-size: 14px; }
+.fg-aside .gen-summary { grid-template-columns: minmax(0, 1fr); }
+.fg-aside .gen-summary > .gen-legend, .fg-aside .gen-summary > .gen-tiles { grid-column: 1 / -1; }
+
+/* Wide window: the pitch is sized from the window HEIGHT (--fit-h = room from the top of the detail to the bottom of the
+   page, measured by useFit) so the whole pitch shows without scrolling; the header sits over the right column, which
+   fills the pitch's height (bonuses + rewards | stats). The chemistry table and the duel guide go full width below. */
+@media (min-width: 1261px) {
+  .fg-detail {
+    --fg-pw: clamp(400px, calc(var(--fit-h, 780px) * 0.78), min(1100px, calc(100% - 560px)));
+    grid-template-columns: var(--fg-pw) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 8px 14px;
+  }
+  .fg-detail > .fg-hero { grid-column: 2; grid-row: 1; padding: 10px 16px; gap: 14px; }
+  .fg-detail > .fg-body { display: contents; }
+  .fg-detail .es-pitch { grid-column: 1; grid-row: 1 / span 2; align-self: start; }
+  .fg-detail .fg-aside { grid-column: 2; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: stretch; }
+  .fg-detail > :not(.fg-hero, .fg-body) { grid-column: 1 / -1; }
+  .fg-detail .fg-hero .sbc-title { margin: 0 0 2px; font-size: 21px; }
+  .fg-detail .fg-hero .sbc-desc { margin: 0 0 6px; font-size: 12.5px; }
+  .fg-detail .fg-series.hero b { font-size: 54px; }
+  .fg-detail .fg-series.hero i { margin-bottom: 6px; font-size: 15px; }
+  /* Each column stretches to the pitch's height; its cards share the room so nothing is left empty. */
+  .fg-detail .fg-col { display: flex; flex-direction: column; }
+  .fg-detail .fg-col > * { flex: 1 1 auto; }
+  .fg-detail .fg-col > .fg-edited { flex: 0 0 auto; }
+  .fg-detail .fg-col > .sbc-card { display: flex; flex-direction: column; }
+  .fg-detail .fg-col > .sbc-card > :is(ul, p) { flex: 1; justify-content: space-evenly; }
+  .fg-detail .fg-aside .gen-summary { align-content: space-between; }
+  /* Bigger type and art than the narrow layout: the two columns are as tall as the pitch, so use that room. */
+  .fg-detail .fg-aside .sbc-card { padding: 14px 16px 16px; }
+  .fg-detail .fg-aside .gen-h2 { margin-bottom: 12px; font-size: 16px; }
+  .fg-detail .fg-bonus-list { gap: 14px; }
+  .fg-detail .fg-bonus-list li { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
+  .fg-detail .fg-bonus-art { width: 40px; height: 44px; }
+  .fg-detail .fg-bonus-art.card { width: 34px; height: 42px; }
+  .fg-detail .fg-bonus-art.team svg { width: 24px; height: 24px; }
+  .fg-detail .fg-bonus-target { font-size: 14px; }
+  .fg-detail .fg-bonus-stats { font-size: 13px; }
+  .fg-detail .fg-aside .sbc-rewards.compact { gap: 10px; }
+  .fg-detail .fg-aside .sbc-rewards.compact .sbc-reward { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .fg-detail .fg-aside .sbc-rewards.compact .sbc-reward-art { width: 64px; min-height: 52px; }
+  .fg-detail .fg-aside .sbc-rewards.compact .sbc-reward-art img { max-width: 58px; max-height: 64px; }
+  .fg-detail .fg-aside .sbc-rewards.compact .sbc-reward-text b { font-size: 14px; }
+  .fg-detail .fg-aside .sbc-rewards.compact .sbc-reward-text span { font-size: 12.5px; }
+  .fg-detail .fg-aside .gen-tile { padding: 12px 8px 14px; }
+  .fg-detail .fg-aside .gen-tile .gen-stat-label { font-size: 12px; }
+  .fg-detail .fg-aside .gen-tile .gen-stat-num { font-size: 28px; }
+  .fg-detail .fg-aside .gen-tile .gen-stat-num small { font-size: 14px; }
+  .fg-detail .fg-aside .gen-wdlbox { padding: 12px 14px; gap: 10px; }
+  .fg-detail .fg-aside .gen-team-list, .fg-detail .fg-aside .gen-meta { padding: 12px 14px; font-size: 13.5px; gap: 6px; }
+  .fg-detail .fg-aside .gen-legend { font-size: 12px; }
+  .fg-detail .fg-aside .gen-rate dd { font-size: 20px; }
+  .fg-detail .fg-aside .gen-rate dt { font-size: 12px; }
+  .fg-detail .fg-aside .gen-wdl-bar { height: 8px; }
+}
+
+.fg-bonus-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.fg-bonus-list li {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 9px;
+  padding-left: 8px; border-left: 2px solid var(--line-strong);
+}
+.fg-bonus-list li.team { border-left-color: var(--neon); }
+.fg-bonus-text { display: grid; gap: 1px; min-width: 0; }
+.fg-bonus-target { font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+.fg-bonus-stats { font-size: 12px; color: var(--neon); }
+/* Bonus visual: mini card of the type, crest / league logo / flag, or a line icon for team-wide conditions. */
+.fg-bonus-art { position: relative; display: grid; place-items: center; width: 30px; height: 34px; }
+.fg-bonus-art img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55)); }
+.fg-bonus-art.card { width: 26px; height: 32px; margin: 1px 2px; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong); }
+.fg-bonus-art.card img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: none; }
+.fg-bonus-art.team { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--neon-soft); color: var(--neon); }
+.fg-bonus-art.team svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.fg-aside .sbc-free { margin: 0; font-size: 12px; }
+
+/* Compact rewards (RewardList compact) */
+.fg-aside .sbc-rewards.compact { gap: 5px; }
+.fg-aside .sbc-rewards.compact .sbc-reward { grid-template-columns: 48px minmax(0, 1fr); gap: 8px; }
+.fg-aside .sbc-rewards.compact .sbc-reward-art { width: 48px; min-height: 40px; }
+.fg-aside .sbc-rewards.compact .sbc-reward-art img { max-width: 44px; max-height: 50px; }
+.fg-aside .sbc-rewards.compact .sbc-reward-text b { font-size: 12.5px; }
+.fg-aside .sbc-rewards.compact .sbc-reward-text span { font-size: 11px; line-height: 1.3; }
+.fg-edited {
+  margin: 0; padding: 10px 12px; border: 1px solid rgba(255, 196, 61, 0.35); border-radius: var(--radius-sm);
+  background: rgba(255, 196, 61, 0.07); color: var(--draw); font-size: 12px; line-height: 1.4;
+}
+.fg-edited button {
+  margin-left: 8px; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px;
+  background: transparent; color: inherit; font: 600 11px var(--font-ui); cursor: pointer;
+}
+.fg-edited button:hover { background: rgba(255, 196, 61, 0.15); }
+
+/* ---- Card-swap editor (EditableSquad + SwapPicker) ---- */
+.es { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+.es-pitch { position: relative; min-width: 0; }
+.es-aside { display: grid; gap: 14px; min-width: 0; }
+
+.es-remove {
+  position: absolute;
+  top: 0; right: 6%;
+  width: 24px; height: 24px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 999px;
+  background: var(--loss); color: #1a0410;
+  font: 800 1rem/1 var(--font-ui);
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.14s var(--ease), transform 0.14s var(--ease);
+  z-index: 5;
+}
+.gen-slot-inner:hover .es-remove,
+.gen-slot-inner:focus-within .es-remove { opacity: 1; transform: scale(1); }
+@media (hover: none) { .es-remove { opacity: 0.85; } }
+
+.es-slot {
+  width: var(--card-w, 72px);
+  aspect-ratio: 645 / 791;
+  display: grid; place-items: center;
+  padding: 0;
+  border: 2px dashed var(--line-strong);
+  border-radius: 8px;
+  background: rgba(160,140,100, 0.16);
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+.es-slot:hover, .es-slot.on { background: rgba(227,176,75, 0.1); border-color: var(--neon); }
+.es-slot.on { box-shadow: 0 0 16px rgba(227,176,75, 0.45); }
+.es-slot span { font: 300 2rem/1 var(--font-ui); color: #fff; }
+
+.swap {
+  position: sticky; top: 12px;
+  display: grid; gap: 10px; align-content: start;
+  max-height: calc(100vh - var(--titlebar-h) - 40px); overflow-y: auto;
+  padding: 14px 16px 16px;
+  animation: swap-in 0.2s var(--ease);
+}
+@keyframes swap-in { from { opacity: 0; transform: translateX(10px); } }
+.swap-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.swap-kicker { margin: 0; color: var(--neon); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.swap-title { margin: 2px 0 0; font-size: 20px; font-weight: 800; }
+.swap-close {
+  width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  color: var(--text-2); font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.swap-close:hover { color: var(--text); border-color: var(--line-strong); }
+.swap-search {
+  width: 100%; height: 38px; padding: 0 12px;
+  background: rgba(12, 9, 7, 0.85); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  color: var(--text); font: 13px var(--font-ui); user-select: text;
+}
+.swap-search:focus { outline: none; border-color: var(--neon); box-shadow: var(--glow-strong); }
+.swap-note { margin: 0; color: var(--text-3); font-size: 12px; }
+.swap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.swap-card {
+  position: relative; display: grid; justify-items: center; width: 100%; padding: 4px 0;
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; cursor: pointer;
+  transition: transform 0.16s var(--ease), background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.swap-card:hover { transform: translateY(-3px); background: rgba(227,176,75, 0.06); border-color: var(--line-strong); }
+.swap-card:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.swap-card.current { border-color: var(--neon); background: var(--neon-soft); }
+.swap-tag {
+  position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+  padding: 1px 8px; border-radius: 999px; background: var(--neon); color: #1a1206;
+  font: 700 10px var(--font-ui); letter-spacing: 0.04em;
+}
+
+/* Responsive: scale down to one column, never clip. */
+@media (max-width: 1260px) {
+  .fg-body, .es { grid-template-columns: minmax(0, 1fr); }
+  .swap { position: static; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swap { animation: none; }
+  .swap-card, .es-slot, .es-remove { transition: none; }
+}
+
+/* Status of the squads made with the user's LTM / evolved cards, and the tag on the plantillas that use them. */
+.fg-status { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--surface-2, rgba(255,255,255,.06)); font-size: 0.9rem; }
+.fg-status p { margin: 0 0 8px; }
+.fg-status.ok { border-left: 3px solid var(--accent, #4fd1a5); }
+.fg-status.warn { border-left: 3px solid #e5484d; }
+.fg-mine-tag { flex: none; padding: 1px 6px; border-radius: 999px; font-size: 0.68rem; font-weight: 700; background: var(--accent, #4fd1a5); color: #06130e; }
+
+/* Status of the squads made with the user's LTM / evolved cards, and the tag on the plantillas that use them. */
+
+/* Plantilla tiles reuse the evolution tile styles (evoTiles.css) */
+.fg-tile .fg-mine-tag { justify-self: start; }
+.gen-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; min-width: 0; }
+
+/* "No la tengo": marks the card on the pitch as missing (top-left corner, mirrors the × on the right). */
+.es-missing {
+  position: absolute;
+  top: 0; left: 4%;
+  height: 20px; padding: 0 7px;
+  border: 0; border-radius: 999px;
+  background: var(--draw); color: #1a1204;
+  font: 800 9px/1 var(--font-ui); letter-spacing: 0.02em; white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.14s var(--ease), transform 0.14s var(--ease);
+  z-index: 5;
+}
+.gen-slot-inner:hover .es-missing,
+.gen-slot-inner:focus-within .es-missing { opacity: 1; transform: scale(1); }
+@media (hover: none) { .es-missing { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { .es-missing { transition: none; } }
+.es-missing-icon { display: none; }
+
+/* Mobile: the cards are small, so the two corner buttons shrink to small circles (the global 44px button rule made them
+   cover the whole card). Each keeps a ~36px invisible hit area (::before) so it is still easy to tap. */
+@media (max-width: 900px) {
+  .es-missing, .es-remove { min-height: 0; min-width: 0; width: 20px; height: 20px; padding: 0; top: -10px; }
+  .es-missing { left: -2%; display: grid; place-items: center; }
+  .es-remove { right: -2%; font-size: 13px; }
+  .es-missing-text { display: none; }
+  .es-missing-icon { display: block; font: 800 13px/1 var(--font-ui); }
+  .es-missing::before, .es-remove::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+}
+
+/* What a replacement does to the whole team (the list stays sorted by the card's best stat). */
+.swap-impact { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-3); }
+.swap-impact.up { color: var(--win); }
+.swap-impact.down { color: var(--loss); }
+.swap-impact.wait { opacity: 0.6; }

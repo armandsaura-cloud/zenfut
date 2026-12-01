@@ -1,0 +1,95 @@
+/* ---- Evolutions page: tabs, tile grid, detail header and "Mis evos" ---- */
+
+.evo-tabs { justify-self: start; max-width: 100%; overflow-x: auto; }
+.evo-tabs button { white-space: nowrap; }
+.evo-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.evo-empty { margin: 0; padding: 18px; color: var(--text-3); }
+
+/* Tile grid */
+.evo-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none;
+}
+.evo-grid > li { display: flex; min-width: 0; }
+.evo-tile {
+  position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; min-height: 44px; padding: 14px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); font: inherit; text-align: left;
+  cursor: pointer; transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.evo-tile::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--neon); opacity: 0.7; }
+.evo-tile.elite::before { background: var(--elite); }
+.evo-tile:hover { transform: translateY(-2px); border-color: var(--line-strong); background: var(--neon-soft); }
+.evo-tile:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.evo-tile-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.evo-tile-icon { flex: none; width: auto; max-width: 56px; height: 20px; object-fit: contain; }
+.evo-tile-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.evo-tile-pts {
+  flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(227,176,75, 0.1); color: var(--neon);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.evo-tile.elite .evo-tile-pts { color: var(--elite); }
+.evo-tile-meta { color: var(--text-3); font-size: 12px; }
+.evo-tile-elite { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.evo-tile-rating { display: grid; gap: 2px; min-width: 0; }
+.evo-tile-rating b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.evo-tile-std { display: grid; gap: 4px; min-width: 0; }
+.evo-tile-count { color: var(--neon); font-size: 13px; font-weight: 700; }
+.evo-tile-ovr { margin-top: 2px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.evo-tile-req { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
+.evo-tile-req b { color: var(--text); font-weight: 600; }
+
+/* Detail header */
+.evo-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.evo-detail-title { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
+.evo-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(19, 15, 10, 0.85); color: var(--neon); font: 700 14px var(--font-ui); cursor: pointer;
+  transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.evo-back:hover { border-color: var(--line-strong); background: var(--neon-soft); }
+.evo-back:focus-visible, .evo-mine-link:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+.evo-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* "Add to my evos" panel inside a standard evo */
+.evo-mine-add { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 18px; }
+.evo-mine-add p { margin: 0; }
+
+/* "Mis evos" tab */
+.evo-mine, .evo-mine-empty-box { display: grid; gap: 12px; padding: 16px 18px 18px; min-width: 0; justify-items: start; }
+.evo-mine p, .evo-mine-empty-box p, .evo-mine-empty-box .gen-h2 { margin: 0; }
+.evo-mine-note, .evo-mine-evo, .evo-mine-stale { color: var(--text-3); font-size: 0.85rem; }
+.evo-mine-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.evo-mine-item { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(12, 9, 7, 0.6); }
+.evo-mine-name { font-size: 0.85rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.evo-mine-link {
+  min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--neon); font: 600 0.8rem var(--font-ui);
+  text-align: center; text-decoration: underline; cursor: pointer; overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .evo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evo-tabs button { padding: 8px 12px; font-size: 0.85rem; }
+}
+@media (max-width: 560px) {
+  .evo-grid { grid-template-columns: minmax(0, 1fr); }
+  .evo-mine-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evo-tile, .evo-back { transition: none; }
+  .evo-tile:hover { transform: none; }
+}
+
+/* Plantilla still being generated: same box as a finished tile, not clickable, with a slow shimmer. */
+.evo-tile.fg-generating { min-height: 188px; cursor: default; opacity: 0.85; }
+.evo-tile.fg-generating:hover { transform: none; border-color: var(--line); background: var(--surface); }
+.fg-generating-body { display: grid; gap: 8px; align-content: center; flex: 1; }
+.fg-generating-card { width: 90px; height: 118px; border-radius: 10px; background: rgba(227, 176, 75, 0.08); border: 1px solid rgba(227, 176, 75, 0.12); box-sizing: border-box; }
+.fg-generating-line { height: 10px; border-radius: 6px; background: rgba(227, 176, 75, 0.08); }
+.fg-generating-line.short { width: 55%; }
+.fg-generating-row { display: flex; align-items: center; gap: 14px; }
+/* Placeholders breathe in gold (opacity only, compositor-friendly) instead of the old paint-heavy shimmer. */
+.fg-generating-card, .fg-generating-line { animation: fg-breathe 2.2s ease-in-out infinite; }
+.fg-generating-line.short { animation-delay: 0.35s; }
+@keyframes fg-breathe { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .fg-generating-card, .fg-generating-line { animation: none; }
+}
