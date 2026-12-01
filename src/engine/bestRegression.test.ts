@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { rowsToPlayers } from '../data/store';
 import type { EvoData, FatalData, Formation, LtmData, Player } from '../data/types';
 import type { BestTags } from './bestFile';
-import { raiseBestToPersonal } from './bestPersonalFloor';
+import { applyRaised, raiseBestToPersonal, raisedPlantillas } from './bestPersonalFloor';
 import { bestRules } from './bestRules';
 import { bestContext, bestSeedsFromFiles, bestSquad } from './bestSquads';
 import type { FatalMode } from './fatal';
@@ -93,6 +93,27 @@ describe('personal floor on the Best tab', () => {
     expect(out.raised).toBe(1);
     expect(out.squads.sim[1]!.option!.stats.win).toBe(defaults.sim[1].stats!.win);
     expect(out.squads.sim[0]).toBe(best.sim[0]);
+  });
+
+  it('the Web Worker path (raised plantillas, structured clone, applied back) gives the same squads as the direct call', { timeout: 120_000 }, () => {
+    const best = asSlots(defaults);
+    best.sim[1] = dropped(defaultResult('sim', 1));
+    const tags = noTags();
+    const direct = raiseBestToPersonal(ctx, fatal, best, tags, asSlots(defaults));
+    // What crosses the worker boundary is a structured clone (new objects, Maps kept).
+    const raised = structuredClone(raisedPlantillas(ctx, fatal, best, tags, asSlots(defaults)));
+    expect(raised.map((r) => `${r.mode}${r.index}`)).toEqual(['sim1']);
+    const applied = applyRaised(best, tags, raised, ctx.byId, formations);
+    expect(applied.squads).toEqual(direct.squads);
+    expect(applied.tags).toEqual(direct.tags);
+    // Untouched plantillas keep their objects; plain cards and the formation of a raised one are the app's own objects again.
+    expect(applied.squads.sim[0]).toBe(best.sim[0]);
+    const raisedSquad = applied.squads.sim[1]!;
+    expect(raisedSquad.formation).toBe(formations.find((f) => f.name === raisedSquad.formation!.name));
+    for (const p of raisedSquad.option!.players) {
+      if (JSON.stringify(ctx.byId.get(p.id)) === JSON.stringify(p)) expect(p).toBe(ctx.byId.get(p.id));
+    }
+    expect(applyRaised(best, tags, [], ctx.byId, formations).squads).toBe(best);
   });
 
   it('returns the same objects when no personal squad is better, or when it needs an evolved card', { timeout: 120_000 }, () => {

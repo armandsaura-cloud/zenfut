@@ -1,8 +1,9 @@
-import type { FatalData } from '../data/types';
+import type { FatalData, Formation, Player } from '../data/types';
 import type { BestTags } from './bestFile';
 import type { BestTag } from './bestPool';
 import { bestRules } from './bestRules';
 import { customCards, type BestContext } from './bestSquads';
+import type { FatalMode } from './fatal';
 import { FATAL_MODES, toEntry, type SlotSquads } from './fatalSquads';
 import type { GeneratorResult } from './optimizer';
 
@@ -54,4 +55,48 @@ export function raiseBestToPersonal(
     });
   }
   return raised === 0 ? { squads, tags, raised } : { squads: nextSquads, tags: nextTags, raised };
+}
+
+/** One plantilla the personal floor raised: its new squad and tags (what the Web Worker sends back). */
+export interface RaisedPlantilla { mode: FatalMode; index: number; result: GeneratorResult; tags: Map<string, BestTag> }
+
+/** The plantillas raiseBestToPersonal changes (only those cross the worker boundary; the rest keep their objects). */
+export function raisedPlantillas(
+  ctx: BestContext, fatal: FatalData, squads: SlotSquads, tags: BestTags, personal: SlotSquads | null,
+): RaisedPlantilla[] {
+  const floor = raiseBestToPersonal(ctx, fatal, squads, tags, personal);
+  if (floor.raised === 0) return [];
+  return FATAL_MODES.flatMap((mode) => floor.squads[mode].flatMap((result, index): RaisedPlantilla[] =>
+    (result && result !== squads[mode][index] ? [{ mode, index, result, tags: floor.tags[mode][index] }] : [])));
+}
+
+const samePlayer = (a: Player, b: Player): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * The squad of a raised plantilla as it came out of the worker (a structured clone), with its cards and formation turned
+ * back into the app's own objects when they are the same card: the views tell a plain game card from a custom one (LTM at
+ * its cap rating) by identity (byId.get(id) === card), so a copy of a plain card must become the original again.
+ */
+function rehydrate(result: GeneratorResult, byId: ReadonlyMap<string, Player>, formations: readonly Formation[]): GeneratorResult {
+  const formation = result.formation ? formations.find((f) => f.name === result.formation?.name) ?? result.formation : null;
+  if (!result.option) return { ...result, formation };
+  const players = result.option.players.map((p) => {
+    const own = byId.get(p.id);
+    return own && samePlayer(own, p) ? own : p;
+  });
+  return { ...result, formation, option: { ...result.option, players } };
+}
+
+/** The Best squads with the raised plantillas applied (the same objects back when nothing was raised). */
+export function applyRaised(
+  squads: SlotSquads, tags: BestTags, raised: readonly RaisedPlantilla[], byId: ReadonlyMap<string, Player>, formations: readonly Formation[],
+): { squads: SlotSquads; tags: BestTags } {
+  if (!raised.length) return { squads, tags };
+  const nextSquads: SlotSquads = { sim: [...squads.sim], myclub: [...squads.myclub] };
+  const nextTags: BestTags = { sim: [...tags.sim], myclub: [...tags.myclub] };
+  for (const r of raised) {
+    nextSquads[r.mode][r.index] = rehydrate(r.result, byId, formations);
+    nextTags[r.mode][r.index] = r.tags;
+  }
+  return { squads: nextSquads, tags: nextTags };
 }
