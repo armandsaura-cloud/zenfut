@@ -9,6 +9,8 @@ const { createBestPrecompute } = require('./bestPrecompute.cjs');
 const { createSquadsUploader } = require('./squadsUpload.cjs');
 const { readBodyCapped, isPngWithinLimit, MAX_IMAGE_BYTES, MAX_JSON_BYTES, MAX_PNG_SIDE } = require('./netLimits.cjs');
 const { createUpdateLog } = require('./updateLog.cjs');
+const { writeAtomic } = require('./atomicWrite.cjs');
+const { HttpError, withRetry } = require('./netRetry.cjs');
 
 /**
  * Daily data update, main-process side: disk, network and PNG decoding for the updater core
@@ -66,13 +68,6 @@ function inside(base, rel) {
   return file.startsWith(base + path.sep) ? file : null;
 }
 
-async function writeAtomic(file, content) {
-  await fsp.mkdir(path.dirname(file), { recursive: true });
-  const tmp = `${file}.tmp`;
-  await fsp.writeFile(tmp, content);
-  await fsp.rename(tmp, file);
-}
-
 /** BGRA bitmap (Windows) → RGBA. */
 function toRgba(bgra) {
   const rgba = new Uint8Array(bgra.length);
@@ -93,21 +88,31 @@ function createIO(resourceRoot) {
     return file;
   };
   // Only https on the image CDN and Firestore, and a redirect is an error: it could otherwise leave that list.
+  // The timeout starts with each request (each retry gets its own), not when the download was queued.
   const get = (url) => {
     core().assertAllowedUrl(url);
     return net.fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: { 'User-Agent': USER_AGENT }, redirect: 'error' });
   };
+  // A network error, a timeout, 429 or 5xx is tried again (netRetry.cjs); any other HTTP error is final.
+  const getChecked = async (url, read) => {
+    core().assertAllowedUrl(url);
+    return withRetry(async () => {
+      const res = await get(url);
+      if (!res.ok) {
+        await res.body?.cancel().catch(() => undefined);
+        throw new HttpError(res.status);
+      }
+      return read(res);
+    });
+  };
   return {
     async getJson(url) {
-      const res = await get(url);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return JSON.parse(Buffer.from(await readBodyCapped(res, MAX_JSON_BYTES)).toString('utf-8'));
+      return JSON.parse(Buffer.from(await getChecked(url, (res) => readBodyCapped(res, MAX_JSON_BYTES))).toString('utf-8'));
     },
     async getBytes(url) {
       // A missing, unreachable, forbidden or oversized image is retried on the next run; it never stops the update.
       try {
-        const res = await get(url);
-        return res.ok ? await readBodyCapped(res, MAX_IMAGE_BYTES) : null;
+        return await getChecked(url, (res) => readBodyCapped(res, MAX_IMAGE_BYTES));
       } catch {
         return null;
       }

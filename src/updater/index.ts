@@ -2,7 +2,7 @@
 export {
   completeFatalSquads, isActive, readState, rollback, runUpdate, type FatalCompletion, type RunResult, type RunnerIO, type UpdateState,
 } from './runner';
-export { TASK_NAME, taskXml } from './schedule';
+export { isTaskDisabled, isTaskOutdated, TASK_NAME, taskXml } from './schedule';
 export { computeFatalSquadsJob, fatalSquadsJobKey, type FatalSquadsJob } from './fatalSquadsJob';
 export { computePersonalFatal, planPersonalFatal, type PersonalFatalJob } from './personalFatal';
 export { completeFromPartial, emptyPartialFatal, fatalFileState, readPartialFatal, withPartialEntry } from '../engine/fatalSquads';

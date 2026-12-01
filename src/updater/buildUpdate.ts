@@ -66,7 +66,13 @@ export interface Changes {
   gameVersion: string | null;
 }
 export interface Problems { errors: string[]; warnings: string[] }
-export interface UpdateResult { bundle: Bundle; changes: Changes; problems: Problems }
+/** Server collections whose cards go into the data (a rejected card there makes the run retry that collection next time). */
+export type CardSource = 'updates' | 'sbcGroups' | 'objectives' | 'evosElite';
+export interface UpdateResult {
+  bundle: Bundle; changes: Changes; problems: Problems;
+  /** Collections with at least one card that failed validation (their valid cards are still installed). */
+  rejectedFrom: CardSource[];
+}
 
 export const NO_CHANGES: Changes = {
   newCards: [], changedCards: 0, newGroups: [], changedGroups: [], newEvos: [], newEvosStandard: [],
@@ -283,16 +289,22 @@ export function buildUpdate(base: Bundle, server: ServerSnapshot, options: Updat
   const backgrounds = new Set(Object.keys(cardStyles));
 
   // Cards: batches in order, then the cards of the SBC groups and of the elite evos.
+  const rejectedFrom = new Set<CardSource>();
   let rejected = 0;
-  // The reward cards of objective groups are only published inside the group (e.g. the World POTM nominees).
-  const incoming = [...bySeason(server.updates).map((d) => decodeDoc(d).players), ...groupDocs.map((g) => g.players),
-    ...objectiveDocs.map((d) => decodeDoc(d).players),
-    ...list(eliteDoc?.evos).map((e) => (e as Record<string, unknown> | null)?.players)].flatMap((cards) => {
+  const readCards = (source: CardSource, cards: unknown) => {
     const read = readPlayers(cards);
+    if (read.rejected) rejectedFrom.add(source);
     rejected += read.rejected;
     return read.players;
-  });
-  if (rejected) warnings.push(`${rejected} cartas del servidor venían incompletas y se han ignorado.`);
+  };
+  // The reward cards of objective groups are only published inside the group (e.g. the World POTM nominees).
+  const incoming = [
+    ...bySeason(server.updates).flatMap((d) => readCards('updates', decodeDoc(d).players)),
+    ...groupDocs.flatMap((g) => readCards('sbcGroups', g.players)),
+    ...objectiveDocs.flatMap((d) => readCards('objectives', decodeDoc(d).players)),
+    ...list(eliteDoc?.evos).flatMap((e) => readCards('evosElite', (e as Record<string, unknown> | null)?.players)),
+  ];
+  if (rejected) warnings.push(`${rejected} cartas del servidor venían incompletas y se han ignorado (se volverá a intentar en la próxima actualización).`);
   const merged = mergePlayers(base.players, incoming, backgrounds);
   const rows = restyle(base.players.cols, merged, new Set(added.map(([id]) => id)), backgrounds);
   const players = { cols: base.players.cols, rows };
@@ -331,7 +343,7 @@ export function buildUpdate(base: Bundle, server: ServerSnapshot, options: Updat
   const lookups = recount(base.lookups, players.cols, rows, rarityNames, options.hasImage ?? (() => false));
   const bundle = { players, lookups, sbcs, evos, cardStyles, fatal, objectives };
   const changes = diffBundles(base, bundle, gameVersion, (id) => rarityNames.get(id) ?? titleCase(id));
-  return { bundle, changes, problems: { errors: validateBundle(base, bundle).errors, warnings } };
+  return { bundle, changes, problems: { errors: validateBundle(base, bundle).errors, warnings }, rejectedFrom: [...rejectedFrom] };
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;

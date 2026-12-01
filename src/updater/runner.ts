@@ -20,6 +20,8 @@ export const BUNDLED_GAME_VERSION = '27.1';
 const PAGE_SIZE = 300;
 const MAX_PAGES = 10;
 const DOWNLOADS_AT_ONCE = 4;
+/** Firestore documents downloaded at once. */
+const DOCS_AT_ONCE = 8;
 /** Tries per card design image before falling back to the copy already downloaded. */
 const DESIGN_ATTEMPTS = 2;
 const DATA_FILES = { players: 'players.json', lookups: 'lookups.json', sbcs: 'sbcs.json', evos: 'evos.json', cardStyles: 'card_styles.json', fatal: 'fatal.json', objectives: 'objectives.json' } as const;
@@ -79,6 +81,11 @@ export interface UpdateState {
   fatalSeen: string | null;
   /** "<id>@<updateTime>" of the season 27 objective groups already processed (new groups do not always bump the config). */
   objectivesSeen: string | null;
+  /**
+   * Hash of "<collection>/<id>@<updateTime>" of every season 27 document of updates, sbcGroups, images and evosElite: an edit
+   * of an existing document changes it. Not advanced while a source had cards that failed validation (they are retried).
+   */
+  sourcesSeen: string | null;
   /** FATAL_SQUADS_VERSION the in-use squads were computed with: a new generator recomputes them even with no new data. */
   fatalSquadsVersion: number | null;
   lastCheck: string | null;
@@ -89,7 +96,7 @@ export interface UpdateState {
 
 const EMPTY_STATE: UpdateState = {
   current: null, previous: null, baseBundle: null, configId: null, gameVersionSeen: null, standardSeen: null,
-  fatalSeen: null, objectivesSeen: null, fatalSquadsVersion: null, lastCheck: null, lastResult: null, lastUpdate: null,
+  fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null, lastCheck: null, lastResult: null, lastUpdate: null,
 };
 
 export async function readState(io: RunnerIO): Promise<UpdateState> {
@@ -147,8 +154,32 @@ async function getDoc(io: RunnerIO, collection: string, ref: { id: string; updat
   return doc;
 }
 
-const getAll = async (io: RunnerIO, collection: string, refs: { id: string; updateTime: string }[]) =>
-  Promise.all(refs.map((r) => getDoc(io, collection, r)));
+/** The documents, at most DOCS_AT_ONCE requests at a time (results in the order of `refs`). */
+async function getAll(io: RunnerIO, collection: string, refs: { id: string; updateTime: string }[]): Promise<FsDocument[]> {
+  const out: FsDocument[] = new Array(refs.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(DOCS_AT_ONCE, refs.length) }, async () => {
+    while (next < refs.length) {
+      const i = next++;
+      out[i] = await getDoc(io, collection, refs[i]);
+    }
+  }));
+  return out;
+}
+
+/** Short stable hash (cyrb53) of a string, as hex: the fingerprint of a list of document versions. */
+function hashText(text: string): string {
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
 
 async function readBundle(read: (file: string) => Promise<unknown>): Promise<Bundle> {
   const entries = await Promise.all(Object.entries(DATA_FILES).map(async ([k, f]) => [k, await read(f)] as const));
@@ -305,7 +336,10 @@ function asFirstSeen(raw: unknown): Record<string, string> {
 /**
  * When each card first showed up in the app's data (home screen "Cartas nuevas"): the map of the update in use (else the
  * installed one) plus every card of the new bundle that neither that map nor the installed players know, stamped now.
- * Earlier dates are kept; entries older than FIRST_SEEN_KEEP_DAYS are dropped.
+ * Earlier dates are kept. An entry older than FIRST_SEEN_KEEP_DAYS is dropped only when it is no longer needed: its card
+ * is installed with the app (never stamped) or no longer in the data. A card that is still new to the installed data keeps
+ * its old stamp, otherwise it would be stamped "now" again and reappear as new (the file stays bounded by the cards an
+ * update adds on top of the installed data).
  */
 async function saveFirstSeen(io: RunnerIO, dir: string, bundle: Bundle, inUse: string | null): Promise<void> {
   const now = io.now();
@@ -319,7 +353,8 @@ async function saveFirstSeen(io: RunnerIO, dir: string, bundle: Bundle, inUse: s
     if (!(id in merged) && !installedIds.has(id)) merged[id] = now.toISOString();
   }
   const oldest = now.getTime() - FIRST_SEEN_KEEP_DAYS * 86_400_000;
-  const kept = Object.entries(merged).filter(([, at]) => Date.parse(at) >= oldest);
+  const inBundle = new Set(bundle.players.rows.map((r) => r[0] as string));
+  const kept = Object.entries(merged).filter(([id, at]) => Date.parse(at) >= oldest || (inBundle.has(id) && !installedIds.has(id)));
   await io.store.writeJson(`${dir}/${FIRST_SEEN_FILE}`, Object.fromEntries(kept));
 }
 
@@ -356,16 +391,19 @@ export async function runUpdate(io: RunnerIO, options: { force?: boolean } = {})
     const fatalSeen = `${fatalSimRef?.updateTime ?? ''}|${fatalMyclubRef?.updateTime ?? ''}`;
     const objectiveRefs = await listDocs(io, 'objectives', warnings);
     const objectivesSeen = objectiveRefs.length ? objectiveRefs.map((r) => `${r.id}@${r.updateTime}`).sort().join('|') : null;
+    // Documents edited in place (same id, new updateTime) do not touch the config either: fingerprint their versions.
+    const [updates, sbcGroups, images, eliteRefs] = await Promise.all(
+      ['updates', 'sbcGroups', 'images', 'evosElite'].map((c) => listDocs(io, c, warnings)),
+    );
+    const sourcesSeen = hashText([['updates', updates], ['sbcGroups', sbcGroups], ['images', images], ['evosElite', eliteRefs]]
+      .flatMap(([c, refs]) => (refs as { id: string; updateTime: string }[]).map((r) => `${c}/${r.id}@${r.updateTime}`)).sort().join('|'));
     if (!options.force && state.configId === latest.id && state.baseBundle === meta.generatedAt
-        && state.standardSeen === standardSeen && state.fatalSeen === fatalSeen && state.objectivesSeen === objectivesSeen
+        && state.sourcesSeen === sourcesSeen && state.standardSeen === standardSeen && state.fatalSeen === fatalSeen && state.objectivesSeen === objectivesSeen
         && state.fatalSquadsVersion === FATAL_SQUADS_VERSION) {
       return await saveResult(io, state, { status: 'unchanged', summary: 'Sin novedades', warnings: [], errors: [], changes: null });
     }
 
     const config = decodeDoc(await getDoc(io, 'configs', latest));
-    const [updates, sbcGroups, images, eliteRefs] = await Promise.all(
-      ['updates', 'sbcGroups', 'images', 'evosElite'].map((c) => listDocs(io, c, warnings)),
-    );
     const eliteRef = eliteRefs.find((r) => seasonNumber(r.id) === config.evosElite);
     const [updateDocs, groupDocs, imageDocs, objectiveDocs, eliteDocs, standardDoc, fatalSimDoc, fatalMyclubDoc] = await Promise.all([
       getAll(io, 'updates', updates), getAll(io, 'sbcGroups', sbcGroups), getAll(io, 'images', images),
@@ -387,6 +425,9 @@ export async function runUpdate(io: RunnerIO, options: { force?: boolean } = {})
       fatalSim: fatalSimDoc, fatalMyClub: fatalMyclubDoc, images: imageDocs, objectives: objectiveDocs, newStyles,
     }, { knownRewards, gameVersion: BUNDLED_GAME_VERSION, hasImage: (kind, id) => io.bundled.hasAsset(`img/${kind}/${id}.png`) });
     warnings.push(...result.problems.warnings);
+    // A source with cards that failed validation is not marked as seen: the next run looks at it again.
+    const retrySources = result.rejectedFrom.includes('updates') || result.rejectedFrom.includes('sbcGroups') || result.rejectedFrom.includes('evosElite');
+    const retryObjectives = result.rejectedFrom.includes('objectives');
     if (result.problems.errors.length) {
       return await saveResult(io, state, { status: 'failed', summary: 'No se ha actualizado', warnings, errors: result.problems.errors, changes: null });
     }
@@ -398,22 +439,31 @@ export async function runUpdate(io: RunnerIO, options: { force?: boolean } = {})
     const news = diffBundles(previous, result.bundle, reported, (id) => result.bundle.lookups.rarities[id]?.name ?? titleCase(id));
     const summary = changeSummary(news);
 
-    let current: string | null = null;
+    // A new version folder only when the data really changed since the one in use (or the installed data), or when it is
+    // asked for (force, a newer Fatal generator, an update built on older installed data). Otherwise the one in use stays.
+    const active = isActive(state, meta);
+    const rebuild = options.force === true || state.fatalSquadsVersion !== FATAL_SQUADS_VERSION || !active;
+    let current: string | null = active ? state.current : null;
     let fatalPending = false;
-    if (hasDataChanges(result.changes)) {
+    if (!hasDataChanges(result.changes)) {
+      current = null; // the data equals the installed one
+    } else if (rebuild || hasDataChanges(news)) {
       current = versionName(io.now());
       for (const [key, file] of Object.entries(DATA_FILES)) await io.store.writeJson(`versions/${current}/${file}`, result.bundle[key as keyof Bundle]);
       await io.store.writeJson(`versions/${current}/meta.json`, { ...meta, update: { configId: latest.id, builtAt: io.now().toISOString() } });
-      await saveFirstSeen(io, `versions/${current}`, result.bundle, isActive(state, meta) ? state.current : null);
-      const reused = await reuseFatalSquads(io, `versions/${current}`, result.bundle, isActive(state, meta) ? state.current : null);
+      await saveFirstSeen(io, `versions/${current}`, result.bundle, active ? state.current : null);
+      const reused = await reuseFatalSquads(io, `versions/${current}`, result.bundle, active ? state.current : null);
       fatalPending = !reused && io.computeFatalSquads !== undefined;
     }
-    const keep = new Set([current, state.current].filter(Boolean));
+    const nextPrevious = state.current && state.current !== current ? state.current : state.previous;
+    // Never remove the version in use, the one rollback goes back to, or the one just written.
+    const keep = new Set([current, state.current, nextPrevious].filter(Boolean));
     for (const dir of await io.store.listDirs('versions')) if (!keep.has(dir)) await io.store.removeDir(`versions/${dir}`);
 
     const next: UpdateState = {
-      ...state, current, previous: state.current && state.current !== current ? state.current : state.previous,
-      baseBundle: meta.generatedAt, configId: latest.id, gameVersionSeen: result.changes.gameVersion, standardSeen, fatalSeen, objectivesSeen,
+      ...state, current, previous: nextPrevious,
+      baseBundle: meta.generatedAt, configId: latest.id, gameVersionSeen: result.changes.gameVersion, standardSeen, fatalSeen,
+      objectivesSeen: retryObjectives ? state.objectivesSeen : objectivesSeen, sourcesSeen: retrySources ? state.sourcesSeen : sourcesSeen,
       fatalSquadsVersion: FATAL_SQUADS_VERSION,
     };
     const status: RunStatus = summary === 'Sin novedades' ? 'unchanged' : 'updated';
@@ -428,6 +478,9 @@ export async function runUpdate(io: RunnerIO, options: { force?: boolean } = {})
 /** Back to the previous update, or to the installed data when there is none. */
 export async function rollback(io: RunnerIO): Promise<UpdateState> {
   const state = await readState(io);
+  if (state.previous && !(await io.store.listDirs('versions')).includes(state.previous)) {
+    throw new Error('La versión anterior ya no existe: no se puede volver atrás.');
+  }
   const next = { ...state, current: state.previous, previous: null };
   await io.store.writeJson('state.json', next);
   return next;
