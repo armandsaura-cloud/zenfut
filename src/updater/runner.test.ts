@@ -466,6 +466,31 @@ describe('remote data is not trusted (URLs and names)', () => {
     expect(calls.some((u) => u.includes('evosStandard/26_77'))).toBe(false);
     expect(calls.some((u) => u.endsWith('evosStandard/27_1008'))).toBe(true);
   });
+
+  it('a season 26 document is never used, even when it is the most recently updated one of its collection', async () => {
+    const server = serverWithNews();
+    server.lists.set('evosStandard', ['27_1008', '26_77']);
+    server.lists.set('fatalSim', ['26_9', '27_6']);
+    server.lists.set('fatalMyClub', ['26_5']);
+    server.lists.set('objectives', ['26_2']);
+    server.lists.set('configs', ['26_99', '27_46']);
+    // The season 26 documents carry the newest updateTime: "latest" must still mean "latest of season 27".
+    server.times = new Map([
+      ['evosStandard/27_1008', '2026-11-01T00:00:00Z'], ['evosStandard/26_77', '2026-12-01T00:00:00Z'],
+      ['fatalSim/27_6', '2026-11-01T00:00:00Z'], ['fatalSim/26_9', '2026-12-01T00:00:00Z'],
+      ['fatalMyClub/26_5', '2026-12-01T00:00:00Z'], ['objectives/26_2', '2026-12-01T00:00:00Z'],
+      ['configs/27_46', '2026-11-01T00:00:00Z'], ['configs/26_99', '2026-12-01T00:00:00Z'],
+    ]);
+    const { io, calls } = fakeIO(server);
+    const result = await runUpdate(io);
+    expect(result.status).toBe('updated');
+    expect(serverCalls(calls).some((u) => /\/26_\d+$/.test(u))).toBe(false);
+    expect(calls.some((u) => u.endsWith('evosStandard/27_1008'))).toBe(true);
+    expect(calls.some((u) => u.endsWith('fatalSim/27_6'))).toBe(true);
+    expect(calls.some((u) => u.endsWith('configs/27_46'))).toBe(true);
+    const state = await readState(io);
+    expect(state.configId).toBe('27_46');
+  });
 });
 
 /** Changes the rating of the first card of a server document (an in-place edit of an existing document). */
