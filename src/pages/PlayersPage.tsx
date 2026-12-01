@@ -2,9 +2,9 @@ import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import type { DataBundle } from '../data/types';
 import {
   activeFilterCount, buildIndex, EMPTY_FILTERS, filterPlayers, statBounds, type IndexedPlayer, type PlayerFilters,
-} from '../lib/playerFilters';
-import { useCardFlight } from '../lib/useCardFlight';
-import { DEFAULT_SORT, nextSort, sortTable, type SortState, type TableSortKey } from '../lib/playerTable';
+} from '../lib/cards/playerFilters';
+import { useCardFlight } from '../lib/motion/useCardFlight';
+import { DEFAULT_SORT, nextSort, sortTable, type SortState, type TableSortKey } from '../lib/cards/playerTable';
 import { PlayerDetail } from './players/PlayerDetail';
 import { PlayersTable } from './players/PlayersTable';
 import { PlayersToolbar } from './players/PlayersToolbar';

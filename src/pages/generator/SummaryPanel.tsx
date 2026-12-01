@@ -2,8 +2,8 @@ import type { Formation } from '../../data/types';
 import { MAX_TEAM_CHEM } from '../../engine/chemistry';
 import { isTeamBonus, meetsTeamBonus } from '../../engine/fatal';
 import type { GeneratorInput, SquadOption } from '../../engine/optimizer';
-import { formatSigned } from '../../lib/generatorForm';
-import { formatPct, teamBonusText } from '../../lib/generatorView';
+import { formatSigned } from '../../lib/generator/generatorForm';
+import { formatPct, teamBonusText } from '../../lib/generator/generatorView';
 
 const MODE_LABELS = { sim: 'Fatal Sim', myclub: 'Fatal My Club' } as const;
 

@@ -1,9 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { normalizeText } from '../lib/playerFilters';
+import { normalizeText } from '../lib/cards/playerFilters';
 import { FilterPopover } from './FilterPopover';
 import './MultiSelect.css';
-import { hideOnError } from '../lib/assets';
+import { hideOnError } from '../lib/cards/assets';
 
 export interface SelectOption<T extends string | number> {
   value: T;

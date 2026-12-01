@@ -5,7 +5,7 @@ import { buildUpdate, changeSummary, diffBundles, isNewerVersion, NO_CHANGES, va
 import type { FsDocument } from './firestore';
 import { installedPlayers, installedStyles } from './fixtures/installed27_0_5';
 import { loadFixture, readBundledJson } from './fixtures/loadFixture';
-import { CHANCE_PACK_RX } from '../lib/rewardText';
+import { CHANCE_PACK_RX } from '../lib/sbc/rewardText';
 import { BRAND } from '../brand';
 
 const dataDir = resolve(__dirname, '../../data');

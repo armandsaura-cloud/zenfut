@@ -4,7 +4,7 @@ import { missingDesigns, pixelStats, styleFromDesign } from './cardStyle';
 import { faceUrl } from './convert';
 import { FATAL_SQUADS_VERSION, type FatalSquadsFile } from '../engine/fatalSquads';
 import { fatalSquadsJobKey, type FatalSquadsJob } from './fatalSquadsJob';
-import { asObjectives } from '../lib/objectives';
+import { asObjectives } from '../lib/objectives/objectives';
 import { decodeDoc, docId, seasonNumber, type FsDocument } from './firestore';
 import { BRAND } from '../brand';
 import { assertAllowedUrl, cleanText, isAllowedUrl, isSafeId, resolveCdnUrl } from './safeInput';

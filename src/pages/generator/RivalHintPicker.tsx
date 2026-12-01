@@ -1,5 +1,5 @@
-import { hideOnError } from '../../lib/assets';
-import { HERO_HINT, hintImgSrc, ICON_HINT, type HintEntry, type HintKind, type RivalHint } from '../../lib/rivalHints';
+import { hideOnError } from '../../lib/cards/assets';
+import { HERO_HINT, hintImgSrc, ICON_HINT, type HintEntry, type HintKind, type RivalHint } from '../../lib/guide/rivalHints';
 import { HintCombobox } from './HintCombobox';
 
 interface Props {

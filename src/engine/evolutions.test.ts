@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { rowsToPlayers } from '../data/store';
 import type { EvoData, Lookups, Player, StandardEvo } from '../data/types';
-import { conditionText, requirementText } from '../lib/evoText';
-import { cardAtLevel, evoEntries, statRows } from '../lib/evoView';
+import { conditionText, requirementText } from '../lib/evo/evoText';
+import { cardAtLevel, evoEntries, statRows } from '../lib/evo/evoView';
 import { computeChemistry } from './chemistry';
 import {
   boostAt, canEverEvolve, eligibilityTest, eligibleCards, eliteStages, evolveCard, FULL_CHEM, requirementTest, totalPoints,

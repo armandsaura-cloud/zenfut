@@ -1,10 +1,10 @@
 import { useMemo, useReducer, useState, type CSSProperties } from 'react';
 import type { Sbc } from '../../data/types';
 import { SbcBadge } from '../../components/SbcBadge';
-import { foldReducer, INITIAL_FOLD, isUnfolded, type SbcSection } from '../../lib/sbcList';
-import { buildApartados, groupColour, loadCollapsed, saveCollapsed, toggleKey, type Apartado } from '../../lib/sbcSections';
+import { foldReducer, INITIAL_FOLD, isUnfolded, type SbcSection } from '../../lib/sbc/sbcList';
+import { buildApartados, groupColour, loadCollapsed, saveCollapsed, toggleKey, type Apartado } from '../../lib/sbc/sbcSections';
 import { browserStorage } from '../../lib/storage/browserStorage';
-import { DIFFICULTY_LABELS, sbcSummary } from '../../lib/sbcText';
+import { DIFFICULTY_LABELS, sbcSummary } from '../../lib/sbc/sbcText';
 
 
 interface Props {

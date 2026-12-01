@@ -1,7 +1,7 @@
 import { Card } from '../../components/Card';
 import type { DataBundle, Player, SbcReward } from '../../data/types';
-import { cardBgUrl, hideOnError, rewardUrl } from '../../lib/assets';
-import { rewardView } from '../../lib/rewardText';
+import { cardBgUrl, hideOnError, rewardUrl } from '../../lib/cards/assets';
+import { rewardView } from '../../lib/sbc/rewardText';
 
 const REWARD_CARD_WIDTH = 64;
 const COMPACT_CARD_WIDTH = 44;

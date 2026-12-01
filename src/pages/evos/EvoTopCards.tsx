@@ -4,12 +4,12 @@ import { Card } from '../../components/Card';
 import { StatsPanel } from '../../components/StatsPanel';
 import type { DataBundle } from '../../data/types';
 import { FULL_CHEM, totalPoints } from '../../engine/evolutions';
-import { evoIconUrl, prefersReducedMotion } from '../../lib/assets';
+import { evoIconUrl, prefersReducedMotion } from '../../lib/cards/assets';
 import {
   bestPair, EVO_METRICS, statTotal, metricValue, TOP_EVOLVED, withPicked, type EvoEntry, type EvoMetric, type EvolvedPair,
-} from '../../lib/evoView';
-import { statGains } from '../../lib/statGains';
-import { useElementWidth } from '../../lib/useElementWidth';
+} from '../../lib/evo/evoView';
+import { statGains } from '../../lib/evo/statGains';
+import { useElementWidth } from '../../lib/platform/useElementWidth';
 import { usePlayerSheet } from '../players/usePlayerSheet';
 
 const GAP = 16;

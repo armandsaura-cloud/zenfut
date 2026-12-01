@@ -4,10 +4,10 @@ import gsap from 'gsap';
 import { GameNumeral } from '../../components/GameNumeral';
 import { Card } from '../../components/Card';
 import { FLAG_HERO, FLAG_ICON, FLAG_SPECIAL, type CardStyle } from '../../data/types';
-import { cardFlightAttach, skipCardFlight } from '../../lib/cardFlight';
-import { clubUrl, hideOnError, leagueUrl, nationUrl, prefersReducedMotion } from '../../lib/assets';
-import type { IndexedPlayer, Origin } from '../../lib/playerFilters';
-import { statTier } from '../../lib/playerTable';
+import { cardFlightAttach, skipCardFlight } from '../../lib/motion/cardFlight';
+import { clubUrl, hideOnError, leagueUrl, nationUrl, prefersReducedMotion } from '../../lib/cards/assets';
+import type { IndexedPlayer, Origin } from '../../lib/cards/playerFilters';
+import { statTier } from '../../lib/cards/playerTable';
 import { OriginTag } from './OriginTag';
 import '../../styles/playerDetail.css';
 
@@ -73,7 +73,7 @@ export function PlayerDetail({ entry, cardStyle, onClose }: Props) {
   const closing = useRef(false);
   const flying = useRef(false);
 
-  // Opened through the card flight: the sheet stays hidden until the card slams into it (lib/cardFlight.ts).
+  // Opened through the card flight: the sheet stays hidden until the card slams into it (lib/motion/cardFlight.ts).
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const backdrop = backdropRef.current;

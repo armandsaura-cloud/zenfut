@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { DataBundle } from '../data/types';
 import { ltmDataProblems } from '../engine/ltm';
-import type { LtmRatings } from '../lib/ltmRatings';
+import type { LtmRatings } from '../lib/cards/ltmRatings';
 import { LtmCardPanel } from './ltm/LtmCardPanel';
 import { LtmCostTable } from './ltm/LtmCostTable';
 import { usePlayerSheet } from './players/usePlayerSheet';

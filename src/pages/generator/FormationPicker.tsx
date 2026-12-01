@@ -1,7 +1,7 @@
 import { useId, useMemo } from 'react';
 import type { Formation } from '../../data/types';
-import { slotCoordinates } from '../../lib/formationLayout';
-import { AUTO_FORMATION } from '../../lib/generatorForm';
+import { slotCoordinates } from '../../lib/generator/formationLayout';
+import { AUTO_FORMATION } from '../../lib/generator/generatorForm';
 
 const VIEW_W = 64;
 const VIEW_H = 82;

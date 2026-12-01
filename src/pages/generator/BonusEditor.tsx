@@ -1,4 +1,4 @@
-import { newBonusDraft, type BonusDraft } from '../../lib/generatorForm';
+import { newBonusDraft, type BonusDraft } from '../../lib/generator/generatorForm';
 import type { FilterOptions } from '../players/filterOptions';
 import { BonusRow } from './BonusRow';
 

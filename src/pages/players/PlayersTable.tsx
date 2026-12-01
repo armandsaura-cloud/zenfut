@@ -1,8 +1,8 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { CardStyle } from '../../data/types';
-import type { IndexedPlayer } from '../../lib/playerFilters';
-import type { SortState, TableSortKey } from '../../lib/playerTable';
+import type { IndexedPlayer } from '../../lib/cards/playerFilters';
+import type { SortState, TableSortKey } from '../../lib/cards/playerTable';
 import { COLUMNS, GROUP_STARTS, type ColumnDef } from './columns';
 import { PlayerRow, ROW_HEIGHT } from './PlayerRow';
 

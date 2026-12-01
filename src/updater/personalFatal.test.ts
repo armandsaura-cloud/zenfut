@@ -5,7 +5,7 @@ import { rowsToPlayers } from '../data/store';
 import type { EvoData, FatalData, Formation, LtmData } from '../data/types';
 import { fatalSquadsKey, userCardsSignature, withLtmKey } from '../engine/fatalSquads';
 import { eligibilityTest, FULL_CHEM, MAX_LEVEL } from '../engine/evolutions';
-import { resolveLtmRatings } from '../lib/ltmRatings';
+import { resolveLtmRatings } from '../lib/cards/ltmRatings';
 import { computePersonalFatal, planPersonalFatal, type PersonalFatalJob } from './personalFatal';
 
 const dataDir = resolve(__dirname, '../../data');

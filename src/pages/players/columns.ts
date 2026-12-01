@@ -1,4 +1,4 @@
-import type { TableSortKey } from '../../lib/playerTable';
+import type { TableSortKey } from '../../lib/cards/playerTable';
 
 export type ColumnGroup = 'info' | 'fc' | 'mf' | 'origin';
 

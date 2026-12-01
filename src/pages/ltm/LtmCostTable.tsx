@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { LtmData } from '../../data/types';
 import { costTable } from '../../engine/ltm';
-import { formatPoints } from '../../lib/ltmView';
+import { formatPoints } from '../../lib/cards/ltmView';
 
 interface Props {
   data: LtmData;

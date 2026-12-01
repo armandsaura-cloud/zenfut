@@ -1,5 +1,5 @@
 import type { DataBundle } from '../../data/types';
-import type { EvoEntry, EvolvedPair } from '../../lib/evoView';
+import type { EvoEntry, EvolvedPair } from '../../lib/evo/evoView';
 import { EvoTile } from './EvoTile';
 
 interface Props {

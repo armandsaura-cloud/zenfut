@@ -1,5 +1,5 @@
 import type { DataBundle } from '../../data/types';
-import { auroraOpen } from '../../lib/auroraTransition';
+import { auroraOpen } from '../../lib/motion/auroraTransition';
 import type { FatalMode } from '../../engine/fatal';
 import type { SlotSquads } from '../../engine/fatalSquads';
 import { FatalPanel } from './FatalPanel';

@@ -2,9 +2,9 @@ import { useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } 
 import gsap from 'gsap';
 import { Card } from './Card';
 import type { CardStyle, Player } from '../data/types';
-import { pitchUrl, prefersReducedMotion } from '../lib/assets';
-import { cardWidthFraction, slotCoordinates, type PitchPoint } from '../lib/formationLayout';
-import { useElementWidth } from '../lib/useElementWidth';
+import { pitchUrl, prefersReducedMotion } from '../lib/cards/assets';
+import { cardWidthFraction, slotCoordinates, type PitchPoint } from '../lib/generator/formationLayout';
+import { useElementWidth } from '../lib/platform/useElementWidth';
 
 const FALLBACK_WIDTH = 540;
 const STAGGER_S = 0.045;

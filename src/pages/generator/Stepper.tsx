@@ -1,4 +1,4 @@
-import { BONUS_MAX, BONUS_MIN, formatSigned } from '../../lib/generatorForm';
+import { BONUS_MAX, BONUS_MIN, formatSigned } from '../../lib/generator/generatorForm';
 
 interface Props {
   /** Visible label ("Ataque"). */

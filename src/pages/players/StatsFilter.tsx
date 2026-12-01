@@ -1,6 +1,6 @@
 import { FilterPopover } from '../../components/FilterPopover';
 import { RangeSlider, type RangeValue } from '../../components/RangeSlider';
-import type { Range, StatKey } from '../../lib/playerFilters';
+import type { Range, StatKey } from '../../lib/cards/playerFilters';
 import { STAT_FIELDS } from './filterOptions';
 
 type Ranges = Partial<Record<StatKey, Range>>;

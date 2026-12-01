@@ -1,8 +1,8 @@
 import type { DataBundle, Player } from '../../data/types';
 import { asksForKeepers, eliteStages, hasStatRequirement, totalPoints } from '../../engine/evolutions';
-import { evoIconUrl } from '../../lib/assets';
-import { conditionText, MODE_OF, requirementText } from '../../lib/evoText';
-import type { EvoEntry } from '../../lib/evoView';
+import { evoIconUrl } from '../../lib/cards/assets';
+import { conditionText, MODE_OF, requirementText } from '../../lib/evo/evoText';
+import type { EvoEntry } from '../../lib/evo/evoView';
 import { RewardList } from '../sbcs/RewardList';
 
 interface Props { entry: EvoEntry; card: Player | null; data: DataBundle }

@@ -1,7 +1,7 @@
 /**
  * Desktop side of the cloud sync: makes the HTTPS calls to the web app's /api/sync (the renderer's CSP stays closed, so
  * the page never talks to the network itself). The sync code lives in user-data.json and is only ever sent as the
- * `Authorization: Bearer` header of these calls. The engine and the merge rules are in the renderer (src/lib/cloudSync.ts).
+ * `Authorization: Bearer` header of these calls. The engine and the merge rules are in the renderer (src/lib/sync/cloudSync.ts).
  */
 
 const brand = require('../brand.cjs');

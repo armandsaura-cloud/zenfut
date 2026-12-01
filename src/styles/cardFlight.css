@@ -1,4 +1,4 @@
-/* "Card flight" (lib/cardFlight.ts): card -> centre -> whirlwind -> slam into the player sheet. Only transform and opacity
+/* "Card flight" (lib/motion/cardFlight.ts): card -> centre -> whirlwind -> slam into the player sheet. Only transform and opacity
    animate; the page blur is a STATIC backdrop-filter whose opacity animates (like the generator's aurora). */
 
 /* Below the sheet (.pdx-root is z-index 100) so the sheet never looks blurred while it appears. */

@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type RefObject } from 'react';
-import { auroraArrivalActive } from '../lib/auroraTransition';
+import { auroraArrivalActive } from '../lib/motion/auroraTransition';
 import '../styles/aurora.css';
 
 interface Props {

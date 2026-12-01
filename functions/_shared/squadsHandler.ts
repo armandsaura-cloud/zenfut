@@ -7,7 +7,7 @@
  */
 import {
   MAX_SQUADS_BODY_BYTES, SQUADS_FRESH_MS, emptySquadsDoc, mergeSquadsDocs, parseSquadsDoc, stampPart, SQUADS_PARTS, type SquadsDoc,
-} from '../../src/lib/squadsDoc';
+} from '../../src/lib/squads/squadsDoc';
 import { KV_TTL_SECONDS, codeFromRequest, type KvLike } from './syncHandler';
 import { readCapped } from './readCapped';
 

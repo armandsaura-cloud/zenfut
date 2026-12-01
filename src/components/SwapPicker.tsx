@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { CardStyle, Player } from '../data/types';
 import type { FatalMode } from '../engine/fatal';
 import type { Replacement } from '../engine/replacements';
-import type { ImpactMap } from '../lib/useTeamImpact';
-import { useElementWidth } from '../lib/useElementWidth';
+import type { ImpactMap } from '../lib/generator/useTeamImpact';
+import { useElementWidth } from '../lib/platform/useElementWidth';
 import { Card } from './Card';
 import { StatTriplet } from './StatTriplet';
 

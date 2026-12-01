@@ -1,10 +1,10 @@
 import { Card } from '../../components/Card';
 import { StatsPanel } from '../../components/StatsPanel';
 import type { DataBundle, Player } from '../../data/types';
-import { evoIconUrl } from '../../lib/assets';
-import { levelLines, requirementChips } from '../../lib/evoBox';
-import { eligibleLabel, eliteSummary, pointsLabel } from '../../lib/evoTiles';
-import type { EvoEntry, EvolvedPair } from '../../lib/evoView';
+import { evoIconUrl } from '../../lib/cards/assets';
+import { levelLines, requirementChips } from '../../lib/evo/evoBox';
+import { eligibleLabel, eliteSummary, pointsLabel } from '../../lib/evo/evoTiles';
+import type { EvoEntry, EvolvedPair } from '../../lib/evo/evoView';
 
 const TILE_CARD_WIDTH = 184;
 

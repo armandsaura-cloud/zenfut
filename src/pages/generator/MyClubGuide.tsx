@@ -6,13 +6,13 @@ import {
   adviseAnswer, adviseChoice, GUIDE_RIVALS, guideStatus, type Advice, type GuideStatus, type Outcome, type RivalClue,
 } from '../../engine/myClubGuide';
 import { sampleOpponents } from '../../engine/optimizer';
-import { guideReducer, hasClue, NEW_SESSION, toPlayLogs, type GuideAction, type GuideSession, type SessionPlay } from '../../lib/guideSession';
-import { adviceText, coverText, endText, playText, RESULT_TEXT, scoreText, type CardInfo } from '../../lib/guideText';
-import { buildLockIndex } from '../../lib/lockedPlayers';
+import { guideReducer, hasClue, NEW_SESSION, toPlayLogs, type GuideAction, type GuideSession, type SessionPlay } from '../../lib/guide/guideSession';
+import { adviceText, coverText, endText, playText, RESULT_TEXT, scoreText, type CardInfo } from '../../lib/guide/guideText';
+import { buildLockIndex } from '../../lib/generator/lockedPlayers';
 import {
   candidatePlayers, candidatesClue, cardLabel, knownClue, slotOptions, type RivalInput,
-} from '../../lib/rivalCandidates';
-import { buildHintIndex, hintClue, type RivalHint } from '../../lib/rivalHints';
+} from '../../lib/guide/rivalCandidates';
+import { buildHintIndex, hintClue, type RivalHint } from '../../lib/guide/rivalHints';
 import { GuideStep, type Played } from './GuideStep';
 import type { RivalTools } from './RivalInputPanel';
 

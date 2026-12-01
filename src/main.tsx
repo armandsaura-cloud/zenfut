@@ -12,12 +12,12 @@ import './styles/titleStyle.css';
 import './styles/motion.css';
 import './styles/pressMotion.css';
 import './styles/boxMotion.css';
-import { initBoxMotion } from './lib/boxMotion';
-import { initPressMotion } from './lib/pressMotion';
-import { initFatalCache } from './lib/fatalCache';
-import { initUserData } from './lib/userData';
-import { IS_WEB } from './lib/platform';
-import { startCloudSync } from './lib/syncRuntime';
+import { initBoxMotion } from './lib/motion/boxMotion';
+import { initPressMotion } from './lib/motion/pressMotion';
+import { initFatalCache } from './lib/fatal/fatalCache';
+import { initUserData } from './lib/storage/userData';
+import { IS_WEB } from './lib/platform/platform';
+import { startCloudSync } from './lib/sync/syncRuntime';
 
 initPressMotion();
 initBoxMotion();

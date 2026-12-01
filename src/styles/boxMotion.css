@@ -1,4 +1,4 @@
-/* ---- Hover light + moving rim on every box (1.21.0). JS: lib/boxMotion.ts. Colour per box: --rim-c. ----
+/* ---- Hover light + moving rim on every box (1.21.0). JS: lib/motion/boxMotion.ts. Colour per box: --rim-c. ----
    Two techniques, chosen by how many boxes there can be:
    A. Big/few boxes (.panel, tiles, cards): an injected <span class="box-rim"><i></i></span>. The ring is a mask; <i> is a
       conic square that ONLY rotates (transform, compositor). Paused unless the rim is on screen (data-on) and under the cap.

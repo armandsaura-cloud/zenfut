@@ -2,8 +2,8 @@ import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import type { DataBundle, Player } from '../../data/types';
 import {
   activeFilterCount, buildIndex, EMPTY_FILTERS, filterPlayers, statBounds, type IndexedPlayer, type PlayerFilters,
-} from '../../lib/playerFilters';
-import { DEFAULT_SORT, nextSort, sortTable, type SortState, type TableSortKey } from '../../lib/playerTable';
+} from '../../lib/cards/playerFilters';
+import { DEFAULT_SORT, nextSort, sortTable, type SortState, type TableSortKey } from '../../lib/cards/playerTable';
 import { PlayersTable } from '../players/PlayersTable';
 import { PlayersToolbar } from '../players/PlayersToolbar';
 

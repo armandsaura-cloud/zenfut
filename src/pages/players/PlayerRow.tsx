@@ -1,6 +1,6 @@
 import { memo, type CSSProperties } from 'react';
-import type { IndexedPlayer } from '../../lib/playerFilters';
-import { clubUrl, faceUrl, hideOnError, leagueUrl, nationUrl, silhouetteOnError } from '../../lib/assets';
+import type { IndexedPlayer } from '../../lib/cards/playerFilters';
+import { clubUrl, faceUrl, hideOnError, leagueUrl, nationUrl, silhouetteOnError } from '../../lib/cards/assets';
 import { OriginTag } from './OriginTag';
 import { StatBox } from './StatBox';
 

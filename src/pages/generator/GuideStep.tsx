@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
 import { DUEL_TYPES, type DuelType, type FatalCard } from '../../engine/fatal';
 import type { Advice, GuideStatus, Outcome } from '../../engine/myClubGuide';
-import type { GuideSession } from '../../lib/guideSession';
-import { coverText, endText, oddsText, STAT_NAME, STAT_SHORT, type CardInfo } from '../../lib/guideText';
-import type { KnownRival } from '../../lib/rivalCandidates';
-import type { HintKind, RivalHint } from '../../lib/rivalHints';
+import type { GuideSession } from '../../lib/guide/guideSession';
+import { coverText, endText, oddsText, STAT_NAME, STAT_SHORT, type CardInfo } from '../../lib/guide/guideText';
+import type { KnownRival } from '../../lib/guide/rivalCandidates';
+import type { HintKind, RivalHint } from '../../lib/guide/rivalHints';
 import { RivalInputPanel, type RivalTools } from './RivalInputPanel';
 
 const RESULTS: readonly { value: Outcome; label: string }[] = [

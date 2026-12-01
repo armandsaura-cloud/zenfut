@@ -1,5 +1,5 @@
 import { GameNumeral } from '../../components/GameNumeral';
-import { statTier } from '../../lib/playerTable';
+import { statTier } from '../../lib/cards/playerTable';
 
 interface Props {
   value: number;

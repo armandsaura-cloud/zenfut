@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { RunResult } from '../updater/runner';
-import { resultText, type ScheduleInfo, type UpdateStatus } from '../lib/updates';
+import { resultText, type ScheduleInfo, type UpdateStatus } from '../lib/updates/updates';
 import { CHECK_TIMES_UTC } from '../updater/schedule';
 import { ConfirmBar } from './ConfirmBar';
 import './UpdatePanel.css';

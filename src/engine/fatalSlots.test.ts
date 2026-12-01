@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { rowsToPlayers } from '../data/store';
 import type { FatalData, Formation, Player } from '../data/types';
-import { mineFlags } from '../lib/fatalTiles';
+import { mineFlags } from '../lib/fatal/fatalTiles';
 import { readFatalSquads, readPartialFatal, readPartialSlots, slotsDone, type FatalSquadsFile, type PartialFatalSquadsFile } from './fatalSquads';
 
 const dataDir = resolve(__dirname, '../../data');

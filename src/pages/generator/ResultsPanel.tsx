@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { DataBundle, Player } from '../../data/types';
 import { buildPool } from '../../engine/optimizer';
 import { teamRating } from '../../engine/teamRating';
-import { describeSquad } from '../../lib/generatorView';
+import { describeSquad } from '../../lib/generator/generatorView';
 import { ChemBreakdown } from '../../components/ChemBreakdown';
 import { EditableSquad } from '../../components/EditableSquad';
 import { MyClubGuide } from './MyClubGuide';

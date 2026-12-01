@@ -1,7 +1,7 @@
 import type { PageId } from '../pages/registry';
 import { PAGES } from '../pages/registry';
-import { footerText, type UpdateStatus } from '../lib/updates';
-import { IS_WEB } from '../lib/platform';
+import { footerText, type UpdateStatus } from '../lib/updates/updates';
+import { IS_WEB } from '../lib/platform/platform';
 import { Wordmark } from './Wordmark';
 import './Wordmark.css';
 import { NavIcon } from './popart/NavIcon';

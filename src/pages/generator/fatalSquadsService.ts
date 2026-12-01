@@ -5,18 +5,18 @@ import {
   userCardsSignature, withDefaultFloor, withLtmKey, withPartialEntry, type FatalSquadEntry, type FatalSquads, type FatalSquadsFile, type LtmChoice,
   type PartialFatalSquadsFile, type SlotSquads,
 } from '../../engine/fatalSquads';
-import { canDownloadSquads, downloadSquadsDoc, uploadSquads } from '../../lib/squadsCloud';
-import { mergeSlotFiles } from '../../lib/squadsDoc';
-import { followCloudPart } from '../../lib/squadsFollow';
-import { readFatalCache, saveFatalCache } from '../../lib/fatalCache';
-import type { LtmRatings } from '../../lib/ltmRatings';
-import { IS_WEB } from '../../lib/platform';
+import { canDownloadSquads, downloadSquadsDoc, uploadSquads } from '../../lib/squads/squadsCloud';
+import { mergeSlotFiles } from '../../lib/squads/squadsDoc';
+import { followCloudPart } from '../../lib/squads/squadsFollow';
+import { readFatalCache, saveFatalCache } from '../../lib/fatal/fatalCache';
+import type { LtmRatings } from '../../lib/cards/ltmRatings';
+import { IS_WEB } from '../../lib/platform/platform';
 import type { FatalMode } from '../../engine/fatal';
 import { runSquadsParallel, type ParallelRun } from '../../engine/parallelSquads';
 import type { SquadTask } from '../../engine/squadPlan';
 import { poolSize, type SpawnPoolWorker } from '../../engine/taskPool';
 import type { InitFatalRequest, WorkerMessage } from '../../workers/generatorProtocol';
-import { keepsCurrentRun, waitsForMainProcess } from '../../lib/fatalWait';
+import { keepsCurrentRun, waitsForMainProcess } from '../../lib/fatal/fatalWait';
 import { bestSquadsKey } from '../../engine/bestFile';
 import { withBestFloor } from '../../engine/bestFloor';
 import GeneratorWorker from '../../workers/generator.worker.ts?worker&inline';
@@ -58,7 +58,7 @@ const INITIAL: FatalSquadsState = { squads: null, slots: null, personalizing: fa
 let state: FatalSquadsState = INITIAL;
 const listeners = new Set<() => void>();
 let activeKey: string | null = null;
-/** The active key is waiting for the default squads the main process is computing (see lib/fatalWait.ts). */
+/** The active key is waiting for the default squads the main process is computing (see lib/fatal/fatalWait.ts). */
 let activeWaiting = false;
 /** The running computation (all its workers); replaced by a new key, which cancels it. */
 interface Session { run: ParallelRun<FatalSquadsFile> | null; /** Ends the follow-up of the PC's work in the cloud. */ stop?: () => void }

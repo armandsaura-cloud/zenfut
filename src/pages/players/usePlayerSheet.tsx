@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import type { DataBundle, Player } from '../../data/types';
-import { buildIndex, type IndexedPlayer } from '../../lib/playerFilters';
-import { useCardFlight, type CardFlightApi } from '../../lib/useCardFlight';
+import { buildIndex, type IndexedPlayer } from '../../lib/cards/playerFilters';
+import { useCardFlight, type CardFlightApi } from '../../lib/motion/useCardFlight';
 import { PlayerDetail } from './PlayerDetail';
 import '../../styles/players.css';
 

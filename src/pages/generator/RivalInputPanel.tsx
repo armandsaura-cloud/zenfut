@@ -1,9 +1,9 @@
 import { useId, useMemo, useState } from 'react';
 import type { Player } from '../../data/types';
-import { faceUrl, hideOnError } from '../../lib/assets';
-import { searchLockable, type LockIndexEntry } from '../../lib/lockedPlayers';
-import { cardLabel, strongest, type KnownRival } from '../../lib/rivalCandidates';
-import type { HintEntry, HintKind, RivalHint } from '../../lib/rivalHints';
+import { faceUrl, hideOnError } from '../../lib/cards/assets';
+import { searchLockable, type LockIndexEntry } from '../../lib/generator/lockedPlayers';
+import { cardLabel, strongest, type KnownRival } from '../../lib/guide/rivalCandidates';
+import type { HintEntry, HintKind, RivalHint } from '../../lib/guide/rivalHints';
 import { RivalHintPicker } from './RivalHintPicker';
 
 /** What the rival input needs from the match: the searchable cards and the narrowing helpers. */

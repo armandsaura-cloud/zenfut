@@ -1,5 +1,5 @@
 import type { WinStats } from '../../engine/fatal';
-import { formatPct } from '../../lib/generatorView';
+import { formatPct } from '../../lib/generator/generatorView';
 
 interface Props { stats: WinStats }
 

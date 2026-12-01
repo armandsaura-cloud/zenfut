@@ -1,5 +1,5 @@
 import type { StandardEvo } from '../../data/types';
-import type { EvolvedPair } from '../../lib/evoView';
+import type { EvolvedPair } from '../../lib/evo/evoView';
 
 interface Props {
   evo: StandardEvo;

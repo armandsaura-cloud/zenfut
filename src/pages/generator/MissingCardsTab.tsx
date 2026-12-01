@@ -1,5 +1,5 @@
 import type { DataBundle } from '../../data/types';
-import { useMissingCards } from '../../lib/missingCards';
+import { useMissingCards } from '../../lib/generator/missingCards';
 import { MissingList } from './MissingList';
 import { MissingSearch } from './MissingSearch';
 import '../../styles/players.css';

@@ -1,5 +1,5 @@
 import type { SyntheticEvent } from 'react';
-import { hideOnError, sbcBadgeFallbackUrl, sbcBadgeUrl } from '../lib/assets';
+import { hideOnError, sbcBadgeFallbackUrl, sbcBadgeUrl } from '../lib/cards/assets';
 
 interface Props {
   badge: string;

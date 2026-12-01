@@ -1,10 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { DataBundle, Player } from '../data/types';
 import { eligibleCards, eliteStages } from '../engine/evolutions';
-import { prefersReducedMotion } from '../lib/assets';
-import type { EvoChoices } from '../lib/evoChoices';
-import { countByKind, defaultKind, representativePairs, type EvoKind } from '../lib/evoTiles';
-import { evoEntries, type EvoEntry, type EvoMetric } from '../lib/evoView';
+import { prefersReducedMotion } from '../lib/cards/assets';
+import type { EvoChoices } from '../lib/evo/evoChoices';
+import { countByKind, defaultKind, representativePairs, type EvoKind } from '../lib/evo/evoTiles';
+import { evoEntries, type EvoEntry, type EvoMetric } from '../lib/evo/evoView';
 import { scrollMainTop } from '../components/MobileBack';
 import { useEscapeBack } from '../hooks/useEscapeBack';
 import { EvoDetail } from './evos/EvoDetail';

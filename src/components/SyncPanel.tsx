@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { IS_WEB } from '../lib/platform';
-import { qrImage } from '../lib/qr';
-import { WEB_APP_URL, formatSyncCode, generateSyncCode, normalizeSyncCode, syncLink } from '../lib/syncDoc';
-import { getCloudSync, useSyncState } from '../lib/syncRuntime';
-import { syncStatusText } from '../lib/syncText';
+import { IS_WEB } from '../lib/platform/platform';
+import { qrImage } from '../lib/sync/qr';
+import { WEB_APP_URL, formatSyncCode, generateSyncCode, normalizeSyncCode, syncLink } from '../lib/sync/syncDoc';
+import { getCloudSync, useSyncState } from '../lib/sync/syncRuntime';
+import { syncStatusText } from '../lib/sync/syncText';
 import { ConfirmBar } from './ConfirmBar';
 import './UpdatePanel.css';
 import './SyncPanel.css';

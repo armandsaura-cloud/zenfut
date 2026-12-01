@@ -3,7 +3,7 @@ import { cardBackground, eliteEvoFromServer, fatalWeekFromServer, groupFromServe
 import { decodeDoc, docId, isSeasonDoc, seasonNumber, type FsDocument } from './firestore';
 import { readPlayers, type ServerPlayer } from './serverData';
 import { neutralCategory, neutralCdnUrl, resolveCdnUrl } from './safeInput';
-import { APP_NAMED_REWARDS, CHANCE_PACK_RX } from '../lib/rewardText';
+import { APP_NAMED_REWARDS, CHANCE_PACK_RX } from '../lib/sbc/rewardText';
 
 /**
  * The daily update: the installed data + everything of season 27 on the server → the data the app uses.

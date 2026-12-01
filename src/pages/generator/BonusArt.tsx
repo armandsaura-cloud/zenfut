@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { DataBundle } from '../../data/types';
 import { isTeamBonus, type Bonus, type TeamKind } from '../../engine/fatal';
-import { cardBgUrl, clubUrl, hideOnError, leagueUrl, nationUrl } from '../../lib/assets';
+import { cardBgUrl, clubUrl, hideOnError, leagueUrl, nationUrl } from '../../lib/cards/assets';
 
 /** Small line icons of the team bonuses (they count card types, nations, leagues, clubs or players of one group). */
 const TEAM_ICONS: Readonly<Record<'cards' | 'globe' | 'shield' | 'group', string>> = {

@@ -1,5 +1,5 @@
 import type { GuidePhase, Outcome } from '../engine/myClubGuide';
-import { stepTrackModel, type TrackStep } from '../lib/stepTrack';
+import { stepTrackModel, type TrackStep } from '../lib/guide/stepTrack';
 
 const RESULT_WORD: Readonly<Record<Outcome, string>> = { win: 'ganado', draw: 'empatado', loss: 'perdido' };
 

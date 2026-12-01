@@ -1,7 +1,7 @@
 import type { DataBundle, ObjectiveTask } from '../../data/types';
-import { cardBgUrl, hideOnError, rewardUrl } from '../../lib/assets';
-import { objectiveConditionText, taskSentence, taskTitle } from '../../lib/objectiveText';
-import { rewardView } from '../../lib/rewardText';
+import { cardBgUrl, hideOnError, rewardUrl } from '../../lib/cards/assets';
+import { objectiveConditionText, taskSentence, taskTitle } from '../../lib/objectives/objectiveText';
+import { rewardView } from '../../lib/sbc/rewardText';
 
 const RING_RADIUS = 21;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;

@@ -1,5 +1,5 @@
 import type { Player } from '../data/types';
-import type { StatGains } from '../lib/statGains';
+import type { StatGains } from '../lib/evo/statGains';
 import { GameNumeral } from './GameNumeral';
 import './StatsPanel.css';
 

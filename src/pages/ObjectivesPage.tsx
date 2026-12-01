@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { DataBundle, ObjectiveGroup } from '../data/types';
-import { groupsForTab, useObjectivesDone, type ObjectivesTab } from '../lib/objectives';
+import { groupsForTab, useObjectivesDone, type ObjectivesTab } from '../lib/objectives/objectives';
 import { MobileBack, scrollMainTop } from '../components/MobileBack';
 import { ObjectiveDetail } from './objectives/ObjectiveDetail';
 import { ObjectiveList } from './objectives/ObjectiveList';

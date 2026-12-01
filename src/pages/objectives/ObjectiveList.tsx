@@ -1,6 +1,6 @@
 import { Card } from '../../components/Card';
 import type { DataBundle, ObjectiveGroup } from '../../data/types';
-import { doneCount, groupRewardCard, type ObjectivesDone, type ObjectivesTab } from '../../lib/objectives';
+import { doneCount, groupRewardCard, type ObjectivesDone, type ObjectivesTab } from '../../lib/objectives/objectives';
 
 const THUMB_WIDTH = 40;
 export const TAB_LABELS: Readonly<Record<ObjectivesTab, string>> = { new: 'Nuevos', pending: 'Sin completar', done: 'Completados' };

@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type KeyboardEvent } from 'react';
-import { hideOnError } from '../../lib/assets';
-import { hintImgSrc, searchHints, type HintEntry, type HintKind, type RivalHint } from '../../lib/rivalHints';
+import { hideOnError } from '../../lib/cards/assets';
+import { hintImgSrc, searchHints, type HintEntry, type HintKind, type RivalHint } from '../../lib/guide/rivalHints';
 
 /** Entries listed for one field: enough to scroll through, never the whole table. */
 const OPTIONS_SHOWN = 8;

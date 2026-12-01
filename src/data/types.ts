@@ -1,5 +1,5 @@
 import type { Bonus } from '../engine/fatal';
-import type { ReleaseDates } from '../lib/cardRelease';
+import type { ReleaseDates } from '../lib/cards/cardRelease';
 
 export interface Player {
   id: string;

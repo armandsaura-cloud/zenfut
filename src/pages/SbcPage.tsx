@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import type { DataBundle, Sbc } from '../data/types';
-import { buildSections, filterSections, locateSbc } from '../lib/sbcList';
+import { buildSections, filterSections, locateSbc } from '../lib/sbc/sbcList';
 import { MobileBack, scrollMainTop } from '../components/MobileBack';
 import { SbcDetail } from './sbcs/SbcDetail';
 import { SbcList } from './sbcs/SbcList';

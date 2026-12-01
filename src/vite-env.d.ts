@@ -9,11 +9,11 @@ interface AppBridge {
   /** Desktop only: the page zoom in percent after Ctrl + wheel / Ctrl +/-/0. */
   onZoomChange(cb: (percent: number) => void): () => void;
   onShotNavigate(cb: (page: string) => void): () => void;
-  userData: import('./lib/userData').UserDataBridge;
-  fatalCache: import('./lib/fatalCache').FatalCacheBridge;
-  sync: import('./lib/syncRuntime').SyncBridge;
-  squads: import('./lib/squadsCloud').SquadsBridge;
-  updates: import('./lib/updates').UpdatesBridge;
+  userData: import('./lib/storage/userData').UserDataBridge;
+  fatalCache: import('./lib/fatal/fatalCache').FatalCacheBridge;
+  sync: import('./lib/sync/syncRuntime').SyncBridge;
+  squads: import('./lib/squads/squadsCloud').SquadsBridge;
+  updates: import('./lib/updates/updates').UpdatesBridge;
 }
 
 interface Window {

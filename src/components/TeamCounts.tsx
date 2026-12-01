@@ -1,7 +1,7 @@
 import type { Lookups } from '../data/types';
 import type { ChemResult } from '../engine/chemistry';
-import { teamCountEntries, type TeamCountKind } from '../lib/generatorView';
-import { hideOnError } from '../lib/assets';
+import { teamCountEntries, type TeamCountKind } from '../lib/generator/generatorView';
+import { hideOnError } from '../lib/cards/assets';
 
 const GROUPS: readonly { kind: TeamCountKind; title: string; pick: (c: ChemResult) => ReadonlyMap<number, number> }[] = [
   { kind: 'nation', title: 'Naciones', pick: (c) => c.nationCounts },

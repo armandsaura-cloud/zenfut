@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { BackHeader } from '../../components/BackHeader';
 import type { DataBundle, Player } from '../../data/types';
-import type { EvoChoices } from '../../lib/evoChoices';
-import { cardAtLevel, TOP_EVOLVED, topEvolved, type EvoEntry, type EvoMetric, type EvolvedPair } from '../../lib/evoView';
+import type { EvoChoices } from '../../lib/evo/evoChoices';
+import { cardAtLevel, TOP_EVOLVED, topEvolved, type EvoEntry, type EvoMetric, type EvolvedPair } from '../../lib/evo/evoView';
 import { EligibleCards } from './EligibleCards';
 import { EvoAddPanel } from './EvoAddPanel';
 import { EvoHowToEarn, EvoInfo } from './EvoInfo';

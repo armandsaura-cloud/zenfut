@@ -4,9 +4,9 @@ import {
   computeFatalSquads, fatalSquadsKey, planFatalSquads, userCardsSignature, withLtmKey, type FatalSquadEntry, type FatalSquadsFile, type LtmChoice,
 } from '../engine/fatalSquads';
 import type { FatalMode } from '../engine/fatal';
-import { parseStoredEvoChoices, resolveEvoCards } from '../lib/evoChoices';
-import { parseStoredLtmRatings, resolveLtmRatings } from '../lib/ltmRatings';
-import { parseStoredMissing } from '../lib/missingCards';
+import { parseStoredEvoChoices, resolveEvoCards } from '../lib/evo/evoChoices';
+import { parseStoredLtmRatings, resolveLtmRatings } from '../lib/cards/ltmRatings';
+import { parseStoredMissing } from '../lib/generator/missingCards';
 import type { SquadPlan } from '../engine/squadPlan';
 import type { FatalSquadsJob } from './fatalSquadsJob';
 

@@ -1,7 +1,7 @@
 import type { Lookups } from '../../data/types';
 import { isTeamBonus, type Bonus, type FatalMode } from '../../engine/fatal';
-import { formatSigned } from '../../lib/generatorForm';
-import { teamBonusText } from '../../lib/generatorView';
+import { formatSigned } from '../../lib/generator/generatorForm';
+import { teamBonusText } from '../../lib/generator/generatorView';
 
 /** A rating cap of 99 means the plantilla has no team-average limit. */
 export const NO_CAP = 99;

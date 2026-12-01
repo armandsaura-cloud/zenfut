@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { loadFreshOptionalJson } from '../../data/store';
 import type { BestCandidate } from '../../engine/bestFile';
-import { IS_WEB } from '../../lib/platform';
-import { canDownloadSquads, downloadSquadsDoc } from '../../lib/squadsCloud';
-import { SQUADS_FRESH_MS, isFresh } from '../../lib/squadsDoc';
-import { FOLLOW_INTERVAL_MS } from '../../lib/squadsFollow';
+import { IS_WEB } from '../../lib/platform/platform';
+import { canDownloadSquads, downloadSquadsDoc } from '../../lib/squads/squadsCloud';
+import { SQUADS_FRESH_MS, isFresh } from '../../lib/squads/squadsDoc';
+import { FOLLOW_INTERVAL_MS } from '../../lib/squads/squadsFollow';
 
 /** Desktop: how often the update folder is looked at while the Best squads are missing (a local file: cheap). */
 const DESKTOP_POLL_MS = 20_000;

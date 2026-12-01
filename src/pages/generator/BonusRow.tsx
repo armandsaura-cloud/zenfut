@@ -3,8 +3,8 @@ import { SingleSelect } from '../../components/SingleSelect';
 import {
   COUNT_BOUNDS, ELEMENT_KINDS, isTeamKind, KIND_LABELS, TEAM_KINDS,
   type BonusDraft, type BonusKind, type ElementKind, type StatKey, type TeamKind,
-} from '../../lib/generatorForm';
-import { teamBonusText } from '../../lib/generatorView';
+} from '../../lib/generator/generatorForm';
+import { teamBonusText } from '../../lib/generator/generatorView';
 import type { FilterOptions } from '../players/filterOptions';
 import { Stepper } from './Stepper';
 

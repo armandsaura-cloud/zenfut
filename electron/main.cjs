@@ -271,7 +271,7 @@ ipc.handle('userData:save', (_event, partial) => {
   return getUserDataStore().update(rest);
 });
 
-// Cloud sync (src/lib/cloudSync.ts runs in the page; the HTTPS calls are made here).
+// Cloud sync (src/lib/sync/cloudSync.ts runs in the page; the HTTPS calls are made here).
 const syncClient = createCloudSyncClient({ getCode: () => getUserDataStore().getSyncCode(), fetchImpl: (url, init) => net.fetch(url, init) });
 ipc.handle('sync:get-code', () => getUserDataStore().getSyncCode());
 ipc.handle('sync:set-code', (_event, code) => {

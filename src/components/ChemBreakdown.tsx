@@ -1,6 +1,6 @@
 import type { Lookups, Player } from '../data/types';
 import type { ChemResult, PlayerChem } from '../engine/chemistry';
-import { REASON_LABELS } from '../lib/generatorView';
+import { REASON_LABELS } from '../lib/generator/generatorView';
 import { TeamCounts } from './TeamCounts';
 
 const CHEM_DIAMONDS = [1, 2, 3] as const;

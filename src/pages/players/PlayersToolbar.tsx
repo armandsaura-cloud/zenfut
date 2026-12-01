@@ -1,8 +1,8 @@
 import { useCallback, useMemo } from 'react';
 import { MultiSelect } from '../../components/MultiSelect';
 import type { Lookups, Player } from '../../data/types';
-import { buildClubLeagueIndex, clubsForLeagues, pruneClubIds } from '../../lib/playerFilterOrder';
-import type { PlayerFilters, Range, StatKey } from '../../lib/playerFilters';
+import { buildClubLeagueIndex, clubsForLeagues, pruneClubIds } from '../../lib/cards/playerFilterOrder';
+import type { PlayerFilters, Range, StatKey } from '../../lib/cards/playerFilters';
 import { buildFilterOptions } from './filterOptions';
 import { SearchBox } from './SearchBox';
 import { StatsFilter } from './StatsFilter';

@@ -1,4 +1,4 @@
-/* "Storage shutter" transition tile -> detail (the shutter itself: styles/shutter.css) (lib/auroraTransition.ts, lib/auroraLayers.ts, components/AuroraArrive.tsx) + the hero's moving rim.
+/* "Storage shutter" transition tile -> detail (the shutter itself: styles/shutter.css) (lib/motion/auroraTransition.ts, lib/motion/auroraLayers.ts, components/AuroraArrive.tsx) + the hero's moving rim.
    Smoothness: only transform and opacity are animated. Nothing animates a blur radius, a drop-shadow or a gradient angle:
    the page blur is a STATIC backdrop-filter whose opacity animates, the glows are pre-softened radial gradients. */
 

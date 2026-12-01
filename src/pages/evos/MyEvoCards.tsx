@@ -1,6 +1,6 @@
 import { Card } from '../../components/Card';
 import type { DataBundle } from '../../data/types';
-import { choiceEvo, evolvedCardFor, type EvoChoice, type EvoChoices } from '../../lib/evoChoices';
+import { choiceEvo, evolvedCardFor, type EvoChoice, type EvoChoices } from '../../lib/evo/evoChoices';
 
 const CARD_WIDTH = 110;
 

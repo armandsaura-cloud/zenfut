@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 import gsap from 'gsap';
-import { prefersReducedMotion } from '../lib/assets';
-import { sheenPosition, tiltAngles } from '../lib/pointerEffects';
+import { prefersReducedMotion } from '../lib/cards/assets';
+import { sheenPosition, tiltAngles } from '../lib/motion/pointerEffects';
 
 /** Max tilt (degrees) with a mouse, and the smaller one while a finger presses the card. */
 export const MOUSE_TILT_DEG = 9;

@@ -1,7 +1,7 @@
-import { asObjectives } from '../lib/objectives';
-import { parseReleaseDates } from '../lib/cardRelease';
-import { parseFirstSeen } from '../lib/newPlayers';
-import { BASES } from '../lib/platform';
+import { asObjectives } from '../lib/objectives/objectives';
+import { parseReleaseDates } from '../lib/cards/cardRelease';
+import { parseFirstSeen } from '../lib/cards/newPlayers';
+import { BASES } from '../lib/platform/platform';
 import type { CardStyle, DataBundle, DraftData, EvoData, FatalData, Formation, LtmData, Lookups, Player, RewardInfo, SbcData } from './types';
 
 const DATA_URL = BASES.data;

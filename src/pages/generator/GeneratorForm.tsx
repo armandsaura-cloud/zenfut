@@ -1,7 +1,7 @@
 import { RangeSlider } from '../../components/RangeSlider';
 import type { Formation, Lookups, Player } from '../../data/types';
-import type { LockIndexEntry } from '../../lib/lockedPlayers';
-import { OVR_BOUNDS, type GeneratorFormState } from '../../lib/generatorForm';
+import type { LockIndexEntry } from '../../lib/generator/lockedPlayers';
+import { OVR_BOUNDS, type GeneratorFormState } from '../../lib/generator/generatorForm';
 import type { FilterOptions } from '../players/filterOptions';
 import { BonusEditor } from './BonusEditor';
 import { FormationPicker } from './FormationPicker';

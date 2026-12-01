@@ -1,7 +1,7 @@
 import { useRef, type CSSProperties } from 'react';
 import { useCardTilt } from '../hooks/useCardTilt';
 import type { CardStyle, Player } from '../data/types';
-import { cardBgUrl, clubUrl, faceUrl, hideOnError, leagueUrl, nationUrl, silhouetteOnError } from '../lib/assets';
+import { cardBgUrl, clubUrl, faceUrl, hideOnError, leagueUrl, nationUrl, silhouetteOnError } from '../lib/cards/assets';
 import './Card.css';
 
 const FC_STATS = ['PAC', 'SHO', 'PAS', 'DRI', 'DEF', 'PHY'] as const;

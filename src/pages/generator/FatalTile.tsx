@@ -3,7 +3,7 @@ import { Card } from '../../components/Card';
 import { PointsNumeral } from '../../components/PointsNumeral';
 import type { DataBundle, FatalPlantilla } from '../../data/types';
 import type { GeneratorResult } from '../../engine/optimizer';
-import { bestCard, squadSummary } from '../../lib/fatalTiles';
+import { bestCard, squadSummary } from '../../lib/fatal/fatalTiles';
 import { capLabel } from './fatalText';
 import { SeriesLogo } from './SeriesLogo';
 

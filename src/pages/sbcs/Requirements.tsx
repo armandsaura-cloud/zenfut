@@ -1,7 +1,7 @@
 import type { Lookups, SbcCondition } from '../../data/types';
 import type { SbcEvaluation } from '../../engine/sbcConditions';
-import { conditionText } from '../../lib/sbcText';
-import { hideOnError } from '../../lib/assets';
+import { conditionText } from '../../lib/sbc/sbcText';
+import { hideOnError } from '../../lib/cards/assets';
 
 
 interface Props {

@@ -5,7 +5,7 @@ import type { DataBundle, Player } from '../../data/types';
 import type { FatalMode } from '../../engine/fatal';
 import { ltmCardsForCap } from '../../engine/ltm';
 import type { GeneratorResult } from '../../engine/optimizer';
-import type { LtmRatings } from '../../lib/ltmRatings';
+import type { LtmRatings } from '../../lib/cards/ltmRatings';
 import { FatalPlantillaView } from './FatalPlantilla';
 import { FATAL_MODE_INFO } from './fatalText';
 import { Computing } from './FatalStatus';

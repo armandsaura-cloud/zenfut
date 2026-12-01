@@ -2,8 +2,8 @@ import { useCallback, useDeferredValue, useMemo, useState } from 'react';
 import type { DataBundle, Player } from '../../data/types';
 import {
   activeFilterCount, buildIndex, EMPTY_FILTERS, filterPlayers, sortPlayers, statBounds, type PlayerFilters,
-} from '../../lib/playerFilters';
-import { idsToMark, idsToUnmark, MAX_BULK_MARK, RESULTS_PAGE } from '../../lib/missingView';
+} from '../../lib/cards/playerFilters';
+import { idsToMark, idsToUnmark, MAX_BULK_MARK, RESULTS_PAGE } from '../../lib/generator/missingView';
 import { PlayersToolbar } from '../players/PlayersToolbar';
 import { MissingRow } from './MissingRow';
 

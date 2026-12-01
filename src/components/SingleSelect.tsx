@@ -1,11 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { normalizeText } from '../lib/playerFilters';
+import { normalizeText } from '../lib/cards/playerFilters';
 import type { SelectOption } from './MultiSelect';
 import './MultiSelect.css';
 import './SingleSelect.css';
-import { hideOnError } from '../lib/assets';
+import { hideOnError } from '../lib/cards/assets';
 
 interface Props<T extends string | number> {
   /** Accessible name of the control (e.g. "Nación del bonus"). */

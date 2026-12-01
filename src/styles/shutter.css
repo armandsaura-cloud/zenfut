@@ -1,4 +1,4 @@
-/* Storage shutter of the aurora transition (lib/shutterLayers.ts + shutterTimeline.ts). Everything lives in the lifted card's 3D plane.
+/* Storage shutter of the aurora transition (lib/motion/shutterLayers.ts + shutterTimeline.ts). Everything lives in the lifted card's 3D plane.
    Only transform/opacity animate; the glows are pre-softened (static box-shadow / gradients), nothing animates a blur. */
 
 /* Interior of the storage room: dark, with a faint warm light that rises from the floor when the curtain opens. */
@@ -15,7 +15,7 @@
 
 .sh-curtain-box { position: absolute; top: 0; bottom: 0; left: 5.9%; right: 5.9%; overflow: hidden; }
 .sh-curtain { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 0; }
-/* Pieces of the curtain (positions and sizes are set by lib/shutterGeometry.ts shutterLayout): the slat tile above and between, the picture parts. */
+/* Pieces of the curtain (positions and sizes are set by lib/motion/shutterGeometry.ts shutterLayout): the slat tile above and between, the picture parts. */
 .sh-piece { position: absolute; left: 0; right: 0; background-repeat: no-repeat; }
 .sh-tile { background-repeat: repeat-y; }
 /* The ring of the logo: a thin gold ring over the printed one; it breathes while the shutter is closed. */

@@ -1,7 +1,7 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent } from 'react';
-import { fatalPanelUrl, fatalRatingUrl } from '../../lib/assets';
-import { auroraOpen } from '../../lib/auroraTransition';
-import { useFit } from '../../lib/generatorFitHook';
+import { fatalPanelUrl, fatalRatingUrl } from '../../lib/cards/assets';
+import { auroraOpen } from '../../lib/motion/auroraTransition';
+import { useFit } from '../../lib/generator/generatorFitHook';
 import type { DataBundle } from '../../data/types';
 import type { FatalMode } from '../../engine/fatal';
 import type { SlotSquads } from '../../engine/fatalSquads';

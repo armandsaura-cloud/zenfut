@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { IS_WEB } from '../lib/platform';
-import { useSyncState } from '../lib/syncRuntime';
-import { syncStatusText } from '../lib/syncText';
+import { IS_WEB } from '../lib/platform/platform';
+import { useSyncState } from '../lib/sync/syncRuntime';
+import { syncStatusText } from '../lib/sync/syncText';
 import { Wordmark } from './Wordmark';
 import { ZoomIndicator } from './ZoomIndicator';
 import './Wordmark.css';

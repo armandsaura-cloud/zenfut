@@ -9,7 +9,7 @@ import { bestSquadsKey, chooseBest, resolveBest } from '../../engine/bestFile';
 import type { FatalMode } from '../../engine/fatal';
 import { FATAL_MODES } from '../../engine/fatalSquads';
 import { useEscapeBack } from '../../hooks/useEscapeBack';
-import { uploadSquads } from '../../lib/squadsCloud';
+import { uploadSquads } from '../../lib/squads/squadsCloud';
 import { BestPlantillaView } from './BestPlantilla';
 import { bestProgressNotice } from './bestText';
 import { useBestCandidates } from './useBestCandidates';

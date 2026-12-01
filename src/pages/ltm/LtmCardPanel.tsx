@@ -4,9 +4,9 @@ import { Card } from '../../components/Card';
 import { StatsPanel } from '../../components/StatsPanel';
 import type { CardStyle, LtmCard, Player } from '../../data/types';
 import { LTM_FC_STATS, ltmCardAt, upgradeCost } from '../../engine/ltm';
-import { prefersReducedMotion } from '../../lib/assets';
-import { statRows, type StatRow } from '../../lib/evoView';
-import { formatPoints } from '../../lib/ltmView';
+import { prefersReducedMotion } from '../../lib/cards/assets';
+import { statRows, type StatRow } from '../../lib/evo/evoView';
+import { formatPoints } from '../../lib/cards/ltmView';
 
 const CARD_WIDTH = 184;
 const FC_KEYS: ReadonlySet<string> = new Set(LTM_FC_STATS);

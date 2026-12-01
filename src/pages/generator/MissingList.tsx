@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { CardStyle, Player } from '../../data/types';
-import { resolveMissing } from '../../lib/missingView';
+import { resolveMissing } from '../../lib/generator/missingView';
 import { MissingRow } from './MissingRow';
 
 const LIST_PAGE = 60;

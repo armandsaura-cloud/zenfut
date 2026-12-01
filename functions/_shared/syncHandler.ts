@@ -5,7 +5,7 @@
  */
 import {
   MAX_BODY_BYTES, emptyDoc, mergeSyncDocs, normalizeSyncCode, parseSyncDoc, type SyncDoc,
-} from '../../src/lib/syncDoc';
+} from '../../src/lib/sync/syncDoc';
 import { readCapped } from './readCapped';
 
 /** The part of a KV namespace this function uses. */

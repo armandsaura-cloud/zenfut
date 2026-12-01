@@ -8,7 +8,7 @@ import { computeChemistry, MAX_TEAM_CHEM, type PlayerChem } from '../../engine/c
 import { isSpecialCard } from '../../engine/sbcConditions';
 import { isFreeExchange } from '../../engine/sbcModel';
 import type { SbcSolution, SbcSolveResult, SolutionKind } from '../../engine/sbcSolver';
-import { conditionText, targetText } from '../../lib/sbcText';
+import { conditionText, targetText } from '../../lib/sbc/sbcText';
 import type { SolveState } from './useSbcSolver';
 
 const DIAMONDS = [1, 2, 3] as const;

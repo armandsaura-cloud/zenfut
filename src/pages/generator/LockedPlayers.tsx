@@ -2,7 +2,7 @@ import { useId, useMemo, useRef, useState } from 'react';
 import type { Lookups, Player } from '../../data/types';
 import {
   lockState, MAX_LOCKED, searchLockable, toggleLocked, type LockIndexEntry, type LockState, type RatingRange,
-} from '../../lib/lockedPlayers';
+} from '../../lib/generator/lockedPlayers';
 
 interface Props {
   index: readonly LockIndexEntry[];

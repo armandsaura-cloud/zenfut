@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { rowsToPlayers } from '../data/store';
 import type { LtmData, Player } from '../data/types';
-import { formatPoints } from '../lib/ltmView';
+import { formatPoints } from '../lib/cards/ltmView';
 import {
   clampLtmRating, costTable, LTM_STATS, ltmCardAt, ltmCardsForCap, ltmDataProblems, ltmRatingForCap, upgradeCost,
 } from './ltm';
