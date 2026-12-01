@@ -21,9 +21,13 @@ export function ObjectivesPage({ data }: { data: DataBundle }) {
   }), [groups, done, now]);
   // Opens on "Nuevos" (not started) when there is any, otherwise on what is left to do.
   const [tab, setTab] = useState<ObjectivesTab>(() => (groupsForTab(groups, 'new', done, now).length > 0 ? 'new' : 'pending'));
+  // Tab membership is frozen to the marks as they were when the tab was opened: marking a task would otherwise move its
+  // group to another tab mid-work and the detail would jump to a different group. Choosing a tab again refreshes it.
+  const [tabDone, setTabDone] = useState(done);
+  const openTab = (next: ObjectivesTab) => { setTab(next); setTabDone(done); };
   const [chosen, setChosen] = useState<string | null>(null);
   const [showDetail, setShowDetail] = useState(false); // phones: list first, detail on tap
-  const visible = useMemo(() => groupsForTab(groups, tab, done, now), [groups, tab, done, now]);
+  const visible = useMemo(() => groupsForTab(groups, tab, tabDone, now), [groups, tab, tabDone, now]);
   // The chosen group stays selected while it is in the tab; otherwise the first one is shown.
   const selected: ObjectiveGroup | null = visible.find((g) => g.id === chosen) ?? visible[0] ?? null;
 
@@ -39,7 +43,7 @@ export function ObjectivesPage({ data }: { data: DataBundle }) {
         <div className={`sbc-layout${showDetail ? ' is-detail' : ''}`}>
           <ObjectiveList
             className="reveal" data={data} tab={tab} counts={counts} groups={visible} done={done}
-            selectedId={selected?.id ?? null} onTab={setTab} onSelect={(g) => { setChosen(g.id); setShowDetail(true); scrollMainTop(); }}
+            selectedId={selected?.id ?? null} onTab={openTab} onSelect={(g) => { setChosen(g.id); setShowDetail(true); scrollMainTop(); }}
           />
           <MobileBack label="Objetivos" onBack={() => setShowDetail(false)} />
           {selected ? (
