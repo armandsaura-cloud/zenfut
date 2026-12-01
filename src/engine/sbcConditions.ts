@@ -23,9 +23,13 @@ const DISTINCT_KEYS = {
 } as const;
 export type DistinctKind = keyof typeof DISTINCT_KEYS;
 /** The value counted for a kind (nation id, league id, club id or card type). */
-export const distinctKey = (kind: DistinctKind): ((p: Player) => string | number) => DISTINCT_KEYS[kind];
+const keyOf = (kind: DistinctKind): ((p: Player) => string | number) => {
+  if (!Object.hasOwn(DISTINCT_KEYS, kind)) throw new Error(`unknown distinct kind: ${String(kind)}`);
+  return DISTINCT_KEYS[kind];
+};
+export const distinctKey = (kind: DistinctKind): ((p: Player) => string | number) => keyOf(kind);
 /** Different nations / leagues / clubs / card types (colors) in a squad, as the game counts them for SBCs and series. */
-export const distinctCount = (players: readonly Player[], kind: DistinctKind): number => distinct(players, DISTINCT_KEYS[kind]);
+export const distinctCount = (players: readonly Player[], kind: DistinctKind): number => distinct(players, keyOf(kind));
 const countWhere = (players: readonly Player[], pred: (p: Player) => boolean) => players.filter(pred).length;
 /** A `player` condition names one real player as "Name,baseId" (any card of that player counts). */
 export const playerBaseId = (attr: string): number => Number(attr.slice(attr.lastIndexOf(',') + 1));

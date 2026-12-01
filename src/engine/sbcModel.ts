@@ -53,8 +53,9 @@ const COUNT_TESTS: Readonly<Record<string, CardTest>> = {
 /** The per-card test a condition reduces to (every card must / no card may match), or null. */
 function perCardTest(c: SbcCondition, size: number): CardTest | null {
   const v = c.value ?? 0;
-  const entity = ENTITY_TESTS[c.type];
-  const test = entity ? entity(c.attr ?? '') : COUNT_TESTS[c.type];
+  const entity = Object.hasOwn(ENTITY_TESTS, c.type) ? ENTITY_TESTS[c.type] : undefined;
+  const countTest = Object.hasOwn(COUNT_TESTS, c.type) ? COUNT_TESTS[c.type] : undefined;
+  const test = entity ? entity(c.attr ?? '') : countTest;
   if (!test) return null;
   if ((c.op === 'exactly' || c.op === 'min') && v >= size) return test;
   if ((c.op === 'exactly' || c.op === 'max') && v === 0) return (p) => !test(p);
