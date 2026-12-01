@@ -1,9 +1,14 @@
 import { BRAND } from '../brand';
 /** The daily update task of the Windows Task Scheduler (created by the installed app, removed on uninstall). */
 export const TASK_NAME = `${BRAND.productName} - actualizar datos`;
-const DAILY_AT = '20:00:00';
 /**
- * The headless run (update + Fatal squads + Best squads + personal squads) takes ~55 min, so the task may run for
+ * UTC times of the daily task: 2 h after each run of the GitHub job (19:30 and 07:00 UTC, .github/workflows/daily-data.yml).
+ * The signed package is then normally published and installing it takes seconds; this PC computes only what the package
+ * did not bring (the fallback when the job did not run). UTC triggers do not move with summer time.
+ */
+export const CHECK_TIMES_UTC = ['21:30', '09:00'] as const;
+/**
+ * A fallback run (update + Fatal squads + Best squads + personal squads) takes ~55 min, so the task may run for
  * 4 hours before the Task Scheduler stops it (the first versions allowed only 30 minutes and killed it half-way).
  */
 export const EXECUTION_TIME_LIMIT = 'PT4H';
@@ -12,20 +17,21 @@ const xmlEscape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
- * Task definition: every day at 20:00 local time (Spanish time on this PC, summer time included), run as soon as
- * possible when the PC was off, only while the user is signed in (for the notification), never twice at once.
+ * Task definition: every day at each of CHECK_TIMES_UTC, run as soon as possible when the PC was off, only while the
+ * user is signed in (for the notification), never twice at once.
  */
 export function taskXml(command: string, args: string, today: Date): string {
-  const start = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}T${DAILY_AT}`;
-  return `<?xml version="1.0" encoding="UTF-16"?>
-<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-  <RegistrationInfo><Description>Actualiza los datos de ${xmlEscape(BRAND.productName)} cada día a las 20:00.</Description></RegistrationInfo>
-  <Triggers>
-    <CalendarTrigger>
-      <StartBoundary>${start}</StartBoundary>
+  const day = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const triggers = CHECK_TIMES_UTC.map((time) => `    <CalendarTrigger>
+      <StartBoundary>${day}T${time}:00Z</StartBoundary>
       <Enabled>true</Enabled>
       <ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay>
-    </CalendarTrigger>
+    </CalendarTrigger>`).join('\n');
+  return `<?xml version="1.0" encoding="UTF-16"?>
+<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Actualiza los datos de ${xmlEscape(BRAND.productName)} dos veces al día.</Description></RegistrationInfo>
+  <Triggers>
+${triggers}
   </Triggers>
   <Principals><Principal id="Author"><LogonType>InteractiveToken</LogonType><RunLevel>LeastPrivilege</RunLevel></Principal></Principals>
   <Settings>
@@ -53,10 +59,13 @@ function durationSeconds(text: string): number | null {
 }
 
 /**
- * True when an existing task (its XML, from `schtasks /Query /XML`) limits the run to less time than the current
- * definition allows, so it has to be created again. No limit (PT0S), a longer one, or an XML that cannot be read: left alone.
+ * True when an existing task (its XML, from `schtasks /Query /XML`) has to be created again: it limits the run to less
+ * time than the current definition allows, or it does not run at every one of CHECK_TIMES_UTC (the tasks made before
+ * the GitHub packages ran once a day at 20:00 local time). No limit (PT0S), a longer one, or an XML that cannot be read: left alone.
  */
 export function isTaskOutdated(xml: string): boolean {
+  const boundaries = [...xml.matchAll(/<StartBoundary>([^<]*)<\/StartBoundary>/g)].map((m) => m[1].trim());
+  if (boundaries.length && CHECK_TIMES_UTC.some((time) => !boundaries.some((b) => b.endsWith(`T${time}:00Z`)))) return true;
   const found = /<ExecutionTimeLimit>([^<]*)<\/ExecutionTimeLimit>/.exec(xml);
   const seconds = found ? durationSeconds(found[1]) : null;
   const wanted = durationSeconds(EXECUTION_TIME_LIMIT) as number;

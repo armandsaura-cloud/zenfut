@@ -208,6 +208,8 @@ export interface DataBundle {
   fatalSquads: unknown;
   /** Precomputed "Best" squads (data/fatal_best.json, unvalidated); absent or null when the file is missing. */
   fatalBest?: unknown;
+  /** Precomputed SBC solutions (data/sbc_solutions.json from the GitHub data package, unvalidated); absent or null when missing. */
+  sbcSolutions?: unknown;
   /** Card id -> ISO date the data first contained it (data/first_seen.json); {} when missing. */
   firstSeen: Record<string, string>;
   /** Launch + publication date per release number (data/release_dates.json); absent or null when the file is missing. */

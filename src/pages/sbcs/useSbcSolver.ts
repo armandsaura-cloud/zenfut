@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { DataBundle, Sbc } from '../../data/types';
 import { cardFilter, squadSize } from '../../engine/sbcModel';
 import type { SbcSolveResult } from '../../engine/sbcSolver';
+import { fromStoredResult, lookupSbcSolution } from '../../engine/sbcSolutions';
 import type { SolverMessage } from '../../workers/sbcProtocol';
 import SbcWorker from '../../workers/sbc.worker.ts?worker&inline';
 
@@ -14,10 +15,22 @@ export type SolveState =
 const START_DELAY_MS = 200;
 
 /**
- * Solves the selected SBC in a Web Worker. Results are cached per SBC for the session (the solver is
- * deterministic); selecting another SBC terminates the running worker. While `active` is false (page
+ * Solves the selected SBC in a Web Worker, unless the data package already brings its solution (sbc_solutions.json,
+ * computed by the GitHub job with the same solver and accepted only when its key matches these cards and this SBC).
+ * Results are cached per SBC for the session (the solver is deterministic); selecting another SBC terminates the running worker. While `active` is false (page
  * hidden) nothing new starts and the last state is kept.
  */
+/** The stored solution of this SBC for exactly these inputs, or null (missing, other cards, other solver). */
+function precomputed(data: DataBundle, sbc: Sbc): SbcSolveResult | null {
+  if (!data.sbcSolutions) return null;
+  try {
+    const stored = lookupSbcSolution(data.sbcSolutions, data.players, data.formations, sbc);
+    return stored ? fromStoredResult(stored, data.byId) : null;
+  } catch {
+    return null; // a damaged file: solve as usual
+  }
+}
+
 export function useSbcSolver(data: DataBundle, sbc: Sbc | null, active: boolean): SolveState | null {
   const cache = useRef(new Map<number, SbcSolveResult>());
   const [state, setState] = useState<SolveState | null>(null);
@@ -26,6 +39,12 @@ export function useSbcSolver(data: DataBundle, sbc: Sbc | null, active: boolean)
     if (!sbc || !active) return undefined;
     const cached = cache.current.get(sbc.id);
     if (cached) { setState({ status: 'done', sbcId: sbc.id, result: cached }); return undefined; }
+    const stored = precomputed(data, sbc);
+    if (stored) {
+      cache.current.set(sbc.id, stored);
+      setState({ status: 'done', sbcId: sbc.id, result: stored });
+      return undefined;
+    }
 
     setState({ status: 'solving', sbcId: sbc.id, fraction: 0 });
     let worker: Worker | null = null;
@@ -50,7 +69,7 @@ export function useSbcSolver(data: DataBundle, sbc: Sbc | null, active: boolean)
       w.postMessage({ type: 'solve', players, formations: data.formations, sbc });
     }, START_DELAY_MS);
     return () => { window.clearTimeout(timer); worker?.terminate(); };
-  }, [sbc, active, data.players, data.formations]);
+  }, [sbc, active, data]);
 
   return state && sbc && state.sbcId === sbc.id ? state : null;
 }

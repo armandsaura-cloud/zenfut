@@ -3,7 +3,7 @@ import type { RunResult } from '../updater/runner';
 import { fatalSquadsArrived, footerText, formatWhen, needsReload, resultText, type UpdateStatus } from './updates';
 
 const status = (over: Partial<UpdateStatus>): UpdateStatus => ({
-  current: null, previous: null, baseBundle: 'b', configId: null, gameVersionSeen: null, standardSeen: null, fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null,
+  current: null, previous: null, baseBundle: 'b', configId: null, gameVersionSeen: null, standardSeen: null, fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null, packageSequence: null,
   lastCheck: null, lastResult: null, lastUpdate: null, active: false, ...over,
 });
 const result = (over: Partial<RunResult>): RunResult => ({ status: 'unchanged', summary: 'Sin novedades', warnings: [], errors: [], changes: null, ...over });

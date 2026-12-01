@@ -348,8 +348,20 @@ async function startApp() {
   await updater.status().catch((err) => console.error('update status failed:', err));
   protocol.handle(SCHEME, serveResource);
   createWindow();
-  // This week's Best may be missing (an update ran with the app open, or the user opened it during the scheduled run).
-  setTimeout(() => { void precomputeBestInApp(); }, BEST_START_DELAY_MS);
+  // Data the GitHub job published since the last scheduled run show at once (the page offers to reload). Then this week's
+  // Best may still be missing (an update ran with the app open, or the user opened it during the scheduled run); with a
+  // current package it is already there and the check is a no-op.
+  void checkPackageAtStart().finally(() => setTimeout(() => { void precomputeBestInApp(); }, BEST_START_DELAY_MS));
+}
+
+/** The newest GitHub data package, if any (see updater.checkPackage); never rejects. */
+async function checkPackageAtStart() {
+  try {
+    const pkg = await updater.checkPackage();
+    if (pkg.status === 'installed') broadcast('update:changed', { result: pkg.result, status: await updater.status() });
+  } catch (err) {
+    console.error('package check failed:', err);
+  }
 }
 
 app.whenReady().then(async () => {

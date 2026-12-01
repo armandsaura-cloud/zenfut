@@ -14,7 +14,7 @@ interface Props {
   updateStatus: UpdateStatus | null;
   /** Opens the update panel (schedule, go back to the previous data…). */
   onUpdates: () => void;
-  /** Looks for new data right now (the 20:00 daily run stays as it is). */
+  /** Looks for new data right now (the scheduled runs stay as they are). */
   onRefresh: () => void;
   refreshing: boolean;
   /** Result of the last manual refresh, shown for a few seconds. */
@@ -48,7 +48,7 @@ export function Sidebar({ current, onChange, updateStatus, onUpdates, onRefresh,
       {!IS_WEB && <div className="sidebar-bottom">
         <button
           type="button" className={`sidebar-refresh${refreshing ? ' busy' : ''}`} onClick={onRefresh} disabled={refreshing || !window.zenfut}
-          aria-busy={refreshing} title="Busca ahora datos nuevos en el servidor del juego (además de la búsqueda diaria de las 20:00)"
+          aria-busy={refreshing} title="Busca ahora datos nuevos en el servidor del juego (además de las búsquedas programadas)"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={REFRESH_ICON} /></svg>
           <span>{refreshing ? 'Buscando novedades…' : 'Actualizar datos'}</span>

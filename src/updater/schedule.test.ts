@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { EXECUTION_TIME_LIMIT, isTaskDisabled, isTaskOutdated, TASK_NAME, taskXml } from './schedule';
+import { CHECK_TIMES_UTC, EXECUTION_TIME_LIMIT, isTaskDisabled, isTaskOutdated, TASK_NAME, taskXml } from './schedule';
 import { BRAND } from '../brand';
 
 describe('daily task (Windows Task Scheduler)', () => {
   const xml = taskXml(`C:\\Program Files\\${BRAND.productName} & co\\${BRAND.productName}.exe`, '--update', new Date(2026, 9, 25, 9, 30));
 
-  it('runs every day at 20:00 local time (Spanish time on this PC), starting today', () => {
-    expect(xml).toContain('<StartBoundary>2026-10-25T20:00:00</StartBoundary>');
-    expect(xml).toContain('<DaysInterval>1</DaysInterval>');
+  it('runs every day 2 h after each GitHub job run (21:30 and 09:00 UTC), starting today', () => {
+    expect(CHECK_TIMES_UTC).toEqual(['21:30', '09:00']);
+    expect(xml).toContain('<StartBoundary>2026-10-25T21:30:00Z</StartBoundary>');
+    expect(xml).toContain('<StartBoundary>2026-10-25T09:00:00Z</StartBoundary>');
+    expect(xml.split('<DaysInterval>1</DaysInterval>')).toHaveLength(3);
   });
 
-  it('runs as soon as possible when the PC was off at 20:00, also on battery, never twice at once', () => {
+  it('runs as soon as possible when the PC was off, also on battery, never twice at once', () => {
     expect(xml).toContain('<StartWhenAvailable>true</StartWhenAvailable>');
     expect(xml).toContain('<DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>');
     expect(xml).toContain('<MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>');
@@ -45,6 +47,14 @@ describe('execution time limit', () => {
     expect(isTaskOutdated(withLimit(''))).toBe(false);
     expect(isTaskOutdated('not xml')).toBe(false);
     expect(isTaskOutdated(withLimit('soon'))).toBe(false);
+  });
+
+  it('a task of the versions before the GitHub packages (one run at 20:00 local time) is outdated', () => {
+    const old = taskXml('app.exe', '--update', new Date(2026, 9, 25)).replace(/<Triggers>[\s\S]*<\/Triggers>/,
+      '<Triggers><CalendarTrigger><StartBoundary>2026-10-25T20:00:00</StartBoundary></CalendarTrigger></Triggers>');
+    expect(isTaskOutdated(old)).toBe(true);
+    const oneOfTwo = taskXml('app.exe', '--update', new Date(2026, 9, 25)).replace('T09:00:00Z', 'T10:00:00Z');
+    expect(isTaskOutdated(oneOfTwo)).toBe(true);
   });
 
   it('reads whether the task itself was disabled in the Task Scheduler (its trigger flag does not count)', () => {

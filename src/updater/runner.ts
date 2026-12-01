@@ -8,6 +8,7 @@ import { asObjectives } from '../lib/objectives';
 import { decodeDoc, docId, seasonNumber, type FsDocument } from './firestore';
 import { BRAND } from '../brand';
 import { assertAllowedUrl, cleanText, isAllowedUrl, isSafeId, resolveCdnUrl } from './safeInput';
+import type { DataPackage, PackageWanted } from './packageInstall';
 
 /**
  * The daily update run: look at the latest season 27 configuration on the game's server; when something was published
@@ -50,6 +51,12 @@ export interface RunnerIO {
    * update leaves them out and the app computes them itself when it opens.
    */
   computeFatalSquads?(job: FatalSquadsJob): Promise<FatalSquadsFile>;
+  /**
+   * The newest signed data package made by the daily job on GitHub (see packageInstall.ts), downloaded and verified;
+   * null when there is none newer than `want.lastSequence` or it is not for these installed data. Throws on a network or
+   * verification failure. Without it only the game's server is used.
+   */
+  fetchPackage?(want: PackageWanted): Promise<DataPackage | null>;
 }
 
 const FATAL_SQUADS_FILE = 'fatal_squads.json';
@@ -88,6 +95,8 @@ export interface UpdateState {
   sourcesSeen: string | null;
   /** FATAL_SQUADS_VERSION the in-use squads were computed with: a new generator recomputes them even with no new data. */
   fatalSquadsVersion: number | null;
+  /** Sequence of the last data package from GitHub installed or looked at (packageInstall.ts); null = none yet. */
+  packageSequence: number | null;
   lastCheck: string | null;
   lastResult: { status: RunStatus; summary: string; warnings: string[]; errors: string[]; at: string } | null;
   /** Last time something new arrived. */
@@ -96,7 +105,7 @@ export interface UpdateState {
 
 const EMPTY_STATE: UpdateState = {
   current: null, previous: null, baseBundle: null, configId: null, gameVersionSeen: null, standardSeen: null,
-  fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null, lastCheck: null, lastResult: null, lastUpdate: null,
+  fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null, packageSequence: null, lastCheck: null, lastResult: null, lastUpdate: null,
 };
 
 export async function readState(io: RunnerIO): Promise<UpdateState> {
@@ -181,7 +190,7 @@ function hashText(text: string): string {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
 }
 
-async function readBundle(read: (file: string) => Promise<unknown>): Promise<Bundle> {
+export async function readBundle(read: (file: string) => Promise<unknown>): Promise<Bundle> {
   const entries = await Promise.all(Object.entries(DATA_FILES).map(async ([k, f]) => [k, await read(f)] as const));
   const bundle = Object.fromEntries(entries) as unknown as Bundle;
   // Data written before the Objetivos page (installed or an older update folder) has no objectives.json.
@@ -241,7 +250,7 @@ async function newDesigns(
 }
 
 /** Faces of the cards and SBC badges that neither the app nor the update folder has. */
-async function newImages(io: RunnerIO, bundle: Bundle, cardIds: ReadonlySet<string>, warnings: string[]) {
+export async function newImages(io: RunnerIO, bundle: Bundle, cardIds: ReadonlySet<string>, warnings: string[]) {
   const face = bundle.players.cols.indexOf('face');
   const faceKeys = bundle.players.rows.filter((r) => cardIds.has(r[0] as string)).map((r) => r[face] as string);
   const faces = faceKeys.filter(isSafeId)
@@ -271,7 +280,7 @@ async function newImages(io: RunnerIO, bundle: Bundle, cardIds: ReadonlySet<stri
 }
 
 /** A JSON file that may be missing (null) — the installed fatal_squads.json is optional. */
-async function tryRead(read: () => Promise<unknown>): Promise<unknown> {
+export async function tryRead(read: () => Promise<unknown>): Promise<unknown> {
   try {
     return await read();
   } catch {
@@ -364,7 +373,7 @@ const hasDataChanges = (c: Changes) => c.newCards.length > 0 || c.changedCards >
 
 const versionName = (d: Date) => `v${d.toISOString().replace(/[:.]/g, '-')}`;
 
-async function saveResult(io: RunnerIO, state: UpdateState, result: RunResult): Promise<RunResult> {
+export async function saveResult(io: RunnerIO, state: UpdateState, result: RunResult): Promise<RunResult> {
   const at = io.now().toISOString();
   const next: UpdateState = {
     ...state, lastCheck: at,

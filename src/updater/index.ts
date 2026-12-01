@@ -2,6 +2,7 @@
 export {
   completeFatalSquads, isActive, readState, rollback, runUpdate, type FatalCompletion, type RunResult, type RunnerIO, type UpdateState,
 } from './runner';
+export { checkPackage, installPackage, runUpdateWithPackage, type DataPackage, type PackageOutcome, type PackageWanted } from './packageInstall';
 export { isTaskDisabled, isTaskOutdated, TASK_NAME, taskXml } from './schedule';
 export { computeFatalSquadsJob, fatalSquadsJobKey, type FatalSquadsJob } from './fatalSquadsJob';
 export { computePersonalFatal, planPersonalFatal, type PersonalFatalJob } from './personalFatal';

@@ -105,7 +105,7 @@ export function App() {
     const result = await window.zenfut.updates.run();
     return result;
   };
-  // Manual refresh from the sidebar: same run as the 20:00 task (which stays scheduled), on demand.
+  // Manual refresh from the sidebar: same run as the scheduled task (which stays scheduled), on demand.
   const [refreshing, setRefreshing] = useState(false);
   const [refreshNote, setRefreshNote] = useState<string | null>(null);
   const refresh = async () => {

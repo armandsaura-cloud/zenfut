@@ -62,8 +62,8 @@ async function setSchedule(enabled, startDate = new Date()) {
 }
 
 /**
- * A task made by an older version (e.g. the 30 minute run limit, too short for the whole headless run) is created again
- * under the same name, on the same start day and hour (the schedule is always daily at 20:00); a task the user disabled in
+ * A task made by an older version (the 30 minute run limit, or the single 20:00 run before the GitHub packages) is created again
+ * under the same name and start day (CHECK_TIMES_UTC in src/updater/schedule.ts); a task the user disabled in
  * the Task Scheduler, or one that cannot be read, is left as it is.
  */
 async function refreshOutdatedTask() {

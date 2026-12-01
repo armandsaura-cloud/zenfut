@@ -11,6 +11,7 @@ const { isPngWithinLimit, MAX_PNG_SIDE } = require('./netLimits.cjs');
 const { createUpdateLog } = require('./updateLog.cjs');
 const { createHttpIO } = require('./httpIO.cjs');
 const { createFsStore, inside } = require('./storeFs.cjs');
+const { createPackageSource } = require('./packageSource.cjs');
 
 /**
  * Daily data update, main-process side: disk, network and PNG decoding for the updater core
@@ -76,8 +77,11 @@ function toRgba(bgra) {
 function createIO(resourceRoot) {
   // Only https on the image CDN and Firestore, and a redirect is an error: it could otherwise leave that list.
   const http = createHttpIO({ fetchImpl: (url, init) => net.fetch(url, init), assertAllowedUrl: (url) => core().assertAllowedUrl(url), userAgent: USER_AGENT });
+  // The signed package of the GitHub daily job (packageSource.cjs): its own GitHub-only allow-list and signature check.
+  const packages = createPackageSource({ fetchImpl: (url, init) => net.fetch(url, init), userAgent: USER_AGENT, appVersion: app.getVersion() });
   return {
     ...http,
+    fetchPackage: (want) => packages.fetchPackage(want),
     decodePng(bytes) {
       // The size is read from the PNG header first: a huge picture is never decoded nor turned into a bitmap.
       if (!isPngWithinLimit(bytes, MAX_PNG_SIDE)) return null;
@@ -100,6 +104,10 @@ function createIO(resourceRoot) {
 /** One line per run in <userData>/updates/update.log, to see what happened on past days (rotated at 1 MB, see updateLog.cjs). */
 const updateLog = () => createUpdateLog({ dir: storeRoot() });
 const appendLog = (line) => updateLog().append(line);
+/** The package step of a run (nothing for "no newer package", the usual case). */
+const logPackage = (pkg) => (pkg.status === 'installed'
+  ? appendLog(`paquete | instalado | ${pkg.result.summary}`)
+  : pkg.status === 'failed' ? appendLog(`paquete | error | ${pkg.message}`) : Promise.resolve());
 const log = (result) => appendLog(`${result.status} | ${result.summary}${result.errors.length ? ` | ${result.errors.join(' ')}` : ''}${result.warnings.length ? ` | avisos: ${result.warnings.join(' ')}` : ''}`);
 
 /** `fatalCache` (fatalCacheStore) and `getUserData()` (user-data.json values) feed the precompute of the personal squads. */
@@ -118,6 +126,8 @@ function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onF
     getCode: getSyncCode, fetchImpl: (url, init) => net.fetch(url, init), note: (text) => appendLog(`fatal | ${text}`),
   });
   let running = null;
+  /** The package-only check of checkPackage(); a full run() waits for it first. */
+  let packageJob = null;
   let overlay = { active: false, dataDir: null, version: null };
 
   /** A data file as the app sees it: the update in use, else the installed one (optional: null when missing). */
@@ -173,10 +183,15 @@ function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onF
     status,
     /** Upload one part of the squads to the cloud (see squadsUpload.cjs); never rejects. */
     uploadSquads: squads.upload,
-    /** One run at a time: a second call while running gets the same result. */
+    /**
+     * One run at a time: a second call while running gets the same result. The GitHub package first, then the game's
+     * server (it computes here only what the package did not bring); see src/updater/packageInstall.ts.
+     */
     run() {
-      running ??= core().runUpdate(io)
-        .then(async (result) => {
+      running ??= (packageJob ?? Promise.resolve())
+        .then(() => core().runUpdateWithPackage(io))
+        .then(async ({ result, pkg }) => {
+          await logPackage(pkg);
           await log(result);
           if (result.fatalPending) completeFatal();
           await status();
@@ -184,6 +199,25 @@ function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onF
         })
         .finally(() => { running = null; });
       return running;
+    },
+    /**
+     * Only the GitHub package (no request to the game's server, nothing computed): used when the app opens, so data
+     * published since the last scheduled run show at once. Shares the one-run-at-a-time guard with run(). Never rejects.
+     */
+    checkPackage() {
+      if (running) return running.then(() => ({ status: 'skipped', message: 'ya se estaba actualizando' }), () => ({ status: 'skipped', message: 'ya se estaba actualizando' }));
+      if (packageJob) return packageJob;
+      const job = core().checkPackage(io)
+        .then(async (pkg) => {
+          await logPackage(pkg);
+          if (pkg.status === 'installed' && pkg.result.fatalPending) completeFatal();
+          await status();
+          return pkg;
+        })
+        .catch((err) => ({ status: 'failed', message: err instanceof Error ? err.message : String(err) }))
+        .finally(() => { packageJob = null; });
+      packageJob = job;
+      return job;
     },
     /** Resolves when the default Fatal squads of the new version are done (at once when none are being computed). */
     waitFatal: () => (fatalJob ?? Promise.resolve()).catch(() => undefined),
