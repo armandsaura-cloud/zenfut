@@ -3,6 +3,7 @@ import type { Sbc } from '../../data/types';
 import { SbcBadge } from '../../components/SbcBadge';
 import { foldReducer, INITIAL_FOLD, isUnfolded, type SbcSection } from '../../lib/sbcList';
 import { buildApartados, groupColour, loadCollapsed, saveCollapsed, toggleKey, type Apartado } from '../../lib/sbcSections';
+import { browserStorage } from '../../lib/storage/browserStorage';
 import { DIFFICULTY_LABELS, sbcSummary } from '../../lib/sbcText';
 
 
@@ -35,8 +36,6 @@ function SbcRow({ sbc, selected, onSelect }: { sbc: Sbc; selected: boolean; onSe
     </li>
   );
 }
-
-const storage = (): Storage | null => { try { return window.localStorage; } catch { return null; } };
 
 function Chevron() {
   return <svg className="sbc-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" /></svg>;
@@ -77,13 +76,13 @@ export function SbcList({ className, sections, total, query, selectedId, onQuery
   const apartados = useMemo(() => buildApartados(sections), [sections]);
   // The apartado holding the selected SBC always starts unfolded, whatever was saved.
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => {
-    const saved = new Set(loadCollapsed(storage()));
+    const saved = new Set(loadCollapsed(browserStorage()));
     for (const a of buildApartados(sections)) if (a.sections.some((s) => s.sbcs.some((x) => x.id === selectedId))) saved.delete(a.key);
     return saved;
   });
   const searching = query.trim() !== '';
   const shown = sections.reduce((n, s) => n + s.sbcs.length, 0);
-  const toggleApartado = (key: string) => setCollapsed((prev) => { const next = toggleKey(prev, key); saveCollapsed(storage(), next); return next; });
+  const toggleApartado = (key: string) => setCollapsed((prev) => { const next = toggleKey(prev, key); saveCollapsed(browserStorage(), next); return next; });
   const renderGroups = (a: Apartado) => a.sections.map((s) => (s.group === null
     ? (
       <ul key={s.key} className="sbc-loose">

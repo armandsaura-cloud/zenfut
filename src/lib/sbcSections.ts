@@ -2,6 +2,7 @@ import type { SbcGroup } from '../data/types';
 import type { SbcSection } from './sbcList';
 import { BRAND } from '../brand';
 import { LEGENDS_CATEGORY } from '../updater/safeInput';
+import { readStored, writeStoredJson } from './storage/browserStorage';
 
 /** The four "apartados" of the SBC list, in display order. */
 export type ApartadoKey = 'players' | 'leagues' | 'upgrades' | 'loose';
@@ -47,15 +48,14 @@ const STORAGE_KEY = `${BRAND.gameId}.sbc.apartadosCerrados`;
 
 /** Apartados the user collapsed (persisted; any storage failure just means "none"). */
 export function loadCollapsed(storage: Pick<Storage, 'getItem'> | null): ReadonlySet<string> {
-  try {
-    const raw = storage?.getItem(STORAGE_KEY);
+  return readStored(storage, STORAGE_KEY, (raw) => {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     return new Set(Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : []);
-  } catch { return new Set(); }
+  }, new Set<string>());
 }
 
 export function saveCollapsed(storage: Pick<Storage, 'setItem'> | null, collapsed: ReadonlySet<string>): void {
-  try { storage?.setItem(STORAGE_KEY, JSON.stringify([...collapsed])); } catch { /* storage unavailable: not persisted */ }
+  writeStoredJson(storage, STORAGE_KEY, [...collapsed]); // storage unavailable: not persisted
 }
 
 export function toggleKey(set: ReadonlySet<string>, key: string): Set<string> {

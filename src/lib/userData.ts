@@ -1,4 +1,5 @@
 import { BRAND } from '../brand';
+import { browserStorage, readStored, writeStoredJson } from './storage/browserStorage';
 /**
  * The user's own choices (evolved cards, LTM ratings, objectives done, missing cards) live in a file kept by the main process
  * (userData/user-data.json, see electron/userDataStore.cjs): the page's localStorage is written lazily by Chromium and
@@ -64,13 +65,7 @@ export function mergeWithLocalStorage(
   const fromStorage: UserDataSnapshot = {};
   for (const key of KEYS) {
     if (file[key] !== undefined) continue;
-    let text: string | null = null;
-    try {
-      text = storage?.getItem(storageKeys[key]) ?? null;
-    } catch {
-      text = null; // storage blocked
-    }
-    const value = parseJson(text);
+    const value = parseJson(readStored(storage, storageKeys[key], (raw) => raw, null)); // storage blocked: null
     if (SHAPES[key](value)) {
       fromStorage[key] = value;
       migrated.push(key);
@@ -106,14 +101,6 @@ export function subscribeUserValue(key: UserDataKey, listener: ValueListener): (
   set.add(listener);
   listeners.set(key, set);
   return () => { set.delete(listener); };
-}
-
-function browserStorage(): StorageReader | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
 }
 
 const LOAD_TIMEOUT_MS = 4000;
@@ -178,11 +165,7 @@ const STAMPS_STORAGE_KEY = `${BRAND.storagePrefix}.syncStamps`;
 const BASES_STORAGE_KEY = `${BRAND.storagePrefix}.syncBase`;
 
 function readStorageBases(): UserDataSnapshot {
-  try {
-    return cleanUserData(parseJson(window.localStorage.getItem(BASES_STORAGE_KEY)));
-  } catch {
-    return {};
-  }
+  return readStored(browserStorage(), BASES_STORAGE_KEY, (raw) => cleanUserData(parseJson(raw)), {});
 }
 
 /** The value `key` had after the last successful sync, or undefined when unknown. */
@@ -198,19 +181,12 @@ export function setUserSyncBase(key: UserDataKey, value: unknown): void {
     activeBridge.save({ syncBase: { [key]: value === undefined ? null : value } }).catch((err: unknown) => console.error('No se pudo guardar:', err));
     return;
   }
-  try {
-    window.localStorage.setItem(BASES_STORAGE_KEY, JSON.stringify(syncBases));
-  } catch {
-    // storage blocked: the baseline only lives for this session (the next merge is then a union)
-  }
+  // storage blocked: the baseline only lives for this session (the next merge is then a union)
+  writeStoredJson(browserStorage(), BASES_STORAGE_KEY, syncBases);
 }
 
 function readStorageStamps(): UserDataStamps {
-  try {
-    return cleanStamps(parseJson(window.localStorage.getItem(STAMPS_STORAGE_KEY)));
-  } catch {
-    return {};
-  }
+  return readStored(browserStorage(), STAMPS_STORAGE_KEY, (raw) => cleanStamps(parseJson(raw)), {});
 }
 
 /** The value the user has now (file / this session, else localStorage), or undefined when never set. */
@@ -232,11 +208,8 @@ export function setUserValueStamp(key: UserDataKey, at: number): void {
     activeBridge.save({ updatedAt: { [key]: at } }).catch((err: unknown) => console.error('No se pudo guardar:', err));
     return;
   }
-  try {
-    window.localStorage.setItem(STAMPS_STORAGE_KEY, JSON.stringify(stamps));
-  } catch {
-    // storage blocked: the stamp only lives for this session
-  }
+  // storage blocked: the stamp only lives for this session
+  writeStoredJson(browserStorage(), STAMPS_STORAGE_KEY, stamps);
 }
 
 /**
@@ -248,12 +221,9 @@ export function applyRemoteUserValue(key: UserDataKey, value: unknown, at: numbe
   snapshot = { ...snapshot, [key]: value };
   stamps = { ...stamps, [key]: at };
   if (activeBridge) activeBridge.save({ [key]: value, updatedAt: { [key]: at } }).catch((err: unknown) => console.error('No se pudo guardar:', err));
-  try {
-    window.localStorage.setItem(LEGACY_STORAGE_KEYS[key], JSON.stringify(value));
-    if (!activeBridge) window.localStorage.setItem(STAMPS_STORAGE_KEY, JSON.stringify(stamps));
-  } catch {
-    // storage blocked
-  }
+  // storage blocked: nothing more is written
+  const storage = browserStorage();
+  if (writeStoredJson(storage, LEGACY_STORAGE_KEYS[key], value) && !activeBridge) writeStoredJson(storage, STAMPS_STORAGE_KEY, stamps);
   listeners.get(key)?.forEach((listener) => listener(value));
   return true;
 }

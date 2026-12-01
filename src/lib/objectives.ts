@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { restoreUserValue, saveUserValue, subscribeUserValue } from './userData';
 import type { ObjectiveGroup, ObjectivesData, Player, SbcReward } from '../data/types';
 import { BRAND } from '../brand';
+import { browserStorage, readStored, writeStoredJson, type StorageLike } from './storage/browserStorage';
 
 /** Where the objectives the user marked as done are kept between sessions (per-device storage of the app window). */
 export const OBJECTIVES_DONE_KEY = `${BRAND.storagePrefix}.objectivesDone`;
@@ -11,7 +12,7 @@ const DAY_MS = 86_400_000;
 
 /** Group id ('27_6') -> ids of the tasks marked as done. */
 export type ObjectivesDone = Readonly<Record<string, readonly number[]>>;
-export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+export type { StorageLike } from './storage/browserStorage';
 export type ObjectivesTab = 'new' | 'pending' | 'done';
 
 /** objectives.json, or no groups when it is missing or malformed (data older than the Objetivos page). */
@@ -40,22 +41,12 @@ export function parseStoredDone(raw: string | null): ObjectivesDone {
 }
 
 export function readStoredDone(storage: StorageLike | null): ObjectivesDone {
-  try {
-    return parseStoredDone(storage?.getItem(OBJECTIVES_DONE_KEY) ?? null);
-  } catch {
-    return {}; // storage blocked: start with nothing marked
-  }
+  return readStored(storage, OBJECTIVES_DONE_KEY, parseStoredDone, {}); // storage blocked: start with nothing marked
 }
 
 /** False when nothing could be saved (no storage, blocked or full); the marks still work for this session. */
 export function writeStoredDone(storage: StorageLike | null, done: ObjectivesDone): boolean {
-  if (!storage) return false;
-  try {
-    storage.setItem(OBJECTIVES_DONE_KEY, JSON.stringify(done));
-    return true;
-  } catch {
-    return false;
-  }
+  return writeStoredJson(storage, OBJECTIVES_DONE_KEY, done);
 }
 
 /** The marks after toggling one task (a new object; empty groups are dropped). */
@@ -103,14 +94,6 @@ export function groupRewardCard(group: ObjectiveGroup, byId: ReadonlyMap<string,
 /** Group rewards that are not the reward card itself (packs, coins…). */
 export const extraRewards = (group: ObjectiveGroup): SbcReward[] =>
   group.rewards.filter((r) => !(r.type === 'card' && (r.ids?.length ?? 0) > 0));
-
-function browserStorage(): StorageLike | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
 
 /** The tasks the user marked as done, restored on the next start; saved at the moment of each change. */
 export function useObjectivesDone(): [ObjectivesDone, (groupId: string, taskId: number) => void] {

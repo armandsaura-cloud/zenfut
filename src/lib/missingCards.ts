@@ -2,10 +2,11 @@ import { useCallback, useSyncExternalStore } from 'react';
 import { restoreUserValue, saveUserValue, subscribeUserValue } from './userData';
 import { MAX_MISSING_CARDS } from './syncDoc';
 import { BRAND } from '../brand';
+import { browserStorage, readStored, writeStoredJson, type StorageLike } from './storage/browserStorage';
 
 /** Card ids the user does NOT own: the generator, the Fatal squads, replacements and packs never use them (SBCs still do). */
 export type MissingIds = readonly string[];
-export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+export type { StorageLike } from './storage/browserStorage';
 
 /** Where the missing cards are kept as a secondary copy (per-device browser storage of the app window). */
 export const MISSING_CARDS_KEY = `${BRAND.storagePrefix}.missingCards`;
@@ -49,30 +50,12 @@ export const toggleMissing = (list: MissingIds, id: string): MissingIds =>
   (list.includes(id) ? withoutMissing(list, [id]) : withMissing(list, [id]));
 
 export function readStoredMissing(storage: StorageLike | null): MissingIds {
-  try {
-    return parseStoredMissing(storage?.getItem(MISSING_CARDS_KEY) ?? null);
-  } catch {
-    return NONE; // storage blocked: start with none
-  }
+  return readStored(storage, MISSING_CARDS_KEY, parseStoredMissing, NONE); // storage blocked: start with none
 }
 
 /** False when nothing could be saved (no storage, blocked or full); the list still works for this session. */
 export function writeStoredMissing(storage: StorageLike | null, ids: MissingIds): boolean {
-  if (!storage) return false;
-  try {
-    storage.setItem(MISSING_CARDS_KEY, JSON.stringify(ids));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function browserStorage(): StorageLike | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
+  return writeStoredJson(storage, MISSING_CARDS_KEY, ids);
 }
 
 /* ---- app-wide store: the pitch, the missing-cards tab and the squads service all read the same list ---- */

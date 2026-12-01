@@ -3,13 +3,14 @@ import type { EvoData, Player, StandardEvo } from '../data/types';
 import { eligibilityTest, evolveCard } from '../engine/evolutions';
 import { restoreUserValue, saveUserValue, subscribeUserValue } from './userData';
 import { BRAND } from '../brand';
+import { browserStorage, readStored, writeStoredJson, type StorageLike } from './storage/browserStorage';
 
 /**
  * One "a tu elección" evolution applied (all levels) to one of the user's cards. `evo` keeps a copy of the evolution as
  * it was when added: these evos rotate weekly, but the card stays evolved in the game after the evo leaves.
  */
 export interface EvoChoice { evoId: number; cardId: string; evo?: StandardEvo }
-export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+export type { StorageLike } from './storage/browserStorage';
 
 /** Where the user's evolved cards are kept between sessions (per-device browser storage of the app window). */
 export const EVO_CHOICES_KEY = `${BRAND.storagePrefix}.evoChoices`;
@@ -86,30 +87,12 @@ export function resolveEvoCards(choices: readonly EvoChoice[], evos: EvoData, by
 }
 
 export function readStoredEvoChoices(storage: StorageLike | null): EvoChoice[] {
-  try {
-    return parseStoredEvoChoices(storage?.getItem(EVO_CHOICES_KEY) ?? null);
-  } catch {
-    return []; // storage blocked: start with none
-  }
+  return readStored(storage, EVO_CHOICES_KEY, parseStoredEvoChoices, []); // storage blocked: start with none
 }
 
 /** False when nothing could be saved (no storage, blocked or full); the choices still work for this session. */
 export function writeStoredEvoChoices(storage: StorageLike | null, choices: readonly EvoChoice[]): boolean {
-  if (!storage) return false;
-  try {
-    storage.setItem(EVO_CHOICES_KEY, JSON.stringify(choices));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function browserStorage(): StorageLike | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
+  return writeStoredJson(storage, EVO_CHOICES_KEY, choices);
 }
 
 export interface EvoChoices {

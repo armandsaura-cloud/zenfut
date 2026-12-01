@@ -8,6 +8,7 @@ import {
   applyRemoteUserValue, currentUserValue, setLocalChangeObserver, setUserSyncBase, setUserValueStamp, userSyncBase, userValueStamp,
 } from './userData';
 import { BRAND } from '../brand';
+import { browserStorage, readStored, removeStored, writeStoredText } from './storage/browserStorage';
 
 /**
  * Wires the sync engine (cloudSync.ts) to this device: the web app talks to its own /api/sync and keeps the code in
@@ -90,11 +91,7 @@ export function desktopTransport(bridge: SyncBridge): SyncTransport {
 function webCodes(): CodeStore {
   return {
     load: () => {
-      try {
-        return Promise.resolve(normalizeSyncCode(window.localStorage.getItem(CODE_STORAGE_KEY) ?? ''));
-      } catch {
-        return Promise.resolve(null);
-      }
+      return Promise.resolve(readStored(browserStorage(), CODE_STORAGE_KEY, (raw) => normalizeSyncCode(raw ?? ''), null));
     },
     save: (code) => {
       try {
@@ -105,11 +102,7 @@ function webCodes(): CodeStore {
       }
     },
     clear: () => {
-      try {
-        window.localStorage.removeItem(CODE_STORAGE_KEY);
-      } catch {
-        // blocked
-      }
+      removeStored(browserStorage(), CODE_STORAGE_KEY);
       return Promise.resolve();
     },
   };
@@ -117,11 +110,7 @@ function webCodes(): CodeStore {
 
 /** The sync code saved on this phone / browser (web build), or null: the squads download needs it as its Bearer token. */
 export function webSyncCode(): string | null {
-  try {
-    return normalizeSyncCode(window.localStorage.getItem(CODE_STORAGE_KEY) ?? '');
-  } catch {
-    return null;
-  }
+  return readStored(browserStorage(), CODE_STORAGE_KEY, (raw) => normalizeSyncCode(raw ?? ''), null);
 }
 
 function desktopCodes(bridge: SyncBridge): CodeStore {
@@ -136,8 +125,7 @@ function desktopCodes(bridge: SyncBridge): CodeStore {
 export function importCodeFromLocation(): void {
   try {
     const code = codeFromHash(window.location.hash);
-    if (!code) return;
-    window.localStorage.setItem(CODE_STORAGE_KEY, code);
+    if (!code || !writeStoredText(browserStorage(), CODE_STORAGE_KEY, code)) return;
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   } catch {
     // storage or history blocked: the code can be pasted by hand

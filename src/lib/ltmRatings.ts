@@ -3,10 +3,11 @@ import type { LtmCard, LtmData, Player } from '../data/types';
 import { clampLtmRating, ltmCardAt, ltmDataProblems } from '../engine/ltm';
 import { restoreUserValue, saveUserValue, subscribeUserValue } from './userData';
 import { BRAND } from '../brand';
+import { browserStorage, readStored, writeStoredJson, type StorageLike } from './storage/browserStorage';
 
 /** Rating chosen for each LTM card, by card id. */
 export type LtmRatings = Readonly<Record<string, number>>;
-export type StorageLike = Pick<Storage, 'getItem' | 'setItem'>;
+export type { StorageLike } from './storage/browserStorage';
 
 /** Where the chosen LTM ratings are kept between sessions (per-device browser storage of the app window). */
 export const LTM_RATINGS_KEY = `${BRAND.storagePrefix}.ltmRatings`;
@@ -45,30 +46,12 @@ export function withLtmChoice(saved: LtmRatings, card: LtmCard, rating: number):
 }
 
 export function readStoredLtmRatings(storage: StorageLike | null): LtmRatings {
-  try {
-    return parseStoredLtmRatings(storage?.getItem(LTM_RATINGS_KEY) ?? null);
-  } catch {
-    return {}; // storage blocked: start from the minimum ratings
-  }
+  return readStored(storage, LTM_RATINGS_KEY, parseStoredLtmRatings, {}); // storage blocked: start from the minimum ratings
 }
 
 /** False when nothing could be saved (no storage, blocked or full); the ratings still work for this session. */
 export function writeStoredLtmRatings(storage: StorageLike | null, ratings: LtmRatings): boolean {
-  if (!storage) return false;
-  try {
-    storage.setItem(LTM_RATINGS_KEY, JSON.stringify(ratings));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function browserStorage(): StorageLike | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
+  return writeStoredJson(storage, LTM_RATINGS_KEY, ratings);
 }
 
 /**
