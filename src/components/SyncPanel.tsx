@@ -4,6 +4,7 @@ import { qrImage } from '../lib/qr';
 import { WEB_APP_URL, formatSyncCode, generateSyncCode, normalizeSyncCode, syncLink } from '../lib/syncDoc';
 import { getCloudSync, useSyncState } from '../lib/syncRuntime';
 import { syncStatusText } from '../lib/syncText';
+import { ConfirmBar } from './ConfirmBar';
 import './UpdatePanel.css';
 import './SyncPanel.css';
 
@@ -61,7 +62,8 @@ export function SyncPanel({ onClose }: Props) {
     setTyped('');
     await sync?.setCode(code);
   });
-  const deactivate = () => run(async () => { setRevealed(false); await sync?.disable(); });
+  const [confirmOff, setConfirmOff] = useState(false);
+  const deactivate = () => run(async () => { setConfirmOff(false); setRevealed(false); await sync?.disable(); });
   const copy = async (text: string, done: string) => setNote((await copyText(text)) ? done : 'No se pudo copiar: selecciónalo y cópialo a mano.');
 
   const code = state.code;
@@ -125,8 +127,19 @@ export function SyncPanel({ onClose }: Props) {
             )}
             <div className="updates-actions">
               <button type="button" className="updates-primary" disabled={busy || state.status === 'syncing'} onClick={() => void sync?.syncNow()}>Sincronizar ahora</button>
-              <button type="button" className="updates-secondary" disabled={busy} onClick={() => void deactivate()}>Desactivar</button>
+              <button type="button" className="updates-secondary" disabled={busy} onClick={() => setConfirmOff(true)}>Desactivar</button>
             </div>
+            {confirmOff && (
+              <ConfirmBar
+                question={(
+                  <>
+                    ¿Desactivar la sincronización en este dispositivo? Se borra el código de aquí: si no lo has copiado (o no está en
+                    otro dispositivo), no podrás recuperarlo y tendrás que crear uno nuevo. Cópialo antes con «Mostrar código y QR».
+                  </>
+                )}
+                confirmLabel="Sí, desactivar" onConfirm={() => void deactivate()} onCancel={() => setConfirmOff(false)}
+              />
+            )}
             <p className="sync-hint">Desactivar solo deja de sincronizar en este dispositivo: lo guardado en la nube no se borra.</p>
           </>
         )}

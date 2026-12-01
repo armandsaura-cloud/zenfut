@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { RunResult } from '../updater/runner';
 import { resultText, type ScheduleInfo, type UpdateStatus } from '../lib/updates';
 import { CHECK_TIMES_UTC } from '../updater/schedule';
+import { ConfirmBar } from './ConfirmBar';
 import './UpdatePanel.css';
 
 /** The scheduled run times (UTC, see CHECK_TIMES_UTC) in this PC's local time, earliest first: "10:00 y 22:30". */
@@ -38,7 +39,9 @@ export function UpdatePanel({ status, schedule, onClose, onRun, onRollback, onSc
     try { const result = await onRun(); if (result) setMessage(resultText(result)); }
     finally { setBusy(null); }
   };
+  const [confirmRollback, setConfirmRollback] = useState(false);
   const rollback = async () => {
+    setConfirmRollback(false);
     setBusy('rollback'); setMessage(null);
     try { await onRollback(); setMessage('Se han vuelto a usar los datos anteriores. Recarga para verlos.'); }
     finally { setBusy(null); }
@@ -61,8 +64,14 @@ export function UpdatePanel({ status, schedule, onClose, onRun, onRollback, onSc
         </div>
         <div className="updates-actions">
           <button type="button" className="updates-primary" disabled={busy !== null || !window.zenfut} onClick={run}>{busy === 'run' ? 'Buscando…' : 'Buscar novedades'}</button>
-          <button type="button" className="updates-secondary" disabled={busy !== null || !status?.active || !window.zenfut} onClick={rollback}>{busy === 'rollback' ? 'Volviendo…' : 'Volver a los datos anteriores'}</button>
+          <button type="button" className="updates-secondary" disabled={busy !== null || !status?.active || !window.zenfut} onClick={() => setConfirmRollback(true)}>{busy === 'rollback' ? 'Volviendo…' : 'Volver a los datos anteriores'}</button>
         </div>
+        {confirmRollback && (
+          <ConfirmBar
+            question="¿Volver a los datos anteriores? Se dejan de usar los datos descargados ahora en uso y no se puede deshacer desde aquí: para tenerlos otra vez habrá que volver a buscar novedades."
+            confirmLabel="Sí, volver atrás" onConfirm={() => void rollback()} onCancel={() => setConfirmRollback(false)}
+          />
+        )}
         <div className="updates-schedule">
           <div><strong>Buscar dos veces al día ({scheduleTimes()})</strong><span>Descarga los datos ya calculados en internet y solo calcula en este equipo lo que falte. Si está apagado, se ejecutará al volver a encenderlo.</span></div>
           {schedule?.supported ? <button type="button" className={`updates-switch${schedule.enabled ? ' on' : ''}`} role="switch" aria-checked={schedule.enabled} disabled={busy !== null} onClick={toggle}><i /></button> : <small>Disponible al instalar la aplicación en Windows.</small>}
