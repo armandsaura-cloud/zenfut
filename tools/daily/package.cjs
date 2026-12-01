@@ -1,7 +1,7 @@
 /**
  * node tools/daily/package.cjs --state <dir> --out <pkgdir> --sequence <n> [--key <pem file>]
  * Builds the signed data package of the version in use (<state>/state.json "current") into <pkgdir>:
- * package.json.gz, manifest.json, manifest.sig. The Ed25519 key comes from the env var PACKAGE_SIGNING_KEY (PEM) or --key.
+ * package.json.gz, manifest.json, manifest.sig (the files of the version plus data/runner_state.json, see lib/runnerState.cjs). The Ed25519 key comes from the env var PACKAGE_SIGNING_KEY (PEM) or --key.
  * The key is never printed. Format: see electron/packageVerify.cjs.
  */
 const fs = require('node:fs');
@@ -9,6 +9,7 @@ const path = require('node:path');
 const { parseArgs } = require('./lib/args.cjs');
 const { collectPackageFiles } = require('./lib/packageFiles.cjs');
 const { buildPackage } = require('./lib/packageBuild.cjs');
+const { RUNNER_STATE_PATH, extractRunnerState } = require('./lib/runnerState.cjs');
 
 function readKey(args) {
   const fromEnv = process.env.PACKAGE_SIGNING_KEY;
@@ -23,7 +24,10 @@ function main() {
   const state = path.resolve(args.state);
   const saved = JSON.parse(fs.readFileSync(path.join(state, 'state.json'), 'utf-8'));
   if (!saved.current) throw new Error('el estado no tiene versión en uso: no hay nada que empaquetar');
-  const { files, warnings } = collectPackageFiles(state, saved.current);
+  const collected = collectPackageFiles(state, saved.current);
+  const { warnings } = collected;
+  // The runner's memory (config seen, ...) rides in the signed package, so the next run can pick up where this one stopped.
+  const files = new Map([...collected.files, [RUNNER_STATE_PATH, Buffer.from(JSON.stringify(extractRunnerState(saved)))]].sort((a, b) => (a[0] < b[0] ? -1 : 1)));
   const appVersion = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'package.json'), 'utf-8')).version;
   const built = buildPackage({
     files, sequence: Number(args.sequence), versionName: saved.current, baseBundle: saved.baseBundle, minAppVersion: appVersion,

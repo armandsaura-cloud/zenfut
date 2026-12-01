@@ -11,8 +11,11 @@ async function reusable(io, dirs) {
   return old;
 }
 
-/** sbc_solutions.json of the version in use: every SBC of its sbcs.json solved like the SBC page does (default seed, 36000 iterations). */
-async function computeSbc({ io, dir, previousDir, jobs, force, log }) {
+/**
+ * Which SBC of the version in use already have a stored solution (same key, same solver version) and which are pending.
+ * Reads only. Returns { players, formations, sbcs, entries (Map id -> reused entry), pending ([{ sbcId }]) }.
+ */
+async function planSbc({ io, dir, previousDir, force }) {
   const { daily } = loadCores();
   const [players, formations, sbcData] = await Promise.all(['players.json', 'formations.json', 'sbcs.json'].map((f) => readVersionFile(io, dir, f)));
   if (![players, formations, sbcData].every(Boolean)) throw new Error('faltan datos de la versión en uso');
@@ -21,13 +24,20 @@ async function computeSbc({ io, dir, previousDir, jobs, force, log }) {
   const old = force ? new Map() : await reusable(io, [dir, previousDir]);
   const entries = new Map();
   const pending = [];
-  const times = {};
   for (const sbc of sbcs) {
     const key = daily.sbcInputKey(cards, formations, sbc);
     const hit = old.get(key);
     if (hit && hit.solverFile.solverVersion === daily.SBC_SOLVER_VERSION) entries.set(sbc.id, hit.entry);
     else pending.push({ sbcId: sbc.id });
   }
+  return { players, formations, sbcs, entries, pending };
+}
+
+/** sbc_solutions.json of the version in use: every SBC of its sbcs.json solved like the SBC page does (default seed, 36000 iterations). */
+async function computeSbc({ io, dir, previousDir, jobs, force, log }) {
+  const { daily } = loadCores();
+  const { players, formations, sbcs, entries, pending } = await planSbc({ io, dir, previousDir, force });
+  const times = {};
   const reused = entries.size;
   const starts = new Map();
   const spawn = sbcSpawn({ players, formations, sbcs: pending.map((t) => sbcs.find((s) => s.id === t.sbcId)) });
@@ -54,4 +64,4 @@ async function computeSbc({ io, dir, previousDir, jobs, force, log }) {
   };
 }
 
-module.exports = { computeSbc };
+module.exports = { computeSbc, planSbc };
