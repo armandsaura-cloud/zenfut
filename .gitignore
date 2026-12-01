@@ -37,6 +37,8 @@ tools/deploy_web_task.cmd
 *.pfx
 *.p12
 *.pem
+# ...except the PUBLIC key that verifies the signed data packages (the private one never lives in the repository)
+!keys/*.pub.pem
 *.key
 coverage/
 *.tsbuildinfo
