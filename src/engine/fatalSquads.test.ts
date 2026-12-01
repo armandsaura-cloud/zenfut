@@ -165,7 +165,7 @@ describe("squads with the user's LTM cards", () => {
     const picked = [fatal.sim.plantillas.find((p) => p.cap >= 99)!, fatal.sim.plantillas.find((p) => p.cap === 90)!];
     const two: FatalData = { sim: { ...fatal.sim, plantillas: picked }, myclub: { ...fatal.myclub, plantillas: [] } };
     const file = computeFatalSquads(players, formations, two, undefined, choice);
-    const fileKey = withLtmKey(fatalSquadsKey(players, two), ltmSignature(choice));
+    const fileKey = withLtmKey(fatalSquadsKey(players, two), userCardsSignature(choice, []));
     expect(file.key).toBe(fileKey);
     const squads = readFatalSquads(file, fileKey, two, byId, formations, choice)!;
     const maxOf = new Map(ltm.cards.map((c) => [c.id, c.maxRating]));
@@ -197,9 +197,32 @@ describe("squads with the user's evolved cards", () => {
     expect(withLtmKey(key, userCardsSignature({ ltm, ratings: start }, []))).toBe(key);
   });
 
-  it('LTM-only signatures are unchanged, so cached LTM squads stay valid', () => {
+  it('LTM-only signatures start with the LTM ratings and carry the LTM data they were made from', () => {
     const maxed = { ...start, [ltm.cards[0].id]: ltm.cards[0].maxRating };
-    expect(userCardsSignature({ ltm, ratings: maxed }, [])).toBe(ltmSignature({ ltm, ratings: maxed }));
+    const sig = userCardsSignature({ ltm, ratings: maxed }, []);
+    expect(sig.startsWith(`${ltmSignature({ ltm, ratings: maxed })}|ltmdata|`)).toBe(true);
+  });
+
+  it('new LTM data (ltm.json) changes the signature and the key, so stale personal squads are not served', () => {
+    const maxed = { ...start, [ltm.cards[0].id]: ltm.cards[0].maxRating };
+    const sig = userCardsSignature({ ltm, ratings: maxed }, []);
+    const [first, ...rest] = ltm.cards;
+    const ratingKey = String(first.startRating);
+    const changedStats = { ...first.statsByRating, [ratingKey]: { ...first.statsByRating[ratingKey], PAC: first.statsByRating[ratingKey].PAC + 1 } };
+    const newLtm: LtmData = { ...ltm, cards: [{ ...first, statsByRating: changedStats }, ...rest] };
+    const changed = userCardsSignature({ ltm: newLtm, ratings: maxed }, []);
+    expect(changed).not.toBe(sig);
+    expect(withLtmKey(key, changed)).not.toBe(withLtmKey(key, sig));
+    // The data of the LTM cards is in the key of any personal squads (evos or missing cards only too), never the default.
+    expect(userCardsSignature({ ltm: newLtm, ratings: start }, [], ['x'])).not.toBe(userCardsSignature({ ltm, ratings: start }, [], ['x']));
+    expect(userCardsSignature({ ltm: newLtm, ratings: start }, [])).toBe('');
+  });
+
+  it("an evolved card's special chemistry changes the signature and the key", () => {
+    const sig = userCardsSignature({ ltm, ratings: start }, [evolved]);
+    const otherChem = userCardsSignature({ ltm, ratings: start }, [{ ...evolved, specialChem: evolved.specialChem === 'full' ? '' : 'full' }]);
+    expect(otherChem).not.toBe(sig);
+    expect(withLtmKey(key, otherChem)).not.toBe(withLtmKey(key, sig));
   });
 
   it('an evo choice changes the signature and the key; another evolved card changes it again', () => {

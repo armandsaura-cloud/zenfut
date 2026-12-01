@@ -43,14 +43,28 @@ export function ltmSignature(choice: LtmChoice | null | undefined): string {
     .map((c) => `${c.id}:${choice.ratings[c.id]}`).sort().join(',');
 }
 
-/** "id:rating.att.ctl.def" of every evolved card the user added: part of the key, so another evo recomputes. */
+/**
+ * "id:rating.att.ctl.def.color.specialChem" of every evolved card the user added: part of the key, so another evo
+ * recomputes. Everything an evo changes on the card is in it (the rest is the base card, already in the base key); the
+ * special chemistry matters because a maxed full-chem evo plays at full chemistry in any slot.
+ */
 export function evoSignature(evoCards: readonly Player[] | null | undefined): string {
-  return (evoCards ?? []).map((c) => `${c.id}:${c.rating}.${c.att}.${c.ctl}.${c.def}`).sort().join(',');
+  return (evoCards ?? []).map((c) => `${c.id}:${c.rating}.${c.att}.${c.ctl}.${c.def}.${c.color}.${c.specialChem}`).sort().join(',');
 }
 
 /**
- * Everything of the user's that changes the pool: LTM ratings and evolved cards ('' when none = the default squads, so
- * the shipped file stays valid). Without evolved cards it equals ltmSignature, so old LTM-only keys stay the same.
+ * Fingerprint of the LTM cards (ltm.json) the personal squads are made from: whenever the user has cards of their own,
+ * every LTM card enters the pool at its saved (or start) rating with the stats of ltm.json, so new LTM data recomputes.
+ */
+export function ltmDataSignature(choice: LtmChoice | null | undefined): string {
+  if (!choice) return '';
+  const text = JSON.stringify(choice.ltm.cards);
+  return `${fnv(text, 0x811c9dc5).toString(16)}${fnv(text, 0x01000193).toString(16)}`;
+}
+
+/**
+ * Everything of the user's that changes the pool: LTM ratings, evolved cards and missing cards ('' when none = the
+ * default squads, so the shipped file stays valid). A non-empty signature also carries the LTM data it was made from.
  */
 export function userCardsSignature(
   choice: LtmChoice | null | undefined, evoCards: readonly Player[] | null | undefined, missingIds: readonly string[] = [],
@@ -58,7 +72,9 @@ export function userCardsSignature(
   const evo = evoSignature(evoCards);
   const base = evo ? `${ltmSignature(choice)}|evo|${evo}` : ltmSignature(choice);
   const missing = missingSignature(missingIds);
-  return missing ? `${base}|miss|${missing}` : base;
+  const user = missing ? `${base}|miss|${missing}` : base;
+  const ltmData = ltmDataSignature(choice);
+  return user && ltmData ? `${user}|ltmdata|${ltmData}` : user;
 }
 
 /** The sorted ids of the cards the user does not own ('' when none): another set recomputes the squads. */

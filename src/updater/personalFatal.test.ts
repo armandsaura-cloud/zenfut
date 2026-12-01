@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { rowsToPlayers } from '../data/store';
 import type { EvoData, FatalData, Formation, LtmData } from '../data/types';
 import { fatalSquadsKey, userCardsSignature, withLtmKey } from '../engine/fatalSquads';
+import { eligibilityTest, FULL_CHEM, MAX_LEVEL } from '../engine/evolutions';
 import { resolveLtmRatings } from '../lib/ltmRatings';
 import { computePersonalFatal, planPersonalFatal, type PersonalFatalJob } from './personalFatal';
 
@@ -41,6 +42,32 @@ describe('personalized Fatal squads precompute of the daily update', () => {
     const missing = [players[0].id, players[3].id];
     const sig = userCardsSignature({ ltm, ratings: resolveLtmRatings(ltm.cards, {}) }, [], missing);
     expect(planPersonalFatal(job({ missingCards: [missing[1], missing[0]] }))).toEqual({ key: withLtmKey(baseKey, sig) });
+  });
+
+  it('new LTM data (ltm.json) gives another key, so stale personal squads are recomputed', () => {
+    const before = planPersonalFatal(job({ ltmRatings: movedRatings }))?.key;
+    const r = String(moved.maxRating);
+    const stats = { ...moved.statsByRating, [r]: { ...moved.statsByRating[r], att: moved.statsByRating[r].att + 1 } };
+    const newLtm: LtmData = { ...ltm, cards: ltm.cards.map((c) => (c.id === moved.id ? { ...c, statsByRating: stats } : c)) };
+    const after = planPersonalFatal(job({ ltmRatings: movedRatings }, { ltm: newLtm }))?.key;
+    expect(before).toBeDefined();
+    expect(after).toBeDefined();
+    expect(after).not.toBe(before);
+  });
+
+  it('another special chemistry of an evo (full chemistry or not) gives another key', () => {
+    // Full chemistry is given at the last level, so the evo must have all of them and the card no full chemistry of its own.
+    const usable = (p: (typeof players)[number]) => p.specialChem !== FULL_CHEM;
+    const evo = evos.standard.find((e) => e.points.length === MAX_LEVEL && players.some((p) => usable(p) && eligibilityTest(e)(p)));
+    expect(evo).toBeDefined();
+    const card = players.find((p) => usable(p) && eligibilityTest(evo!)(p))!;
+    const choices = [{ evoId: evo!.id, cardId: card.id }];
+    const flipped: EvoData = { ...evos, standard: evos.standard.map((e) => (e.id === evo!.id ? { ...e, fullChem: !e.fullChem } : e)) };
+    const before = planPersonalFatal(job({ evoChoices: choices }))?.key;
+    const after = planPersonalFatal(job({ evoChoices: choices }, { evos: flipped }))?.key;
+    expect(before).toBeDefined();
+    expect(after).toBeDefined();
+    expect(after).not.toBe(before);
   });
 
   it('a malformed value of user-data.json counts as nothing saved', () => {
