@@ -22,6 +22,42 @@ const plain = (file) => {
   return copy;
 };
 
+/**
+ * Latest-wins saver: at most one write in flight; while it runs, only the newest value is kept and written next, so the
+ * last state always reaches the disk and writes never overlap. A failed write goes to `onError` (the next one still runs).
+ * `save(value)` resolves when the value, or a newer one, has been written; `idle()` resolves when nothing is pending.
+ */
+function createLatestSaver(write, onError) {
+  let pending;
+  let hasPending = false;
+  let inFlight = null;
+  async function drain() {
+    try {
+      while (hasPending) {
+        const value = pending;
+        hasPending = false;
+        pending = undefined;
+        try {
+          await write(value);
+        } catch (err) {
+          onError(err);
+        }
+      }
+    } finally {
+      inFlight = null;
+    }
+  }
+  return {
+    save(value) {
+      pending = value;
+      hasPending = true;
+      inFlight ??= drain();
+      return inFlight;
+    },
+    idle: () => inFlight ?? Promise.resolve(),
+  };
+}
+
 function createBestPrecompute({ core, runWorker, readData, store, activeVersion, note, upload = async () => false, getSeedFiles = () => [] }) {
   let running = null;
   let cancelled = false;
@@ -56,7 +92,13 @@ function createBestPrecompute({ core, runWorker, readData, store, activeVersion,
     const resumed = partial.sim.concat(partial.myclub).filter(Boolean).length;
     if (cancelled) throw new Error('cancelado');
     const started = Date.now();
-    const save = (file) => store.writeJson(partialRel, { ...file, updatedAt: Date.now() }).catch(() => undefined);
+    let saveFailed = false;
+    const saver = createLatestSaver((file) => store.writeJson(partialRel, { ...file, updatedAt: Date.now() }), (err) => {
+      if (saveFailed) return; // one line per run is enough
+      saveFailed = true;
+      void Promise.resolve(note(`no se pudo guardar el progreso (${err instanceof Error ? err.message : String(err)})`)).catch(() => undefined);
+    });
+    const save = saver.save;
     await save(partial); // a heartbeat: the app shows "generando" from now on
     await note(`calculando${resumed ? ` (reanudadas ${resumed}/14)` : ''}…`);
     const defaults = await readData('fatal_squads.json', true);
@@ -71,10 +113,12 @@ function createBestPrecompute({ core, runWorker, readData, store, activeVersion,
     });
     try {
       const file = await running;
+      await saver.idle(); // the last partial is on disk before the final file (never after it)
       if (file.key !== key) throw new Error('el resultado no corresponde a estos datos');
       await store.writeJson(`versions/${version}/${FILE}`, file);
       await upload('best', { key, file, computing: false }, { force: true });
     } catch (err) {
+      await saver.idle(); // a stopped run keeps every finished plantilla
       await upload('best', { key, file: plain(partial), computing: false }, { force: true }); // stopped: the phone must not wait (the local stamp stays old)
       const done = partial.sim.concat(partial.myclub).filter(Boolean).length;
       const why = err instanceof Error ? err.message : String(err);

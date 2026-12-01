@@ -253,3 +253,29 @@ describe('updater: SBC groups saved with the old spelling of badges and category
     expect(diffBundles(oldSpelling(base), edited, null, (id) => id).changedGroups).toHaveLength(1);
   });
 });
+
+describe('updater: cards the server sends incomplete', () => {
+  /** A copy of a document with its first card missing a required field (`rating`). */
+  const withBrokenCard = (doc: FsDocument): FsDocument => {
+    const copy = structuredClone(doc) as unknown as { fields: { players: { arrayValue: { values: { mapValue: { fields: Record<string, unknown> } }[] } } } };
+    delete copy.fields.players.arrayValue.values[0].mapValue.fields.rating;
+    return copy as unknown as FsDocument;
+  };
+
+  it('reports which source collections had rejected cards, still builds the valid ones and warns with the count only', () => {
+    const server: ServerSnapshot = { ...withNews, updates: [fixture('updates_27_11.json'), withBrokenCard(fixture('updates_27_13.json'))] };
+    const result = buildUpdate(base, server, options);
+    expect(result.rejectedFrom).toEqual(['updates']);
+    expect(result.problems.warnings.join(' ')).toMatch(/1 cartas? del servidor venían incompletas/);
+    expect(result.bundle.players.rows.length).toBe(base.players.rows.length + 9);
+  });
+
+  it('reports nothing when every card is valid', () => {
+    expect(buildUpdate(base, withNews, options).rejectedFrom).toEqual([]);
+  });
+
+  it('tells apart the collections (SBC groups) that had the rejected cards', () => {
+    const server: ServerSnapshot = { ...withNews, sbcGroups: [fixture('sbcGroups_27_8.json'), withBrokenCard(fixture('sbcGroups_27_14.json'))] };
+    expect(buildUpdate(base, server, options).rejectedFrom).toEqual(['sbcGroups']);
+  });
+});

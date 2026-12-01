@@ -18,11 +18,11 @@ const bundledFiles = new Map(['players', 'lookups', 'sbcs', 'evos', 'card_styles
 bundledFiles.set('players.json', installedPlayers(bundledFiles.get('players.json')));
 bundledFiles.set('card_styles.json', installedStyles(bundledFiles.get('card_styles.json')));
 const installedMeta = bundledFiles.get('meta.json') as { generatedAt: string };
-const listed = (collection: string, ids: string[]) => ({
-  documents: ids.map((id) => ({ name: `projects/${BRAND.firestoreProject}/databases/(default)/documents/${collection}/${id}`, updateTime: `t-${id}` })),
+const listed = (collection: string, ids: string[], times?: Map<string, string>) => ({
+  documents: ids.map((id) => ({ name: `projects/${BRAND.firestoreProject}/databases/(default)/documents/${collection}/${id}`, updateTime: times?.get(`${collection}/${id}`) ?? `t-${id}` })),
 });
 
-interface FakeServer { docs: Map<string, unknown>; lists: Map<string, string[]>; offline: boolean; missing: Set<string> }
+interface FakeServer { docs: Map<string, unknown>; lists: Map<string, string[]>; offline: boolean; missing: Set<string>; times?: Map<string, string> }
 
 /** In-memory server + disk: everything the updater reads and writes. */
 function fakeIO(server: FakeServer) {
@@ -35,7 +35,7 @@ function fakeIO(server: FakeServer) {
       calls.push(url);
       if (server.offline) throw new Error('fetch failed');
       const [path] = url.slice(FIRESTORE.length + 1).split('?');
-      if (url.includes('?')) return listed(path, server.lists.get(path) ?? []);
+      if (url.includes('?')) return listed(path, server.lists.get(path) ?? [], server.times);
       const doc = server.docs.get(path);
       if (!doc) throw new Error(`404 ${path}`);
       return doc;
@@ -59,7 +59,7 @@ function fakeIO(server: FakeServer) {
     },
     now: () => new Date((clock += 60_000)),
   };
-  return { io, store, calls, setMeta: (m: { generatedAt: string }) => { meta = m; } };
+  return { io, store, calls, setMeta: (m: { generatedAt: string }) => { meta = m; }, advance: (ms: number) => { clock += ms; } };
 }
 
 const serverWithNews = (): FakeServer => ({
@@ -117,7 +117,7 @@ describe('daily update', () => {
     expect(again.status).toBe('unchanged');
     expect(again.summary).toBe('Sin novedades');
     // The fast path lists the configs, the evosStandard rotation, the two Fatal collections and the objectives (none tied to the config) and stops.
-    expect(calls).toHaveLength(5);
+    expect(calls).toHaveLength(9);
   });
 
   it('a new Fatal generator (FATAL_SQUADS_VERSION) skips the fast path even with no new publication', async () => {
@@ -127,8 +127,8 @@ describe('daily update', () => {
     await io.store.writeJson('state.json', { ...state, fatalSquadsVersion: 1 }); // squads made by an older generator
     calls.length = 0;
     await runUpdate(io);
-    // The full run (not the 5-call fast path): the update is rebuilt, so its squads are made by the current generator.
-    expect(calls.length).toBeGreaterThan(5);
+    // The full run (not the 9-call fast path): the update is rebuilt, so its squads are made by the current generator.
+    expect(calls.length).toBeGreaterThan(9);
     expect(((await io.store.readJson('state.json')) as { fatalSquadsVersion: number }).fatalSquadsVersion).toBeGreaterThan(1);
   });
 
@@ -359,6 +359,36 @@ describe('first-seen dates of the cards (home screen "Cartas nuevas")', () => {
     }
   });
 
+  it('a card stamped earlier is never stamped as new again, even when its entry is older than 30 days', async () => {
+    const { io, store, advance } = fakeIO(serverWithNews());
+    await runUpdate(io);
+    const first = store.get(`versions/${(await readState(io)).current}/first_seen.json`) as Record<string, string>;
+    const stamp = first[NEW_ID];
+    advance(45 * DAY); // no new app version meanwhile: the cards are still not in the installed data
+    await runUpdate(io, { force: true });
+    const second = store.get(`versions/${(await readState(io)).current}/first_seen.json`) as Record<string, string>;
+    expect(second[NEW_ID]).toBe(stamp);
+    expect(Object.keys(second).sort()).toEqual(Object.keys(first).sort()); // bounded: the update's own cards only
+    advance(45 * DAY);
+    await runUpdate(io, { force: true });
+    const third = store.get(`versions/${(await readState(io)).current}/first_seen.json`) as Record<string, string>;
+    expect(third[NEW_ID]).toBe(stamp);
+  });
+
+  it('an old first_seen.json still loads, and its entries for installed cards are pruned after 30 days', async () => {
+    const known = installedIds()[0];
+    bundledFiles.set('first_seen.json', { [known]: new Date(Date.UTC(2026, 7, 1)).toISOString() });
+    try {
+      const { io, store } = fakeIO(serverWithNews());
+      await runUpdate(io);
+      const map = store.get(`versions/${(await readState(io)).current}/first_seen.json`) as Record<string, string>;
+      expect(known in map).toBe(false);
+      expect(NEW_ID in map).toBe(true);
+    } finally {
+      bundledFiles.delete('first_seen.json');
+    }
+  });
+
   it('works when the installed data has no first_seen.json', async () => {
     const { io, store } = fakeIO(serverWithNews());
     await runUpdate(io);
@@ -435,5 +465,190 @@ describe('remote data is not trusted (URLs and names)', () => {
     await runUpdate(io);
     expect(calls.some((u) => u.includes('evosStandard/26_77'))).toBe(false);
     expect(calls.some((u) => u.endsWith('evosStandard/27_1008'))).toBe(true);
+  });
+});
+
+/** Changes the rating of the first card of a server document (an in-place edit of an existing document). */
+const editFirstCard = (doc: unknown, rating: number): unknown => {
+  const copy = structuredClone(doc) as { fields: { players: { arrayValue: { values: { mapValue: { fields: { rating: Record<string, unknown> } } }[] } } } };
+  copy.fields.players.arrayValue.values[0].mapValue.fields.rating = { integerValue: String(rating) };
+  return copy;
+};
+/** The same document with its first card missing a required field (the server sent it incomplete). */
+const breakFirstCard = (doc: unknown): unknown => {
+  const copy = structuredClone(doc) as { fields: { players: { arrayValue: { values: { mapValue: { fields: Record<string, unknown> } }[] } } } };
+  delete copy.fields.players.arrayValue.values[0].mapValue.fields.rating;
+  return copy;
+};
+const versionDirs = async (io: RunnerIO) => (await io.store.listDirs('versions')).sort();
+
+describe('edits of existing documents', () => {
+  it('an in-place edit (new updateTime) of a card batch is picked up instead of "Sin novedades" forever', async () => {
+    const server = serverWithNews();
+    const { io, calls } = fakeIO(server);
+    await runUpdate(io);
+    const before = await readState(io);
+    server.docs.set('updates/27_13', editFirstCard(server.docs.get('updates/27_13'), 99));
+    server.times = new Map([['updates/27_13', 'edited-later']]);
+    calls.length = 0;
+    const again = await runUpdate(io);
+    expect(again.status).toBe('updated');
+    expect(again.summary).toBe('1 carta actualizada');
+    expect(calls.filter((u) => u.endsWith('/updates/27_13'))).toHaveLength(1);
+    const after = await readState(io);
+    expect(after.current).not.toBe(before.current);
+    expect((await runUpdate(io)).status).toBe('unchanged'); // and the new fingerprint is stored
+  });
+
+  for (const [collection, id] of [['sbcGroups', '27_14'], ['images', '27_3'], ['evosElite', '27_4']] as const) {
+    it(`a new updateTime of ${collection} breaks the fast path`, async () => {
+      const server = serverWithNews();
+      const { io, calls } = fakeIO(server);
+      await runUpdate(io);
+      server.times = new Map([[`${collection}/${id}`, 'edited-later']]);
+      calls.length = 0;
+      await runUpdate(io);
+      expect(calls.some((u) => u.endsWith(`/${collection}/${id}`))).toBe(true);
+    });
+  }
+
+  it('a state file written before this fingerprint existed triggers one full run (no crash, no new version) and then the fast path', async () => {
+    const { io, calls } = fakeIO(serverWithNews());
+    await runUpdate(io);
+    const state = (await io.store.readJson('state.json')) as Record<string, unknown>;
+    const dirs = await versionDirs(io);
+    delete state.sourcesSeen;
+    await io.store.writeJson('state.json', state);
+    calls.length = 0;
+    const full = await runUpdate(io);
+    expect(calls.length).toBeGreaterThan(9);
+    expect(full.status).toBe('unchanged');
+    expect(await versionDirs(io)).toEqual(dirs);
+    calls.length = 0;
+    expect((await runUpdate(io)).status).toBe('unchanged');
+    expect(calls).toHaveLength(9);
+  });
+});
+
+describe('no needless version folders', () => {
+  it('a full run that finds nothing new keeps the version in use and creates no folder', async () => {
+    const server = serverWithNews();
+    const { io } = fakeIO(server);
+    await runUpdate(io);
+    const before = await readState(io);
+    const dirs = await versionDirs(io);
+    // A newer config id (nothing else changed): the fast path is skipped, the diff is empty.
+    server.docs.set('configs/27_47', fixture('configs_27_46.json'));
+    server.lists.set('configs', ['27_45', '27_46', '27_47']);
+    const again = await runUpdate(io);
+    expect(again.status).toBe('unchanged');
+    const after = await readState(io);
+    expect(after.configId).toBe('27_47');
+    expect(after.current).toBe(before.current);
+    expect(after.previous).toBe(before.previous);
+    expect(await versionDirs(io)).toEqual(dirs);
+  });
+
+  it('with real news the previous version is kept for rollback and rollback goes back to it', async () => {
+    const server = serverWithNews();
+    const { io } = fakeIO(server);
+    await runUpdate(io);
+    const first = (await readState(io)).current;
+    server.docs.set('updates/27_13', editFirstCard(server.docs.get('updates/27_13'), 99));
+    server.times = new Map([['updates/27_13', 'edited-later']]);
+    await runUpdate(io);
+    const second = await readState(io);
+    expect(second.previous).toBe(first);
+    expect(await versionDirs(io)).toEqual([first, second.current].sort());
+    expect((await rollback(io)).current).toBe(first);
+  });
+
+  it('keeps state.previous when the run adds no version (a full run with nothing new)', async () => {
+    const server = serverWithNews();
+    const { io, store } = fakeIO(server);
+    await runUpdate(io);
+    store.set('versions/v-prev/players.json', {});
+    const state = (await io.store.readJson('state.json')) as Record<string, unknown>;
+    await io.store.writeJson('state.json', { ...state, previous: 'v-prev', sourcesSeen: null });
+    await runUpdate(io);
+    expect(await versionDirs(io)).toContain('v-prev');
+    expect((await readState(io)).previous).toBe('v-prev');
+  });
+
+  it('rollback with a missing target folder fails with a clear error and changes nothing', async () => {
+    const { io } = fakeIO(serverWithNews());
+    await runUpdate(io);
+    const state = (await io.store.readJson('state.json')) as Record<string, unknown>;
+    await io.store.writeJson('state.json', { ...state, previous: 'v-gone' });
+    await expect(rollback(io)).rejects.toThrow(/no existe/);
+    expect(((await io.store.readJson('state.json')) as { current: string }).current).toBe(state.current);
+  });
+});
+
+describe('cards the server sends incomplete are retried', () => {
+  const brokenServer = () => {
+    const server = serverWithNews();
+    server.docs.set('updates/27_13', breakFirstCard(server.docs.get('updates/27_13')));
+    return server;
+  };
+
+  it('installs the valid cards, warns with the count and does not mark the source as seen', async () => {
+    const { io } = fakeIO(brokenServer());
+    const result = await runUpdate(io);
+    expect(result.status).toBe('updated');
+    expect(result.warnings.join(' ')).toMatch(/1 cartas del servidor venían incompletas/);
+    const state = await readState(io);
+    expect(state.current).not.toBeNull();
+    expect(state.sourcesSeen).toBeNull(); // not advanced: the next run looks again
+  });
+
+  it('the next run retries without creating a new version while nothing valid changed, and marks the source seen once it is fixed', async () => {
+    const server = brokenServer();
+    const { io, calls } = fakeIO(server);
+    await runUpdate(io);
+    const first = await readState(io);
+    const dirs = await versionDirs(io);
+    calls.length = 0;
+    const retry = await runUpdate(io);
+    expect(calls.length).toBeGreaterThan(9); // not the fast path
+    expect(retry.status).toBe('unchanged');
+    expect(await versionDirs(io)).toEqual(dirs);
+    expect((await readState(io)).current).toBe(first.current);
+    // The server fixes the batch: the card arrives (a new version) and the source is marked as seen.
+    server.docs.set('updates/27_13', fixture('updates_27_13.json'));
+    server.times = new Map([['updates/27_13', 'fixed']]);
+    const fixed = await runUpdate(io);
+    expect(fixed.status).toBe('updated');
+    expect(fixed.summary).toBe('1 carta nueva');
+    expect((await readState(io)).sourcesSeen).not.toBeNull();
+    calls.length = 0;
+    expect((await runUpdate(io)).status).toBe('unchanged');
+    expect(calls).toHaveLength(9);
+  });
+});
+
+describe('bounded downloads', () => {
+  it('never has more than 8 document downloads in flight at once', async () => {
+    const server = serverWithNews();
+    const ids = Array.from({ length: 20 }, (_, i) => `27_${200 + i}`);
+    const batch = server.docs.get('updates/27_11');
+    for (const id of ids) server.docs.set(`updates/${id}`, batch);
+    server.lists.set('updates', ['5', '27_11', '27_13', ...ids]);
+    const { io } = fakeIO(server);
+    const inner = io.getJson;
+    let active = 0;
+    let peak = 0;
+    io.getJson = async (url) => {
+      if (!url.includes('?') && url.includes('/updates/')) {
+        active += 1;
+        peak = Math.max(peak, active);
+        await new Promise((r) => setTimeout(r, 5));
+        active -= 1;
+      }
+      return inner(url);
+    };
+    await runUpdate(io);
+    expect(peak).toBeGreaterThan(1);
+    expect(peak).toBeLessThanOrEqual(8);
   });
 });
