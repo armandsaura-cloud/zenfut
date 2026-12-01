@@ -1,0 +1,254 @@
+name: Datos diarios
+
+# Trabajo diario sin Electron (tools/daily): actualiza los datos, calcula plantillas Best y soluciones SBC cuando hace falta
+# y publica un paquete firmado como release `datos-<AAAAMMDD-HHMM>`. Sin commits al repositorio: el último release es el
+# estado. Ver docs/MEMORIA_DESARROLLO.md ("Fase B").
+#
+# Secretos: BRAND_JSON (marca real, secreto del repositorio) y PACKAGE_SIGNING_KEY (clave Ed25519, PEM; secreto del entorno `release`).
+
+on:
+  schedule:
+    - cron: '30 19 * * *'
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      force_data:
+        description: 'Crear una versión de datos nueva aunque el servidor no tenga novedades'
+        type: boolean
+        default: false
+      force_all:
+        description: 'Recalcular todo (datos, plantillas Fatal y Best, SBC)'
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: daily-data
+  cancel-in-progress: false
+
+env:
+  WORK_DIR: work
+
+jobs:
+  data:
+    name: Datos
+    runs-on: ubuntu-latest
+    # A day that recomputes every Fatal squad takes ~20-25 min on a 4-core runner.
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.data.outputs.version }}
+      publish: ${{ steps.data.outputs.publish }}
+      need_best: ${{ steps.data.outputs.need_best }}
+      need_sbc: ${{ steps.data.outputs.need_sbc }}
+      prev_sequence: ${{ steps.restore.outputs.prev_sequence }}
+    steps:
+      - name: Código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Enmascarar la marca
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: node tools/daily/ci/mask-brand.cjs
+      - name: Dependencias sin scripts (Electron no se descarga)
+        run: npm ci --ignore-scripts
+      - name: Compilar el actualizador
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: npm run build:updater
+      - name: Restaurar el estado del último paquete
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash tools/daily/ci/restore.sh
+      - name: Datos, plantillas Fatal y plan
+        id: data
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+          FIRST_RUN: ${{ steps.restore.outputs.first_run }}
+          FORCE_DATA: ${{ inputs.force_data }}
+          FORCE_ALL: ${{ inputs.force_all }}
+        run: bash tools/daily/ci/data.sh
+      - name: Guardar el estado para los demás trabajos
+        if: steps.data.outputs.publish == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state
+          path: |
+            work
+            !work/state/cache/**
+          retention-days: 1
+          if-no-files-found: error
+
+  best:
+    name: Best ${{ matrix.shard }}/14
+    needs: data
+    if: needs.data.outputs.need_best == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - name: Código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Enmascarar la marca
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: node tools/daily/ci/mask-brand.cjs
+      - name: Dependencias sin scripts (Electron no se descarga)
+        run: npm ci --ignore-scripts
+      - name: Compilar el actualizador
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: npm run build:updater
+      - name: Estado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: state
+          path: work
+      - name: Plantillas Best de esta parte
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+          SHARD: ${{ matrix.shard }}
+        run: node tools/daily/run.cjs --out work/shard-out --state work/state --only best --shard "${SHARD}/14"
+      - name: Guardar la parte
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: best-shard-${{ matrix.shard }}
+          path: work/shard-out/fatal_best.shard-*.json
+          retention-days: 1
+          if-no-files-found: error
+
+  sbc:
+    name: Soluciones SBC
+    needs: data
+    if: needs.data.outputs.need_sbc == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Enmascarar la marca
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: node tools/daily/ci/mask-brand.cjs
+      - name: Dependencias sin scripts (Electron no se descarga)
+        run: npm ci --ignore-scripts
+      - name: Compilar el actualizador
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: npm run build:updater
+      - name: Estado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: state
+          path: work
+      - name: Soluciones SBC
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+          FORCE_ALL: ${{ inputs.force_all }}
+        run: |
+          flags=()
+          if [ "$FORCE_ALL" = true ]; then flags+=(--force); fi
+          node tools/daily/run.cjs --out work/sbc-out --state work/state --only sbc "${flags[@]}"
+      - name: Guardar las soluciones
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sbc
+          path: work/state/versions/${{ needs.data.outputs.version }}/sbc_solutions.json
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    name: Publicar
+    needs: [data, best, sbc]
+    if: >-
+      ${{ !cancelled()
+      && needs.data.result == 'success'
+      && needs.data.outputs.publish == 'true'
+      && contains(fromJSON('["success","skipped"]'), needs.best.result)
+      && contains(fromJSON('["success","skipped"]'), needs.sbc.result) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Enmascarar la marca
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: node tools/daily/ci/mask-brand.cjs
+      - name: Dependencias sin scripts (Electron no se descarga)
+        run: npm ci --ignore-scripts
+      - name: Compilar el actualizador
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+        run: npm run build:updater
+      - name: Estado
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: state
+          path: work
+      - name: Partes de Best
+        if: needs.data.outputs.need_best == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: best-shard-*
+          merge-multiple: true
+          path: work/shards
+      - name: Soluciones SBC
+        if: needs.data.outputs.need_sbc == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sbc
+          path: work/sbc
+      - name: Empaquetar, firmar, publicar y limpiar
+        env:
+          BRAND_JSON: ${{ secrets.BRAND_JSON }}
+          PACKAGE_SIGNING_KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.sha }}
+          VERSION: ${{ needs.data.outputs.version }}
+          PREV_SEQUENCE: ${{ needs.data.outputs.prev_sequence }}
+          NEED_BEST: ${{ needs.data.outputs.need_best }}
+          NEED_SBC: ${{ needs.data.outputs.need_sbc }}
+        run: bash tools/daily/ci/publish.sh

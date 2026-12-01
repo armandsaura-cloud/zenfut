@@ -12,22 +12,43 @@ async function bestJob(io, dir) {
   return { players, formations, fatal, evos, ltm };
 }
 
+/** The job, the automatic squads of the version and the plan (key included) of its Best squads. */
+async function loadBestPlan(io, dir) {
+  const { daily } = loadCores();
+  const job = await bestJob(io, dir);
+  const defaults = (await io.store.readJson(`${dir}/fatal_squads.json`)) ?? undefined;
+  const plan = daily.planBestSquadsJob({ ...job, ...(defaults ? { defaults } : {}) });
+  return { job, defaults, plan };
+}
+
+/**
+ * What the Best file of the version in use needs: 'current' (fatal_best.json already has the plan's key), 'reuse' (the
+ * previous version's file has it: `earlier` is carried over, nothing to compute) or 'compute' (the plantillas must be solved).
+ * `force` always answers 'compute'. Reads only; `loaded` = a loadBestPlan result, to avoid reading twice.
+ */
+async function bestStatus({ io, dir, previousDir, force, loaded }) {
+  const plan = loaded ?? (await loadBestPlan(io, dir));
+  if (force) return { state: 'compute', ...plan };
+  const existing = await io.store.readJson(`${dir}/fatal_best.json`);
+  if (existing?.key === plan.plan.key) return { state: 'current', ...plan };
+  // Same key in the previous version (only other files changed, e.g. the SBCs): nothing to compute, the file is carried over.
+  const earlier = previousDir ? await io.store.readJson(`${previousDir}/fatal_best.json`) : null;
+  if (earlier?.key === plan.plan.key) return { state: 'reuse', earlier, ...plan };
+  return { state: 'compute', ...plan };
+}
+
 /**
  * The Best plantillas of the version in use. All of them -> versions/<v>/fatal_best.json (the file the app reads); a subset
  * (`previousDir` = the version before, whose file is reused when its key matches; `only` = parseOnly text, `shard` = "i/n") -> `<out>/fatal_best.shard-<label>.json` for `merge`. Returns what happened.
  */
 async function computeBest({ io, dir, previousDir, jobs, force, only, shard, out, log }) {
   const { daily } = loadCores();
-  const job = await bestJob(io, dir);
-  const defaults = (await io.store.readJson(`${dir}/fatal_squads.json`)) ?? undefined;
-  const plan = daily.planBestSquadsJob({ ...job, ...(defaults ? { defaults } : {}) });
   const subset = Boolean(only || shard);
-  const existing = await io.store.readJson(`${dir}/fatal_best.json`);
-  if (!subset && !force && existing?.key === plan.key) return { status: 'skipped', message: 'fatal_best.json al día' };
-  // Same key in the previous version (only other files changed, e.g. the SBCs): nothing to compute, the file is carried over.
-  const earlier = !subset && !force && previousDir ? await io.store.readJson(`${previousDir}/fatal_best.json`) : null;
-  if (earlier?.key === plan.key) {
-    await io.store.writeJson(`${dir}/fatal_best.json`, earlier);
+  const status = await bestStatus({ io, dir, previousDir, force: force || subset });
+  const { job, defaults, plan } = status;
+  if (status.state === 'current') return { status: 'skipped', message: 'fatal_best.json al día' };
+  if (status.state === 'reuse') {
+    await io.store.writeJson(`${dir}/fatal_best.json`, status.earlier);
     return { status: 'reused', message: 'fatal_best.json de la versión anterior (misma clave)' };
   }
 
@@ -75,12 +96,10 @@ async function computeBest({ io, dir, previousDir, jobs, force, only, shard, out
 /** `merge`: the shard files -> versions/<v>/fatal_best.json (the same bytes an unsharded run gives). */
 async function mergeBest({ io, dir, files }) {
   const { daily } = loadCores();
-  const job = await bestJob(io, dir);
-  const defaults = (await io.store.readJson(`${dir}/fatal_squads.json`)) ?? undefined;
-  const plan = daily.planBestSquadsJob({ ...job, ...(defaults ? { defaults } : {}) });
+  const { job, plan } = await loadBestPlan(io, dir);
   const shards = await Promise.all(files.map(async (f) => JSON.parse(await fsp.readFile(f, 'utf-8'))));
   await io.store.writeJson(`${dir}/fatal_best.json`, daily.mergeShards(plan, job.fatal, shards));
   return { status: 'done', message: `fatal_best.json unido de ${files.length} partes` };
 }
 
-module.exports = { computeBest, mergeBest };
+module.exports = { computeBest, mergeBest, bestStatus };
