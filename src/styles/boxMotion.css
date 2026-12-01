@@ -1,0 +1,85 @@
+/* ---- Hover light + moving rim on every box (1.21.0). JS: lib/boxMotion.ts. Colour per box: --rim-c. ----
+   Two techniques, chosen by how many boxes there can be:
+   A. Big/few boxes (.panel, tiles, cards): an injected <span class="box-rim"><i></i></span>. The ring is a mask; <i> is a
+      conic square that ONLY rotates (transform, compositor). Paused unless the rim is on screen (data-on) and under the cap.
+   B. Rows (.sbc-row, .pl-row): pseudo-elements. Light only on hover; the moving rim (an @property angle, repaints a thin
+      ring) only on the selected row and, in the players table, the hovered row: never on every row. */
+
+@property --rim-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+/* ---------- Colour: each box passes its own accent as --rim-c (default gold) ---------- */
+[data-rim], .sbc-row, .pl-row { --rim-c: var(--neon); }
+.sbc-fold { --rim-c: var(--grp-c, var(--neon)); }
+/* Evos: the green of the game's evo card (card_styles "evo": accent #367f6b, light #B9F5DF), a bit brighter to read on black. */
+.evo-tile[data-rim] { --rim-c: #43c29a; }
+.evo-tile.elite[data-rim] { --rim-c: var(--elite); }
+/* Generator tiles reuse .evo-tile but take the colour of their Fatal mode (the game's panel tint): Sim blue, My Club orange. */
+[data-mode='sim'] .evo-tile[data-rim] { --rim-c: #2aa8ff; }
+[data-mode='myclub'] .evo-tile[data-rim] { --rim-c: #ff6a3d; }
+.pdx-tile[data-rim] { --rim-c: var(--c); }
+.gen-warning[data-rim] { --rim-c: #ffa23c; }
+.pl-row { --rim-c: var(--rar, var(--neon)); }
+[data-rim='static'] { position: relative; }
+
+/* ---------- A. Injected moving rim ---------- */
+.box-rim {
+  position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; padding: 2.5px; box-sizing: border-box;
+  container-type: size; pointer-events: none; opacity: var(--rim-o, 0.9);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.box-rim > i {
+  /* Just the box diagonal (hypot) instead of 1.5 x its longest side: a much smaller layer for wide panels. */
+  position: absolute; left: 50%; top: 50%; width: calc(max(100cqw, 100cqh) * 1.5 + 12px); width: calc(hypot(100cqw, 100cqh) + 12px); aspect-ratio: 1;
+  background: conic-gradient(
+    color-mix(in srgb, var(--rim-c) 70%, #000) 0deg, var(--rim-c) 60deg,
+    color-mix(in srgb, var(--rim-c) 60%, #fff) 120deg, color-mix(in srgb, var(--rim-c) 35%, #fff) 140deg,
+    var(--rim-c) 180deg, color-mix(in srgb, var(--rim-c) 75%, #000) 250deg, color-mix(in srgb, var(--rim-c) 70%, #000) 360deg);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: box-rim-spin var(--rim-t, 9s) linear var(--rim-d, 0s) infinite; animation-play-state: paused;
+}
+.box-rim[data-on] > i { animation-play-state: running; will-change: transform; }
+@keyframes box-rim-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* The hover light is drawn on the same ring: --lx/--ly/--li are written on the box by the document listener. */
+.box-rim::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle 170px at var(--lx, 50%) var(--ly, 0%), color-mix(in srgb, var(--rim-c) 20%, #fff), color-mix(in srgb, var(--rim-c) 70%, #fff) 16%, var(--rim-c) 40%, transparent 75%);
+  opacity: var(--li, 0); transition: opacity 0.25s var(--ease);
+}
+[data-rim]:focus-visible > .box-rim::after, [data-rim]:focus-within > .box-rim::after { opacity: 1; }
+/* While a tile is generating its squad nothing glows. */
+.fg-generating > .box-rim { display: none; }
+/* Over a lit box the ring is at full strength. */
+[data-rim]:hover > .box-rim { opacity: 1; }
+/* Halo on hover for the tiles that had it since 1.18.0 (their own box-shadow, so it is not clipped by overflow). */
+:is(.evo-tile, .ltm-card) { box-shadow: 0 0 calc(var(--li, 0) * 22px) color-mix(in srgb, var(--rim-c, var(--neon)) calc(var(--li, 0) * 28%), transparent); }
+
+/* ---------- B. Rows ---------- */
+.sbc-row, .sbc-fold { position: relative; }
+:is(.sbc-row, .sbc-fold, .pl-row)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: radial-gradient(circle 170px at var(--lx, 50%) var(--ly, 0%), color-mix(in srgb, var(--rim-c) 20%, #fff), var(--rim-c) 35%, transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: calc(var(--li, 0) * var(--row-light, 1)); transition: opacity 0.25s var(--ease);
+}
+.pl-row { --row-light: 0.75; }
+:is(.sbc-row, .sbc-fold):focus-visible::after { opacity: 1; }
+
+/* Moving rim of the selected row (and of the hovered players row): one angle animated, only 1-2 elements at a time. */
+:is(.sbc-row.on, .sbc-section.open > .sbc-section-head > .sbc-fold, .pl-row.selected, .pl-row:hover)::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0.95;
+  background: conic-gradient(from var(--rim-a), color-mix(in srgb, var(--rim-c) 70%, #000), var(--rim-c) 80deg,
+    color-mix(in srgb, var(--rim-c) 55%, #fff) 130deg, var(--rim-c) 180deg, color-mix(in srgb, var(--rim-c) 75%, #000) 300deg,
+    color-mix(in srgb, var(--rim-c) 70%, #000));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: row-rim-spin 9s linear infinite;
+}
+@keyframes row-rim-spin { to { --rim-a: 360deg; } }
+
+/* ---------- Reduced motion: still ring, light only while hovered ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .box-rim > i, :is(.sbc-row.on, .sbc-section.open > .sbc-section-head > .sbc-fold, .pl-row.selected, .pl-row:hover)::before { animation: none; }
+  .box-rim::after, :is(.sbc-row, .sbc-fold, .pl-row)::after { transition: none; }
+  [data-rim]:hover > .box-rim::after, :is(.sbc-row, .sbc-fold, .pl-row):hover::after { opacity: 0.8; }
+  .ltm-card, .evo-tile { transition: none; }
+}

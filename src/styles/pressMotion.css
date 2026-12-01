@@ -1,0 +1,106 @@
+/* ---- Button motion (1.20.0, video "Animación botones"). One shared system, gold tokens only. ----
+   Pills (tabs, chips, toggles): entrance cascade, hover ring, press compress, gold fill that blooms from the press point
+   (--px/--py, written by lib/pressMotion) with a spring settle; the previously active pill deflates faster.
+   Regular buttons: hover ring + press compress + spring release only (they keep their own fill).
+   Only transform-like (scale), opacity, filter and clip-path animate. Loaded last, so it wins ties with the page CSS. */
+
+:root {
+  --pm-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --pm-ring: rgba(246, 213, 138, 0.42);
+  --pm-fill: rgba(227, 176, 75, 0.2);
+  --pm-glow: 0 0 16px rgba(227, 176, 75, 0.28);
+}
+
+/* ---------- Pills ---------- */
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn) {
+  position: relative; isolation: isolate; scale: 1; --pill-base: transparent;
+  transition:
+    scale 0.45s var(--pm-spring), color 0.18s var(--ease), border-color 0.18s var(--ease),
+    background-color 0.18s var(--ease), box-shadow 0.25s var(--ease);
+}
+.home-chip { --pill-base: rgba(26, 21, 14, 0.8); }
+
+/* The fill: a layer under the label, revealed by a growing circle. Inactive = closed (fast deflate). */
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--pm-fill); opacity: 0;
+  clip-path: circle(0% at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 0.16s ease-in, opacity 0.16s ease-in;
+}
+/* The hover ring. */
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px var(--pm-ring); opacity: 0; transition: opacity 0.18s var(--ease);
+}
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):hover:not(:disabled)::after { opacity: 1; }
+
+/* Active: the page CSS drew its own fill/ring; here the bloom layer draws the fill and the ring stays. */
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):is(.on, [aria-pressed='true'], [aria-selected='true']) {
+  background: var(--pill-base); box-shadow: var(--pm-glow);
+}
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):is(.on, [aria-pressed='true'], [aria-selected='true'])::before {
+  opacity: 1; clip-path: circle(150% at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 0.5s var(--ease), opacity 0.2s var(--ease);
+}
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):is(.on, [aria-pressed='true'], [aria-selected='true'])::after {
+  opacity: 1; box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+/* Press: compress; release springs past 1 and settles. */
+:is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):active:not(:disabled) {
+  scale: 0.95; transition-duration: 0.09s, 0.18s, 0.18s, 0.18s, 0.25s; transition-timing-function: ease-out, var(--ease), var(--ease), var(--ease), var(--ease);
+}
+
+/* ---------- Regular buttons ---------- */
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync) {
+  scale: 1;
+  transition-property: scale, color, border-color, background-color, background, box-shadow, filter;
+  transition-duration: 0.45s, 0.18s, 0.18s, 0.18s, 0.18s, 0.2s, 0.2s;
+  transition-timing-function: var(--pm-spring), var(--ease);
+}
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):hover:not(:disabled):not(:focus-visible) {
+  outline: 1.5px solid var(--pm-ring); outline-offset: 1px; animation: pm-ring 0.18s var(--ease);
+}
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):active:not(:disabled) {
+  scale: 0.95; transition-duration: 0.09s; transition-timing-function: ease-out;
+}
+@keyframes pm-ring { from { outline-color: transparent; } to { outline-color: var(--pm-ring); } }
+
+/* ---------- Entrance cascade: runs when the row mounts, never on re-render or selection. ---------- */
+:is(.fg-tabs button, .home-chips .home-chip, .obj-tabs .obj-tab) {
+  animation: pm-enter 0.23s var(--ease) backwards; animation-delay: calc(var(--pm-i, 0) * 24ms);
+}
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(1) { --pm-i: 0; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(2) { --pm-i: 1; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(3) { --pm-i: 2; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(4) { --pm-i: 3; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(5) { --pm-i: 4; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(6) { --pm-i: 5; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(7) { --pm-i: 6; }
+:is(.fg-tabs, .home-chips, .obj-tabs) > :nth-child(n + 8) { --pm-i: 7; }
+@keyframes pm-enter { from { opacity: 0; transform: translateY(6px); filter: blur(8px); } }
+
+/* ---------- Content swap: new content blurs in (a changed tab remounts its panel; changed home cards mount fresh). ---------- */
+.gen-panel, .home-big-item { animation: pm-swap 0.3s var(--ease) backwards; }
+.home-item { animation: pm-swap-lite 0.3s var(--ease) backwards; }
+@keyframes pm-swap { from { opacity: 0; transform: translateX(8px); filter: blur(6px); } }
+@keyframes pm-swap-lite { from { opacity: 0; transform: translateX(8px); } }
+
+/* ---------- Reduced motion: instant state changes, a short opacity fade for the fill, no scale / blur / bloom. ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn),
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync) {
+    transition-property: color, border-color, background-color, box-shadow, opacity; transition-duration: 0.01s; transition-timing-function: linear;
+    animation: none;
+  }
+  :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):active:not(:disabled),
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):active:not(:disabled) { scale: 1; }
+  :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::before,
+  :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):is(.on, [aria-pressed='true'], [aria-selected='true'])::before {
+    clip-path: none; transition: opacity 0.12s linear;
+  }
+  :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::after { transition: none; }
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):hover:not(:disabled):not(:focus-visible) { animation: none; }
+  .gen-panel, .home-big-item, .home-item { animation: pm-fade 0.12s linear backwards; }
+  @keyframes pm-fade { from { opacity: 0; } }
+}

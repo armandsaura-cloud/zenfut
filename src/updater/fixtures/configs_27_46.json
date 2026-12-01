@@ -1,0 +1,295 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/configs/27_46",
+  "fields": {
+    "isAdmobBannerDisabledIos": {
+      "booleanValue": false
+    },
+    "isRewardedInBetaDisabled": {
+      "booleanValue": false
+    },
+    "votes": {
+      "integerValue": "0"
+    },
+    "autoClickerExceptions": {
+      "arrayValue": {
+        "values": [
+          {
+            "stringValue": "eu.toneiv.ubktouch"
+          },
+          {
+            "stringValue": "com.withopal.opal"
+          },
+          {
+            "stringValue": "droom.sleepifucan"
+          },
+          {
+            "stringValue": "com.flyme.virtualdevice"
+          },
+          {
+            "stringValue": "com.flyme.voiceinteract"
+          },
+          {
+            "stringValue": "com.talker.acr"
+          },
+          {
+            "stringValue": "com.nurago.gfkmepbnl01"
+          },
+          {
+            "stringValue": "com.screenzen"
+          },
+          {
+            "stringValue": "flar2.homebutton"
+          },
+          {
+            "stringValue": "com.orange.securite"
+          },
+          {
+            "stringValue": "com.locker.lockscreen.os12"
+          },
+          {
+            "stringValue": "com.gemius.mmeter"
+          },
+          {
+            "stringValue": "com.gemius.audiomatching"
+          },
+          {
+            "stringValue": "com.psafe.msuite"
+          },
+          {
+            "stringValue": "com.esound"
+          },
+          {
+            "stringValue": "app.olauncher"
+          },
+          {
+            "stringValue": "org.kde.kdeconnect_tp"
+          },
+          {
+            "stringValue": "com.yugongkeji.podstool"
+          },
+          {
+            "stringValue": "com.ascent"
+          },
+          {
+            "stringValue": "com.gamban.beanstalkhps.gambanapp"
+          },
+          {
+            "stringValue": "com.esafe"
+          },
+          {
+            "stringValue": "app.xandar.motokeyplus"
+          },
+          {
+            "stringValue": "com.pryshedko.mtisland"
+          },
+          {
+            "stringValue": "com.unrushedapps.launch_break"
+          },
+          {
+            "stringValue": "com.teqtic.lockmeout"
+          },
+          {
+            "stringValue": "com.app.noshorts"
+          },
+          {
+            "stringValue": "com.ladeon.shortstop"
+          },
+          {
+            "stringValue": "com.noscroll.antiscroll"
+          },
+          {
+            "stringValue": "pushup"
+          },
+          {
+            "stringValue": "wtf.riedel.onesec"
+          },
+          {
+            "stringValue": "com.brickllc.brick"
+          },
+          {
+            "stringValue": "com.kodem.kodem_teffilin"
+          },
+          {
+            "stringValue": "com.app.floatingapptimer.com"
+          },
+          {
+            "stringValue": "com.murmuras.app"
+          },
+          {
+            "stringValue": "bluelightfilter"
+          },
+          {
+            "stringValue": "com.lutech.theme"
+          },
+          {
+            "stringValue": "com.launcher.hype"
+          },
+          {
+            "stringValue": "com.zorinos.zorin_connect"
+          }
+        ]
+      }
+    },
+    "mainMenuMessageUpdateNumber": {
+      "integerValue": "0"
+    },
+    "canRequestReviewIos": {
+      "booleanValue": false
+    },
+    "draftRanks": {
+      "integerValue": "4"
+    },
+    "objectives": {
+      "integerValue": "0"
+    },
+    "dailyLoginRewards": {
+      "integerValue": "0"
+    },
+    "updateIos": {
+      "stringValue": "27.0.5"
+    },
+    "timeMidnight": {
+      "integerValue": "811638000"
+    },
+    "dotd": {
+      "integerValue": "0"
+    },
+    "sbcGroups": {
+      "integerValue": "14"
+    },
+    "latestCardsYear": {
+      "integerValue": "26"
+    },
+    "canRequestReviewAndroid": {
+      "booleanValue": true
+    },
+    "surpriseRewarded": {
+      "integerValue": "0"
+    },
+    "fatalDraft": {
+      "integerValue": "5"
+    },
+    "isRestoreDisabled": {
+      "booleanValue": false
+    },
+    "isBackupDisabled": {
+      "booleanValue": false
+    },
+    "draftBonuses": {
+      "integerValue": "0"
+    },
+    "images": {
+      "integerValue": "3"
+    },
+    "fatalMyClub": {
+      "integerValue": "5"
+    },
+    "isAllAdsDisabledInBetaAndroid": {
+      "booleanValue": false
+    },
+    "latestCardsLinkUrlIos": {
+      "stringValue": "itms-apps://itunes.apple.com/app/id6752884808"
+    },
+    "isAdmobBannerDisabledAndroid": {
+      "booleanValue": false
+    },
+    "packDuosRanks": {
+      "integerValue": "4"
+    },
+    "latestCardsLinkUrlAndroid": {
+      "stringValue": "market://details?id=com.example.game"
+    },
+    "latestCardsImageUrl": {
+      "stringValue": "__CDN_ORIGIN__/26/promo/27.png"
+    },
+    "packOpenerBonuses": {
+      "integerValue": "0"
+    },
+    "timeSaturday6PM": {
+      "integerValue": "811530000"
+    },
+    "isRewardedInBetaDisabledAndroid": {
+      "booleanValue": false
+    },
+    "updates": {
+      "integerValue": "13"
+    },
+    "draftDuosPointsHelper": {
+      "integerValue": "0"
+    },
+    "livePlayers": {
+      "integerValue": "0"
+    },
+    "isAllAdsDisabledInBetaIos": {
+      "booleanValue": false
+    },
+    "latestCardsUpdateNumber": {
+      "integerValue": "1"
+    },
+    "promotion": {
+      "integerValue": "0"
+    },
+    "packDuosPointsHelper": {
+      "integerValue": "0"
+    },
+    "mainMenuMessage": {
+      "mapValue": {
+        "fields": {
+          "message": {
+            "stringValue": "Use your LTM points NOW - Pack Duos is coming"
+          },
+          "seeFor": {
+            "integerValue": "3600"
+          },
+          "imageUrl": {
+            "stringValue": ""
+          },
+          "updateNumber": {
+            "integerValue": "0"
+          },
+          "expireAt": {
+            "integerValue": "757234800"
+          }
+        }
+      }
+    },
+    "draftDuosRanks": {
+      "integerValue": "0"
+    },
+    "updateAndroid": {
+      "stringValue": "27.0.5"
+    },
+    "evosElite": {
+      "integerValue": "4"
+    },
+    "fatalSim": {
+      "integerValue": "5"
+    },
+    "purgeUrlsUpdateNumber": {
+      "integerValue": "1"
+    },
+    "purgeUrls": {
+      "arrayValue": {
+        "values": [
+          {
+            "stringValue": "__CDN_BASE__/faces/p67363107_small.png"
+          },
+          {
+            "stringValue": "__CDN_BASE__/faces/p67363107.png"
+          }
+        ]
+      }
+    },
+    "ltmMarket": {
+      "integerValue": "4"
+    },
+    "latestCardsUpdateNumberAndroid": {
+      "integerValue": "1"
+    },
+    "draftCups": {
+      "integerValue": "0"
+    }
+  },
+  "createTime": "2026-10-24T16:44:12.935102Z",
+  "updateTime": "2026-10-24T16:44:12.935102Z"
+}

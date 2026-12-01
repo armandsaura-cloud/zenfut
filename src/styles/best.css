@@ -1,0 +1,45 @@
+/* "Best" tab of the generator: intro, the Sim / My Club panels, and the labels over evo / LTM
+   cards in the read-only detail. Gold & black ZENFUT palette (tokens.css); titles are italic through titleStyle.css. */
+.best-intro { margin: 0 0 10px; color: var(--text-2); font-size: 13px; line-height: 1.35; }
+.best-note { margin-bottom: 14px; }
+/* Sim | My Club side by side (>= 1280px window): both banners on the same row at the same size, each preview right under
+   its own banner. Narrower windows stack the two modes (banner + preview each) and the page scrolls. */
+.best-section { margin: 0 0 22px; min-width: 0; }
+.best-pair { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1280px) {
+  .best-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(16px, 2vw, 32px); align-items: start; }
+  .best-pair .best-section { margin: 0; }
+}
+
+/* Best always stacks banner over preview (fatalPanel.css only goes banner | preview for the Fatal tabs). Banner width is
+   shared by both modes; the pitch gets the height left under the banner (--fpn-h comes from useFit, 100dvh fallback). */
+.fpn[data-scope='best'] { margin: 0; }
+/* The banner and the stage share one width (the column's, up to 680px). Registered lengths so the cqw resolves against the
+   .fpn container where they are declared (not against the preview's own container where they are used). */
+@property --best-bw { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --best-bh { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.fpn[data-scope='best'] :is(.fpn-left, .fpn-stage) {
+  --best-bw: min(100cqw, 680px);
+  --best-bh: calc(var(--best-bw) * 448 / 1103);
+  width: min(100%, var(--best-bw)); max-width: none; margin-inline: auto;
+}
+.fpn[data-scope='best'] .fpn-stage {
+  --best-chrome: 88px; /* caret + preview padding + series header + gaps around the pitch */
+  --fpv-ph: max(230px, calc(var(--fpn-h, calc(100dvh - 260px)) - var(--best-bh) - var(--best-chrome)));
+}
+.fpn[data-scope='best'] .fpv { --fpv-cols: minmax(0, calc(var(--fpv-ph) * 0.78)) minmax(130px, 1fr); }
+@container (min-width: 380px) {
+  .fpn[data-scope='best'] .fpv-pitch { max-width: none; }
+}
+/* Over a card of the read-only detail: which evo made it (or LTM max). */
+.best-card-tag {
+  position: absolute; left: 50%; top: -9px; z-index: 3; transform: translateX(-50%);
+  max-width: 118%; padding: 1px 7px; overflow: hidden; border-radius: 999px; white-space: nowrap; text-overflow: ellipsis;
+  background: var(--neon); color: var(--on-neon); box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+  font: 700 10px/1.5 var(--font-card); letter-spacing: 0.03em;
+}
+.best-card-tag.ltm { background: #111; color: var(--neon-light); border: 1px solid var(--neon); }
+.best-card-tag.elite { background: var(--neon-light); }
+
+.best-special ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text-2); }
+.best-special li + li { margin-top: 3px; }

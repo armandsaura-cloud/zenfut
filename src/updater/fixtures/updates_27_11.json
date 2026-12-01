@@ -1,0 +1,1129 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/updates/27_11",
+  "fields": {
+    "players": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "89"
+                },
+                "PHY": {
+                  "integerValue": "64"
+                },
+                "itemId": {
+                  "integerValue": "55124"
+                },
+                "control": {
+                  "integerValue": "90"
+                },
+                "clubId": {
+                  "integerValue": "241"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "40"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "RM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "87"
+                },
+                "id": {
+                  "stringValue": "id84163723"
+                },
+                "DRI": {
+                  "integerValue": "94"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "277643"
+                },
+                "leagueId": {
+                  "integerValue": "53"
+                },
+                "position": {
+                  "stringValue": "RW"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "88"
+                },
+                "SHO": {
+                  "integerValue": "85"
+                },
+                "name": {
+                  "stringValue": "Lamine Yamal"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "91"
+                },
+                "nationId": {
+                  "integerValue": "45"
+                },
+                "defense": {
+                  "integerValue": "43"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "80"
+                },
+                "PHY": {
+                  "integerValue": "81"
+                },
+                "itemId": {
+                  "integerValue": "142235"
+                },
+                "control": {
+                  "integerValue": "83"
+                },
+                "clubId": {
+                  "integerValue": "73"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "56"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "RM,CM,LM,LW"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "85"
+                },
+                "id": {
+                  "stringValue": "id50603069"
+                },
+                "DRI": {
+                  "integerValue": "91"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "271421"
+                },
+                "leagueId": {
+                  "integerValue": "16"
+                },
+                "position": {
+                  "stringValue": "RW"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "86"
+                },
+                "SHO": {
+                  "integerValue": "83"
+                },
+                "name": {
+                  "stringValue": "Doué"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "87"
+                },
+                "nationId": {
+                  "integerValue": "18"
+                },
+                "defense": {
+                  "integerValue": "59"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "79"
+                },
+                "PHY": {
+                  "integerValue": "68"
+                },
+                "itemId": {
+                  "integerValue": "30603"
+                },
+                "control": {
+                  "integerValue": "80"
+                },
+                "clubId": {
+                  "integerValue": "9"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "41"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "RM,LM,RW"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "93"
+                },
+                "id": {
+                  "stringValue": "id67373516"
+                },
+                "DRI": {
+                  "integerValue": "85"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "264652"
+                },
+                "leagueId": {
+                  "integerValue": "13"
+                },
+                "position": {
+                  "stringValue": "LW"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "84"
+                },
+                "SHO": {
+                  "integerValue": "80"
+                },
+                "name": {
+                  "stringValue": "Barcola"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "86"
+                },
+                "nationId": {
+                  "integerValue": "18"
+                },
+                "defense": {
+                  "integerValue": "45"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "82"
+                },
+                "PHY": {
+                  "integerValue": "68"
+                },
+                "itemId": {
+                  "integerValue": "281144"
+                },
+                "control": {
+                  "integerValue": "84"
+                },
+                "clubId": {
+                  "integerValue": "131681"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "62"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "CM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "87"
+                },
+                "id": {
+                  "stringValue": "id50609974"
+                },
+                "DRI": {
+                  "integerValue": "89"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "278326"
+                },
+                "leagueId": {
+                  "integerValue": "31"
+                },
+                "position": {
+                  "stringValue": "CAM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "85"
+                },
+                "SHO": {
+                  "integerValue": "84"
+                },
+                "name": {
+                  "stringValue": "Cissè"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "85"
+                },
+                "nationId": {
+                  "integerValue": "27"
+                },
+                "defense": {
+                  "integerValue": "61"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "80"
+                },
+                "PHY": {
+                  "integerValue": "80"
+                },
+                "itemId": {
+                  "integerValue": "268228"
+                },
+                "control": {
+                  "integerValue": "81"
+                },
+                "clubId": {
+                  "integerValue": "106"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "80"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "CM,CAM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "84"
+                },
+                "id": {
+                  "stringValue": "id50600878"
+                },
+                "DRI": {
+                  "integerValue": "85"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "269230"
+                },
+                "leagueId": {
+                  "integerValue": "13"
+                },
+                "position": {
+                  "stringValue": "CDM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "83"
+                },
+                "SHO": {
+                  "integerValue": "76"
+                },
+                "name": {
+                  "stringValue": "Sadiki"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "85"
+                },
+                "nationId": {
+                  "integerValue": "110"
+                },
+                "defense": {
+                  "integerValue": "81"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "89"
+                },
+                "PHY": {
+                  "integerValue": "83"
+                },
+                "itemId": {
+                  "integerValue": "10130"
+                },
+                "control": {
+                  "integerValue": "43"
+                },
+                "clubId": {
+                  "integerValue": "112172"
+                },
+                "date": {
+                  "integerValue": "26"
+                },
+                "color": {
+                  "stringValue": "star_performer"
+                },
+                "DEF": {
+                  "integerValue": "62"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": ""
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "87"
+                },
+                "id": {
+                  "stringValue": "id50574527"
+                },
+                "DRI": {
+                  "integerValue": "85"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "242879"
+                },
+                "leagueId": {
+                  "integerValue": "19"
+                },
+                "position": {
+                  "stringValue": "GK"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "40"
+                },
+                "SHO": {
+                  "integerValue": "84"
+                },
+                "name": {
+                  "stringValue": "Vandevoordt"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "85"
+                },
+                "nationId": {
+                  "integerValue": "7"
+                },
+                "defense": {
+                  "integerValue": "86"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "76"
+                },
+                "PHY": {
+                  "integerValue": "75"
+                },
+                "itemId": {
+                  "integerValue": "54003"
+                },
+                "control": {
+                  "integerValue": "79"
+                },
+                "clubId": {
+                  "integerValue": "1745"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "46"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "LM,RW,LW"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "92"
+                },
+                "id": {
+                  "stringValue": "id50606972"
+                },
+                "DRI": {
+                  "integerValue": "85"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "275324"
+                },
+                "leagueId": {
+                  "integerValue": "31"
+                },
+                "position": {
+                  "stringValue": "RM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "83"
+                },
+                "SHO": {
+                  "integerValue": "82"
+                },
+                "name": {
+                  "stringValue": "Diao"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "136"
+                },
+                "defense": {
+                  "integerValue": "51"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "80"
+                },
+                "PHY": {
+                  "integerValue": "63"
+                },
+                "itemId": {
+                  "integerValue": "192516"
+                },
+                "control": {
+                  "integerValue": "81"
+                },
+                "clubId": {
+                  "integerValue": "236"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "37"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "RM,LM,LW"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "90"
+                },
+                "id": {
+                  "stringValue": "id50408681"
+                },
+                "DRI": {
+                  "integerValue": "86"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "77033"
+                },
+                "leagueId": {
+                  "integerValue": "308"
+                },
+                "position": {
+                  "stringValue": "RW"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "83"
+                },
+                "SHO": {
+                  "integerValue": "79"
+                },
+                "name": {
+                  "stringValue": "William Gomes"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "54"
+                },
+                "defense": {
+                  "integerValue": "41"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "73"
+                },
+                "PHY": {
+                  "integerValue": "84"
+                },
+                "itemId": {
+                  "integerValue": "135707"
+                },
+                "control": {
+                  "integerValue": "75"
+                },
+                "clubId": {
+                  "integerValue": "1900"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "84"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "RB,CDM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "78"
+                },
+                "id": {
+                  "stringValue": "id50608090"
+                },
+                "DRI": {
+                  "integerValue": "77"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "276442"
+                },
+                "leagueId": {
+                  "integerValue": "308"
+                },
+                "position": {
+                  "stringValue": "CB"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "67"
+                },
+                "SHO": {
+                  "integerValue": "44"
+                },
+                "name": {
+                  "stringValue": "Gilberto"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "119"
+                },
+                "defense": {
+                  "integerValue": "83"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "84"
+                },
+                "PHY": {
+                  "integerValue": "66"
+                },
+                "itemId": {
+                  "integerValue": "320197"
+                },
+                "control": {
+                  "integerValue": "85"
+                },
+                "clubId": {
+                  "integerValue": "237"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "57"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "CM,LM,LW"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "86"
+                },
+                "id": {
+                  "stringValue": "id50414596"
+                },
+                "DRI": {
+                  "integerValue": "87"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "82948"
+                },
+                "leagueId": {
+                  "integerValue": "308"
+                },
+                "position": {
+                  "stringValue": "CAM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "83"
+                },
+                "SHO": {
+                  "integerValue": "77"
+                },
+                "name": {
+                  "stringValue": "Flávio Gonçalves"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "38"
+                },
+                "defense": {
+                  "integerValue": "58"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "84"
+                },
+                "PHY": {
+                  "integerValue": "81"
+                },
+                "itemId": {
+                  "integerValue": "346587"
+                },
+                "control": {
+                  "integerValue": "83"
+                },
+                "clubId": {
+                  "integerValue": "112809"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "77"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "CDM,CAM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "80"
+                },
+                "id": {
+                  "stringValue": "id50609459"
+                },
+                "DRI": {
+                  "integerValue": "82"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "277811"
+                },
+                "leagueId": {
+                  "integerValue": "308"
+                },
+                "position": {
+                  "stringValue": "CM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "81"
+                },
+                "SHO": {
+                  "integerValue": "76"
+                },
+                "name": {
+                  "stringValue": "Mathias de Amorim"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "38"
+                },
+                "defense": {
+                  "integerValue": "77"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "PAS": {
+                  "integerValue": "77"
+                },
+                "PHY": {
+                  "integerValue": "81"
+                },
+                "itemId": {
+                  "integerValue": "434273"
+                },
+                "control": {
+                  "integerValue": "80"
+                },
+                "clubId": {
+                  "integerValue": "1877"
+                },
+                "date": {
+                  "integerValue": "25"
+                },
+                "color": {
+                  "stringValue": "future_stars"
+                },
+                "DEF": {
+                  "integerValue": "82"
+                },
+                "inTokens": {
+                  "booleanValue": true
+                },
+                "altPositions": {
+                  "stringValue": "CDM"
+                },
+                "url": {
+                  "booleanValue": true
+                },
+                "PAC": {
+                  "integerValue": "82"
+                },
+                "id": {
+                  "stringValue": "id50403654"
+                },
+                "DRI": {
+                  "integerValue": "84"
+                },
+                "man": {
+                  "booleanValue": true
+                },
+                "baseId": {
+                  "integerValue": "72006"
+                },
+                "leagueId": {
+                  "integerValue": "353"
+                },
+                "position": {
+                  "stringValue": "CM"
+                },
+                "inPicks": {
+                  "booleanValue": true
+                },
+                "packable": {
+                  "integerValue": "0"
+                },
+                "attack": {
+                  "integerValue": "78"
+                },
+                "SHO": {
+                  "integerValue": "67"
+                },
+                "name": {
+                  "stringValue": "Delgado"
+                },
+                "tradable": {
+                  "booleanValue": true
+                },
+                "rating": {
+                  "integerValue": "84"
+                },
+                "nationId": {
+                  "integerValue": "52"
+                },
+                "defense": {
+                  "integerValue": "82"
+                },
+                "specialChem": {
+                  "stringValue": ""
+                },
+                "totwNumber": {
+                  "integerValue": "-1"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "createTime": "2026-10-19T18:05:41.886185Z",
+  "updateTime": "2026-10-19T18:05:41.886185Z"
+}

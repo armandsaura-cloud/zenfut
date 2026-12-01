@@ -1,0 +1,52 @@
+/* Cartas faltantes tab of the generator (gold & black tokens from tokens.css). */
+.mc-page { display: grid; gap: 14px; min-width: 0; }
+.mc-note { margin: 0; padding: 12px 14px; color: var(--text-2); font-size: 0.9rem; line-height: 1.45; border-left: 3px solid var(--neon); }
+.mc-note b { color: var(--text); }
+.mc-block { display: grid; gap: 12px; padding: 16px; min-width: 0; }
+.mc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.mc-head .gen-h2 { margin: 0; flex: 1 1 auto; }
+.mc-empty, .mc-hint { margin: 0; color: var(--text-3); font-size: 0.88rem; }
+
+.mc-list {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px;
+  margin: 0; padding: 0; list-style: none;
+}
+.mc-row {
+  display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 8px; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(12, 9, 7, 0.55);
+}
+.mc-row.on { border-color: var(--line-strong); background: var(--neon-soft); }
+.mc-row > :first-child { flex: none; }
+.mc-info { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.mc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.9rem; color: var(--text); }
+.mc-info small { color: var(--text-3); font-size: 0.75rem; }
+
+.mc-toggle, .mc-ghost, .mc-danger, .mc-more {
+  border-radius: 999px; font: 700 12px var(--font-ui); cursor: pointer;
+  transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.mc-toggle { flex: none; padding: 6px 12px; border: 1px solid var(--line-strong); background: transparent; color: var(--neon); }
+.mc-toggle:hover { background: var(--neon); color: var(--on-neon); }
+.mc-toggle.on { background: var(--neon-soft); color: var(--text-2); border-color: var(--line); }
+.mc-toggle.on:hover { background: var(--neon); color: var(--on-neon); }
+.mc-ghost { padding: 6px 14px; border: 1px solid var(--line); background: transparent; color: var(--text-2); }
+.mc-ghost:hover { color: var(--text); border-color: var(--line-strong); }
+.mc-danger { padding: 6px 14px; border: 0; background: var(--loss); color: #1a0410; }
+.mc-danger:hover { filter: brightness(1.1); }
+.mc-more { justify-self: center; padding: 8px 18px; border: 1px solid var(--line-strong); background: var(--neon-soft); color: var(--neon); }
+.mc-more small { color: var(--text-3); font-weight: 500; }
+.mc-more:hover { background: var(--neon); color: var(--on-neon); }
+.mc-more:hover small { color: inherit; }
+
+.mc-confirm {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; padding: 10px 12px;
+  border: 1px solid rgba(255, 196, 61, 0.35); border-radius: var(--radius-sm); background: rgba(255, 196, 61, 0.07);
+  color: var(--draw); font-size: 0.88rem;
+}
+.mc-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.mc-bulk p { margin: 0 6px 0 0; color: var(--text-2); font-size: 0.88rem; }
+.mc-bulk p b { color: var(--text); }
+.mc-block .pl-toolbar { margin: 0; }
+
+:is(.mc-toggle, .mc-ghost, .mc-danger, .mc-more):focus-visible { outline: 2px solid var(--neon-light); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { :is(.mc-toggle, .mc-ghost, .mc-danger, .mc-more) { transition: none; } }

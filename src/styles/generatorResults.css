@@ -1,0 +1,169 @@
+/* ---- Generator results: pitch, summary, chemistry breakdown (.gen-option* is also used by the SBC solutions) ---- */
+.gen-result { display: grid; gap: 14px; transition: opacity 0.2s var(--ease); }
+.gen-result.stale { opacity: 0.45; pointer-events: none; }
+.gen-empty { display: grid; place-items: center; align-content: center; gap: 12px; min-height: 340px; padding: 40px 28px; text-align: center; color: var(--text-2); }
+.gen-empty p { margin: 0; max-width: 460px; }
+.gen-empty b { color: var(--neon); }
+.gen-warning { padding: 20px 22px; border-color: rgba(255, 162, 60, 0.55); background: rgba(255, 162, 60, 0.07); color: var(--text-2); }
+.gen-warning p { margin: 0 0 6px; }
+.gen-warning .gen-h2 { color: #ffa23c; }
+.gen-note {
+  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid rgba(227,176,75, 0.3);
+  background: var(--neon-soft); color: var(--text-2); font-size: 13px;
+}
+.gen-h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.gen-h3 { margin: 18px 0 10px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+
+/* Option selector */
+.gen-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.gen-option {
+  display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'name win' 'sub win' 'bar bar'; column-gap: 8px; row-gap: 1px;
+  align-items: center; padding: 8px 12px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--text-2); text-align: left; cursor: pointer;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
+}
+.gen-option:hover { border-color: rgba(227,176,75, 0.35); }
+.gen-option.on { border-color: var(--line-strong); background: var(--neon-soft); box-shadow: var(--glow); }
+.gen-option-name { grid-area: name; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
+.gen-option-win { grid-area: win; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
+.gen-option.on .gen-option-win { color: var(--neon); text-shadow: 0 0 12px rgba(227,176,75, 0.5); }
+.gen-option-sub { grid-area: sub; color: var(--text-3); font-size: 11px; }
+.gen-wdl { grid-area: bar; display: flex; gap: 2px; height: 6px; margin-top: 7px; border-radius: 6px; overflow: hidden; background: rgba(227,176,75, 0.12); }
+.gen-wdl span { min-width: 0; }
+.gen-wdl .win { background: var(--win); }
+.gen-wdl .draw { background: var(--draw); }
+.gen-wdl .loss { background: var(--loss); }
+
+/* Pitch + summary */
+/* The pitch is as wide as --pitch-fit (tokens.css) lets it, so the whole pitch fits the window height once scrolled to it;
+   the summary column takes all the rest (no empty bands beside the pitch). Cards on it scale with its width (Pitch.tsx). */
+.gen-stage {
+  --side-w: 330px;
+  display: grid; grid-template-columns: minmax(0, var(--pitch-fit)) minmax(var(--side-w), 1fr); gap: 18px; align-items: start;
+}
+.gen-stage .gen-pitch { width: 100%; }
+.gen-pitch {
+  position: relative; width: 100%; aspect-ratio: 0.78; border-radius: 14px; background-size: cover; background-position: center;
+  border: 1px solid rgba(227,176,75, 0.35); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 28px rgba(227,176,75, 0.16);
+}
+.gen-pitch::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 6, 4, 0.3), rgba(8, 6, 4, 0.04) 40%, rgba(8, 6, 4, 0.32));
+}
+.gen-slot { position: absolute; z-index: var(--z, 1); transform: translate(-50%, -50%); }
+.gen-slot:hover, .gen-slot:focus-within { z-index: 200; }
+.gen-slot-inner { position: relative; }
+
+/* Chip row straddling the lower edge of each card */
+.gen-chips {
+  position: absolute; left: 50%; bottom: -7px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
+  padding: 1px 6px 1px 5px; border-radius: 999px; border: 1px solid rgba(227,176,75, 0.3); background: rgba(12, 9, 7, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); font-size: 10px; font-weight: 700; line-height: 14px; white-space: nowrap;
+  font-variant-numeric: tabular-nums; pointer-events: none;
+}
+/* A locked card: green check at the start of its chip row. */
+.gen-chips.locked { border-color: rgba(98, 224, 131, 0.6); }
+/* My Club: the card kept for duel 11. Gold chip row, a gold glow on the card and a "Duelo 11 · suma" tag below. */
+.gen-chips.duel11 { border-color: var(--neon); box-shadow: 0 0 10px rgba(255, 196, 61, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5); }
+.gen-duel11 {
+  position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); padding: 0 7px; border-radius: 999px;
+  background: var(--neon); color: var(--on-neon); font-size: 9.5px; font-weight: 800; line-height: 14px; letter-spacing: 0.02em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.gen-slot-inner:has(.gen-chips.duel11) .card { filter: drop-shadow(0 0 10px rgba(255, 196, 61, 0.75)); }
+.gen-chips .gen-check { width: 12px; height: 12px; border-radius: 3px; }
+.gen-chips .gen-check svg { width: 8px; height: 8px; }
+.gen-diamonds { display: inline-flex; align-items: center; gap: 3px; margin-right: 2px; }
+.gen-diamonds i { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid rgba(169, 184, 214, 0.55); }
+.gen-diamonds i.on { background: var(--neon); border-color: var(--neon); box-shadow: 0 0 5px rgba(227,176,75, 0.85); }
+.gen-v.att, b.att { color: var(--att); }
+.gen-v.ctl, b.ctl { color: var(--neon); }
+.gen-v.def, b.def { color: var(--def); }
+
+.gen-summary { display: grid; gap: 8px; align-content: start; min-width: 0; }
+/* Formation / chemistry / team rating as three small tiles in one row. */
+.gen-tiles { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 6px; }
+.gen-tile { min-width: 0; padding: 7px 8px 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-align: center; }
+.gen-tile .gen-stat-label { font-size: 11px; }
+.gen-tile .gen-stat-num { font-size: 20px; line-height: 1.2; white-space: nowrap; letter-spacing: -0.03em; }
+.gen-tile .gen-stat-num small { font-size: 12px; }
+.gen-stat { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.gen-stat-label { display: block; color: var(--text-3); font-size: 12px; }
+.gen-stat-num { display: block; font-size: 30px; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gen-stat-num small { margin-left: 2px; font-size: 14px; font-weight: 600; color: var(--text-3); }
+.gen-stat-num.ok { color: var(--neon); text-shadow: 0 0 14px rgba(227,176,75, 0.5); }
+.gen-stat-num.warn { color: #ffa23c; }
+.gen-wdlbox { display: grid; gap: 6px; padding: 8px 10px; }
+.gen-wdl-bar { display: flex; gap: 2px; height: 6px; border-radius: 6px; overflow: hidden; background: rgba(227,176,75, 0.12); }
+.gen-wdl-bar .win { background: var(--win); }
+.gen-wdl-bar .draw { background: var(--draw); }
+.gen-wdl-bar .loss { background: var(--loss); }
+.gen-rates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0; }
+.gen-rate { display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; }
+.gen-rate dt { display: flex; align-items: center; gap: 5px; color: var(--text-2); font-size: 11px; }
+.gen-rate dt::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--draw); }
+.gen-rate.win dt::before { background: var(--win); }
+.gen-rate.loss dt::before { background: var(--loss); }
+.gen-rate dd { order: -1; margin: 0; font-size: 15px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gen-stat > .gen-muted { display: block; margin-top: 2px; }
+/* Team bonuses met (✓) or not (✗) by the squad */
+.gen-team-list { display: grid; gap: 3px; margin: 0; padding: 7px 10px; list-style: none; font-size: 12px; }
+.gen-team-list li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; }
+.gen-team-list li.ok > span:first-child { color: var(--neon); font-weight: 800; }
+.gen-team-list li.off { color: var(--text-3); }
+.gen-team-list small { color: var(--text-3); font-size: 11px; }
+.gen-meta { display: grid; gap: 2px; padding: 7px 10px; font-size: 12px; color: var(--text); }
+.gen-meta .gen-muted { font-size: 11px; }
+.gen-meta em { margin-right: 6px; font-style: normal; color: var(--text-3); }
+.gen-legend { margin: 0; padding: 0 2px; color: var(--text-3); font-size: 10.5px; line-height: 1.45; }
+.gen-legend b { padding-right: 1px; font-weight: 700; }
+.gen-legend .gen-diamonds { vertical-align: middle; margin-right: 4px; }
+
+/* Chemistry breakdown */
+.gen-chem { padding: 16px 18px 18px; }
+.gen-table-wrap { overflow-x: auto; }
+.gen-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gen-table th, .gen-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.gen-table thead th { color: var(--text-3); font-size: 12px; font-weight: 600; }
+.gen-table tbody th, .gen-table tfoot th { text-align: left; font-weight: 600; }
+.gen-table thead th:first-child { text-align: left; }
+.gen-table tfoot th, .gen-table tfoot td { border-bottom: 0; color: var(--text-2); }
+.gen-table tr.zero .chem b { color: var(--loss); }
+.who { display: flex; align-items: center; gap: 8px; }
+.who .slot { flex: none; width: 36px; padding: 1px 0; border: 1px solid var(--line); border-radius: 4px; text-align: center; color: var(--text-3); font-size: 11px; font-weight: 700; }
+.who .name { max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.who .ovr { color: var(--text-3); font-size: 12px; font-weight: 600; }
+.gen-table .chem { white-space: nowrap; }
+.gen-table .chem b { margin-left: 4px; }
+.gen-table .chem small { color: var(--text-3); }
+.gen-table .pts b { font-weight: 700; }
+.gen-table .pts.some b { color: var(--neon); }
+.gen-table .pts small { margin-left: 4px; color: var(--text-3); font-size: 11px; }
+.gen-table .pts.none { color: var(--text-3); }
+.gen-table .reason { color: var(--text-2); }
+.gen-table .reason.icon { color: #ffd166; }
+.gen-table .reason.hero { color: #c9a7ff; }
+.gen-table .reason.out-of-position { color: var(--loss); }
+
+.gen-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.gen-count-group h3 { margin: 0 0 8px; color: var(--text-3); font-size: 12px; font-weight: 600; }
+.gen-count-group ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.gen-count-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 26px; padding: 0 8px 0 6px; border: 1px solid var(--line);
+  border-radius: 999px; background: rgba(19, 15, 10, 0.8); font-size: 12px; color: var(--text-2);
+}
+.gen-count-chip img { flex: none; width: 16px; height: 16px; object-fit: contain; }
+.gen-count-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gen-count-chip b { color: var(--neon); font-variant-numeric: tabular-nums; }
+
+/* Narrow windows: summary goes below the pitch as a row */
+@media (max-width: 1260px) {
+  .gen-stage { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .gen-stage .gen-pitch { width: min(100%, var(--pitch-fit)); }
+  .gen-side { width: 100%; }
+  .gen-summary { width: 100%; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .gen-legend { grid-column: 1 / -1; }
+}
+@media (max-width: 1280px) { .gen-option-win { font-size: 20px; } }
+@media (max-width: 1180px) { .gen-counts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .gen-result, .gen-option { transition: none; } }

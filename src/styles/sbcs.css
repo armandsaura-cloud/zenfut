@@ -1,0 +1,224 @@
+/* ---- SBC page: searchable list + detail (reuses gen-* pieces for options, pitch and chemistry) ---- */
+.sbc-page { --ok: #62e083; --fail: #ffa23c; }
+.sbc-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+
+/* List */
+.sbc-list {
+  position: sticky; top: 12px; display: flex; flex-direction: column; min-height: 0;
+  max-height: calc(100vh - var(--titlebar-h) - 90px);
+}
+.sbc-search { display: flex; align-items: center; gap: 10px; padding: 12px; border-bottom: 1px solid var(--line); }
+.sbc-search input {
+  flex: 1; min-width: 0; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(12, 9, 7, 0.85); color: var(--text); font: inherit; font-size: 13px; user-select: text;
+  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.sbc-search input:focus { outline: none; border-color: var(--line-strong); }
+.sbc-search input:focus-visible { box-shadow: var(--glow-strong); }
+.sbc-title:focus { outline: none; }
+.sbc-title:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+.sbc-count { flex: none; color: var(--text-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* scroll-padding: a row reached with the keyboard never ends up under the sticky group header (~46px). */
+.sbc-sections { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 8px 12px; scroll-padding-top: 48px; }
+.sbc-empty { margin: 16px 8px; color: var(--text-3); font-size: 13px; }
+.sbc-section + .sbc-section { margin-top: 2px; }
+/* Group header: arrow + badge + name + count; the whole row unfolds the group. */
+.sbc-section-head {
+  position: sticky; top: -6px; z-index: 1; margin: 0; padding: 2px 0;
+  background: linear-gradient(180deg, rgba(23, 19, 13, 0.98) 80%, rgba(23, 19, 13, 0));
+}
+.sbc-fold {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 6px; border: 1px solid transparent;
+  border-radius: var(--radius-sm); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.sbc-fold:hover { background: rgba(227,176,75, 0.07); }
+.sbc-fold:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+.sbc-fold img { flex: none; object-fit: contain; }
+.sbc-chevron {
+  flex: none; width: 12px; height: 12px; fill: none; stroke: var(--text-3); stroke-width: 1.8; stroke-linecap: round;
+  stroke-linejoin: round; transition: transform 0.2s var(--ease), stroke 0.16s var(--ease);
+}
+.sbc-fold:hover .sbc-chevron { stroke: var(--text); }
+.sbc-section.open .sbc-chevron { transform: rotate(90deg); stroke: var(--neon); }
+/* Long group names wrap to a second line instead of being cut. */
+.sbc-section-title {
+  display: -webkit-box; flex: 1; min-width: 0; overflow: hidden; color: var(--text-2); font-size: 12px; font-weight: 700;
+  letter-spacing: 0.04em; line-height: 1.25; text-transform: uppercase; overflow-wrap: anywhere;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.sbc-section.open .sbc-section-title { color: var(--text); }
+.sbc-section.has-selected .sbc-section-title { color: var(--neon); }
+.sbc-section-n {
+  flex: none; min-width: 22px; padding: 0 6px; border-radius: 999px; background: rgba(227,176,75, 0.08); color: var(--text-2);
+  font-size: 11px; font-variant-numeric: tabular-nums; line-height: 18px; text-align: center;
+}
+.sbc-section.has-selected .sbc-section-n { background: var(--neon-soft); color: var(--neon); }
+/* SBCs of a group: smaller and indented under the arrow, hung on a guide line. */
+.sbc-section ul { display: grid; gap: 1px; margin: 2px 0 8px 11px; padding: 0 0 0 9px; border-left: 1px solid var(--line); list-style: none; }
+.sbc-section ul[hidden] { display: none; }
+.sbc-section.open ul { animation: sbc-unfold 0.22s var(--ease); }
+@keyframes sbc-unfold { from { opacity: 0; transform: translateY(-4px); } }
+.sbc-row {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 7px; border: 1px solid transparent; border-radius: var(--radius-sm);
+  background: transparent; text-align: left; cursor: pointer; transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.sbc-row:hover { background: rgba(227,176,75, 0.07); }
+.sbc-row.on { border-color: var(--line-strong); background: var(--neon-soft); box-shadow: inset 2px 0 0 var(--neon); }
+.sbc-row img { flex: none; object-fit: contain; }
+.sbc-row-text { display: grid; flex: 1; min-width: 0; }
+.sbc-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
+.sbc-row.on .sbc-row-name { color: var(--neon); }
+.sbc-row-sub { color: var(--text-3); font-size: 11px; }
+.sbc-pill { flex: none; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-2); font-size: 11px; font-weight: 700; line-height: 18px; }
+
+/* Detail */
+.sbc-detail { display: grid; gap: 12px; min-width: 0; }
+.sbc-hero { position: relative; display: flex; align-items: center; gap: 16px; padding: 10px 18px; overflow: hidden; }
+.sbc-hero::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(420px 160px at 0% 50%, rgba(227,176,75, 0.12), transparent 70%);
+}
+.sbc-hero > img { flex: none; object-fit: contain; filter: drop-shadow(0 0 12px rgba(227,176,75, 0.35)); }
+.sbc-hero-text { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; }
+.sbc-crumb { margin: 0; color: var(--neon); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.sbc-title { margin: 1px 0 2px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+.sbc-desc {
+  display: -webkit-box; margin: 0; max-width: 760px; overflow: hidden; color: var(--text-2); font-size: 12.5px; line-height: 1.4;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+/* The chips sit at the right of the header (they wrap under the text on narrow windows). */
+.sbc-tags { position: relative; z-index: 1; display: flex; flex: 0 1 34%; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sbc-tags li { padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 9, 7, 0.6); color: var(--text-2); font-size: 12px; }
+
+.sbc-body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.sbc-main { min-width: 0; }
+.sbc-aside { display: grid; gap: 14px; min-width: 0; }
+.sbc-card { padding: 14px 16px 16px; }
+.sbc-muted { margin: -6px 0 10px; color: var(--text-3); font-size: 12px; }
+.sbc-free { margin: 0; color: var(--text-2); font-size: 13px; }
+
+.sbc-options { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.sbc-options .gen-option-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* "How this option was calculated": folded away by default; it was a 3-4 line paragraph above the tabs. */
+.sbc-order { color: var(--text-3); font-size: 12px; }
+.sbc-order summary { width: fit-content; cursor: pointer; color: var(--text-2); }
+.sbc-order summary:hover { color: var(--text); }
+.sbc-order summary:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 3px; }
+.sbc-order p { margin: 6px 0 0; line-height: 1.45; }
+.sbc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.sbc-stats .gen-stat { min-width: 0; }
+.sbc-stats dd { margin: 0; font-size: 24px; }
+/* One shrinkable column: otherwise the pitch's own minimum size widens the whole solution past a phone screen. */
+.sbc-solution { grid-template-columns: minmax(0, 1fr); }
+.sbc-pitch { display: grid; justify-items: center; gap: 8px; }
+.sbc-pitch .gen-pitch { width: min(100%, calc((100vh - 250px) * 0.78)); }
+.sbc-legend { text-align: center; }
+.sbc-solving { min-height: 420px; }
+.sbc-progress { width: min(320px, 80%); height: 4px; border-radius: 4px; overflow: hidden; background: rgba(227,176,75, 0.14); }
+.sbc-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--neon-2), var(--neon)); box-shadow: 0 0 10px rgba(227,176,75, 0.6); transition: width 0.25s linear; }
+.sbc-unmet { margin: 8px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; }
+.gen-chips.sbc-oop { border-color: rgba(255, 92, 122, 0.6); color: #ff5c7a; }
+.sbc-card-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 0; padding: 22px 16px; list-style: none; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+
+/* Requirements */
+.sbc-reqs { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.sbc-req {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 6px 6px; border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+.sbc-req:nth-child(odd) { background: rgba(227,176,75, 0.04); }
+.sbc-req img { object-fit: contain; }
+.sbc-req-dot { justify-self: center; width: 6px; height: 6px; transform: rotate(45deg); background: var(--neon); box-shadow: 0 0 6px rgba(227,176,75, 0.7); }
+.sbc-req-label { color: var(--text); }
+.sbc-req-target { color: var(--text-2); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.sbc-req-value { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; justify-content: flex-end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sbc-req.ok .sbc-req-value { color: var(--ok); }
+.sbc-req.fail .sbc-req-value { color: var(--fail); }
+.sbc-req-value i { font-style: normal; }
+
+/* Rewards */
+.sbc-rewards { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sbc-reward { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; }
+.sbc-reward-art { display: grid; place-items: center; width: 64px; min-height: 56px; }
+.sbc-reward-art img { max-width: 64px; max-height: 72px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5)); }
+.sbc-reward-art img.sbc-reward-bg { max-height: 78px; }
+.sbc-reward-text { display: grid; gap: 2px; min-width: 0; }
+.sbc-reward-text b { font-size: 13px; }
+.sbc-reward-text em { color: var(--neon); font-style: normal; }
+.sbc-reward-text span { color: var(--text-3); font-size: 12px; line-height: 1.35; }
+
+@media (max-width: 1500px) {
+  .sbc-layout { grid-template-columns: 270px minmax(0, 1fr); }
+  .sbc-stats .gen-stat { padding: 8px 10px; }
+  .sbc-stats dd { font-size: 20px; }
+  .sbc-stats .gen-stat-label { font-size: 11px; }
+}
+@media (max-width: 1260px) {
+  .sbc-body { grid-template-columns: minmax(0, 1fr); }
+  .sbc-aside { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+@media (max-width: 1260px) {
+  .sbc-hero { flex-wrap: wrap; }
+  .sbc-tags { flex: 1 1 100%; justify-content: flex-start; }
+}
+@media (max-width: 1100px) { .sbc-layout { grid-template-columns: 240px minmax(0, 1fr); } }
+
+/* Wide windows: the pitch gets its own column, sized from the window height (aspect 0.78) so it is never cut at the bottom;
+   options, stats, requirements, rewards and the chemistry table fill the column beside it, with no empty gaps.
+   The 222px is what sits above/below the pitch: page padding + title + hero + legend. */
+@media (min-width: 1261px) {
+  .sbc-page { --sbc-pitch-w: clamp(320px, calc((100vh - var(--titlebar-h) - 222px) * 0.78), 580px); }
+  .sbc-page .gen-head { margin-bottom: 10px; }
+  .sbc-body.has-pitch { grid-template-columns: var(--sbc-pitch-w) minmax(0, 1fr); grid-template-rows: repeat(6, auto) 1fr; gap: 10px 14px; }
+  .sbc-body.has-pitch .sbc-main, .sbc-body.has-pitch .sbc-solution { display: contents; }
+  .sbc-body.has-pitch .sbc-pitch { grid-column: 1; grid-row: 1 / -1; align-self: start; }
+  .sbc-body.has-pitch .sbc-pitch .gen-pitch { width: 100%; }
+  .sbc-body.has-pitch .sbc-solution > :not(.sbc-pitch), .sbc-body.has-pitch .sbc-aside { grid-column: 2; min-width: 0; }
+  .sbc-body.has-pitch .sbc-aside { order: 1; gap: 10px; }
+  .sbc-body.has-pitch .sbc-solution > :last-child:not(.sbc-pitch) { order: 2; }
+  .sbc-body.has-pitch .sbc-options { grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+  .sbc-body.has-pitch .sbc-stats { gap: 8px; }
+  .sbc-body.has-pitch .sbc-stats .gen-stat { padding: 6px 8px; }
+  .sbc-body.has-pitch .sbc-stats dd { font-size: 20px; }
+  .sbc-body.has-pitch .sbc-stats .gen-stat-label { font-size: 11px; line-height: 1.2; }
+  .sbc-body.has-pitch .sbc-card { padding: 10px 14px 12px; }
+  .sbc-body.has-pitch .sbc-req { padding: 4px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sbc-row, .sbc-fold, .sbc-chevron, .sbc-search input, .sbc-progress span { transition: none; }
+  .sbc-section.open ul { animation: none; }
+}
+/* The points chip holds the gold numeral: no pill, just the numeral. */
+.sbc-tags li.sbc-tag-pts { padding: 0 6px 0 2px; border: 0; background: none; }
+
+/* ---- Apartados (Jugadores, Ligas, Mejoras, Sueltos) and boxed groups (1.23.0) ---- */
+.sbc-apartado + .sbc-apartado { margin-top: 10px; }
+.sbc-apartado-head { margin: 0; }
+.sbc-apartado-fold {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 6px 6px 4px; border: 0; border-bottom: 1px solid var(--line-strong);
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background 0.16s var(--ease);
+}
+.sbc-apartado-fold:hover:not(:disabled) { background: rgba(227,176,75, 0.06); }
+.sbc-apartado-fold:disabled { cursor: default; }
+.sbc-apartado-fold:focus-visible { outline: 2px solid var(--neon); outline-offset: -2px; }
+.sbc-apartado.open > .sbc-apartado-head .sbc-chevron { transform: rotate(90deg); stroke: var(--neon); }
+.sbc-apartado-title { flex: 1; min-width: 0; color: var(--neon); font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.sbc-apartado-n { flex: none; color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.sbc-apartado-body { display: grid; gap: 8px; padding-top: 8px; }
+.sbc-apartado-body[hidden] { display: none; }
+.sbc-apartado.open > .sbc-apartado-body { animation: sbc-unfold 0.22s var(--ease); }
+.sbc-loose { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+
+/* Each group is a separated box with a border in its own colour (like the Objetivos boxes). */
+.sbc-apartado-body > .sbc-section { margin: 0; }
+.sbc-section {
+  border: 1px solid color-mix(in srgb, var(--grp-c, var(--neon)) 38%, var(--line)); border-radius: var(--radius-sm);
+  background: rgba(12, 9, 7, 0.35); transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
+}
+.sbc-section.open { border-color: color-mix(in srgb, var(--grp-c, var(--neon)) 60%, var(--line)); background: rgba(12, 9, 7, 0.5); }
+.sbc-section.has-selected { border-color: var(--grp-c, var(--neon)); }
+.sbc-section .sbc-section-head { position: static; padding: 0; background: none; }
+.sbc-section .sbc-fold { padding: 7px 8px; }
+.sbc-section ul { margin: 0 8px 8px 14px; }
+@media (prefers-reduced-motion: reduce) { .sbc-apartado.open > .sbc-apartado-body { animation: none; } }

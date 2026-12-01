@@ -1,0 +1,3745 @@
+{
+  "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/evosElite/27_4",
+  "fields": {
+    "evos": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "Yan Diomande"
+                },
+                "standardUpgrades": {
+                  "arrayValue": {}
+                },
+                "fullChem": {
+                  "booleanValue": false
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "88_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "pp_new_87_91"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "rainbow"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "40000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "players": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "75"
+                            },
+                            "PHY": {
+                              "integerValue": "70"
+                            },
+                            "itemId": {
+                              "integerValue": "237238"
+                            },
+                            "control": {
+                              "integerValue": "79"
+                            },
+                            "clubId": {
+                              "integerValue": "243"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "rare_gold"
+                            },
+                            "DEF": {
+                              "integerValue": "47"
+                            },
+                            "inTokens": {
+                              "booleanValue": true
+                            },
+                            "PAC": {
+                              "integerValue": "93"
+                            },
+                            "url": {
+                              "booleanValue": false
+                            },
+                            "altPositions": {
+                              "stringValue": "RM,LM,LW"
+                            },
+                            "id": {
+                              "stringValue": "id78012"
+                            },
+                            "DRI": {
+                              "integerValue": "87"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "78012"
+                            },
+                            "packable": {
+                              "integerValue": "0"
+                            },
+                            "position": {
+                              "stringValue": "RW"
+                            },
+                            "inPicks": {
+                              "booleanValue": true
+                            },
+                            "leagueId": {
+                              "integerValue": "53"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "83"
+                            },
+                            "SHO": {
+                              "integerValue": "77"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Diomande"
+                            },
+                            "tradable": {
+                              "booleanValue": true
+                            },
+                            "nationId": {
+                              "integerValue": "108"
+                            },
+                            "rating": {
+                              "integerValue": "84"
+                            },
+                            "defense": {
+                              "integerValue": "49"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "78"
+                            },
+                            "PHY": {
+                              "integerValue": "74"
+                            },
+                            "itemId": {
+                              "integerValue": "380661"
+                            },
+                            "control": {
+                              "integerValue": "84"
+                            },
+                            "clubId": {
+                              "integerValue": "100888"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "49"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "94"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "LM"
+                            },
+                            "id": {
+                              "stringValue": "id001"
+                            },
+                            "DRI": {
+                              "integerValue": "89"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "78012"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "LW"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "54"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "85"
+                            },
+                            "SHO": {
+                              "integerValue": "82"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Diomande"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "108"
+                            },
+                            "rating": {
+                              "integerValue": "85"
+                            },
+                            "defense": {
+                              "integerValue": "51"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "82"
+                            },
+                            "PHY": {
+                              "integerValue": "78"
+                            },
+                            "itemId": {
+                              "integerValue": "459689"
+                            },
+                            "control": {
+                              "integerValue": "89"
+                            },
+                            "clubId": {
+                              "integerValue": "112172"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "54"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "97"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "LW"
+                            },
+                            "id": {
+                              "stringValue": "id002"
+                            },
+                            "DRI": {
+                              "integerValue": "92"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "78012"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "RW"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "19"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "90"
+                            },
+                            "SHO": {
+                              "integerValue": "86"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Diomande"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "108"
+                            },
+                            "rating": {
+                              "integerValue": "89"
+                            },
+                            "defense": {
+                              "integerValue": "54"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "85"
+                            },
+                            "PHY": {
+                              "integerValue": "81"
+                            },
+                            "itemId": {
+                              "integerValue": "383029"
+                            },
+                            "control": {
+                              "integerValue": "91"
+                            },
+                            "clubId": {
+                              "integerValue": "243"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo_elite"
+                            },
+                            "DEF": {
+                              "integerValue": "55"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "98"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "RM"
+                            },
+                            "id": {
+                              "stringValue": "id003"
+                            },
+                            "DRI": {
+                              "integerValue": "92"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "78012"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "RW"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "53"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "92"
+                            },
+                            "SHO": {
+                              "integerValue": "90"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Diomande"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "108"
+                            },
+                            "rating": {
+                              "integerValue": "91"
+                            },
+                            "defense": {
+                              "integerValue": "56"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "standardRequirements": {
+                  "arrayValue": {}
+                },
+                "id": {
+                  "integerValue": "1"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "108"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "243"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "6"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "112172"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "7"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Diomande,78012"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftGoal"
+                            },
+                            "points": {
+                              "integerValue": "5"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "RW"
+                                  },
+                                  "type": {
+                                    "stringValue": "position"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftAssist"
+                            },
+                            "points": {
+                              "integerValue": "4"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "19"
+                                  },
+                                  "type": {
+                                    "stringValue": "league"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "112172"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "100888"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "30"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Diomande,78012"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "RW"
+                                  },
+                                  "type": {
+                                    "stringValue": "position"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "243"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "112172"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "108"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "points": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "integerValue": "50"
+                      },
+                      {
+                        "integerValue": "100"
+                      },
+                      {
+                        "integerValue": "200"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "Emre Can"
+                },
+                "standardUpgrades": {
+                  "arrayValue": {}
+                },
+                "fullChem": {
+                  "booleanValue": false
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_88"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "rainbow"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "op_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "40000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "players": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "71"
+                            },
+                            "PHY": {
+                              "integerValue": "82"
+                            },
+                            "itemId": {
+                              "integerValue": "204875"
+                            },
+                            "control": {
+                              "integerValue": "71"
+                            },
+                            "clubId": {
+                              "integerValue": "22"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "rare_gold"
+                            },
+                            "DEF": {
+                              "integerValue": "81"
+                            },
+                            "inTokens": {
+                              "booleanValue": true
+                            },
+                            "PAC": {
+                              "integerValue": "70"
+                            },
+                            "url": {
+                              "booleanValue": false
+                            },
+                            "altPositions": {
+                              "stringValue": "CDM"
+                            },
+                            "id": {
+                              "stringValue": "id208333"
+                            },
+                            "DRI": {
+                              "integerValue": "72"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "208333"
+                            },
+                            "packable": {
+                              "integerValue": "0"
+                            },
+                            "position": {
+                              "stringValue": "CB"
+                            },
+                            "inPicks": {
+                              "booleanValue": true
+                            },
+                            "leagueId": {
+                              "integerValue": "19"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "73"
+                            },
+                            "SHO": {
+                              "integerValue": "76"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Can"
+                            },
+                            "tradable": {
+                              "booleanValue": true
+                            },
+                            "nationId": {
+                              "integerValue": "21"
+                            },
+                            "rating": {
+                              "integerValue": "81"
+                            },
+                            "defense": {
+                              "integerValue": "81"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "88"
+                            },
+                            "PHY": {
+                              "integerValue": "84"
+                            },
+                            "itemId": {
+                              "integerValue": "340430"
+                            },
+                            "control": {
+                              "integerValue": "86"
+                            },
+                            "clubId": {
+                              "integerValue": "9"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "83"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "75"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CM,CB"
+                            },
+                            "id": {
+                              "stringValue": "id004"
+                            },
+                            "DRI": {
+                              "integerValue": "86"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "208333"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CDM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "76"
+                            },
+                            "SHO": {
+                              "integerValue": "77"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Can"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "21"
+                            },
+                            "rating": {
+                              "integerValue": "85"
+                            },
+                            "defense": {
+                              "integerValue": "85"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "91"
+                            },
+                            "PHY": {
+                              "integerValue": "88"
+                            },
+                            "itemId": {
+                              "integerValue": "424816"
+                            },
+                            "control": {
+                              "integerValue": "89"
+                            },
+                            "clubId": {
+                              "integerValue": "45"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "92"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "78"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CM"
+                            },
+                            "id": {
+                              "stringValue": "id005"
+                            },
+                            "DRI": {
+                              "integerValue": "87"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "208333"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CDM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "31"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "80"
+                            },
+                            "SHO": {
+                              "integerValue": "82"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Can"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "21"
+                            },
+                            "rating": {
+                              "integerValue": "89"
+                            },
+                            "defense": {
+                              "integerValue": "90"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "92"
+                            },
+                            "PHY": {
+                              "integerValue": "91"
+                            },
+                            "itemId": {
+                              "integerValue": "461786"
+                            },
+                            "control": {
+                              "integerValue": "90"
+                            },
+                            "clubId": {
+                              "integerValue": "22"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo_elite"
+                            },
+                            "DEF": {
+                              "integerValue": "95"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "81"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CB"
+                            },
+                            "id": {
+                              "stringValue": "id006"
+                            },
+                            "DRI": {
+                              "integerValue": "88"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "208333"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CDM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "19"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "82"
+                            },
+                            "SHO": {
+                              "integerValue": "84"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Can"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "21"
+                            },
+                            "rating": {
+                              "integerValue": "92"
+                            },
+                            "defense": {
+                              "integerValue": "92"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "standardRequirements": {
+                  "arrayValue": {}
+                },
+                "id": {
+                  "integerValue": "2"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "9"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "45"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "22"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "7"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Can,208333"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftGoal"
+                            },
+                            "points": {
+                              "integerValue": "10"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "9"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftAssist"
+                            },
+                            "points": {
+                              "integerValue": "5"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "31"
+                                  },
+                                  "type": {
+                                    "stringValue": "league"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftTackle"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "21"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftCleanSheet"
+                            },
+                            "points": {
+                              "integerValue": "10"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "45"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "9"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "45"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "30"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Can,208333"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "CB"
+                                  },
+                                  "type": {
+                                    "stringValue": "position"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "9"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "22"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "21"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "points": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "integerValue": "50"
+                      },
+                      {
+                        "integerValue": "100"
+                      },
+                      {
+                        "integerValue": "250"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "Morgan Rogers"
+                },
+                "standardUpgrades": {
+                  "arrayValue": {}
+                },
+                "fullChem": {
+                  "booleanValue": false
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "rewardQuery": {
+                              "mapValue": {
+                                "fields": {
+                                  "numAvailable": {
+                                    "integerValue": "0"
+                                  },
+                                  "orderPriority": {
+                                    "integerValue": "0"
+                                  },
+                                  "expireTime": {
+                                    "integerValue": "-1"
+                                  },
+                                  "position": {
+                                    "stringValue": ""
+                                  },
+                                  "startTime": {
+                                    "integerValue": "0"
+                                  },
+                                  "leagueId": {
+                                    "integerValue": "-1"
+                                  },
+                                  "clubId": {
+                                    "integerValue": "-1"
+                                  },
+                                  "minRating": {
+                                    "integerValue": "87"
+                                  },
+                                  "name": {
+                                    "stringValue": ""
+                                  },
+                                  "ids": {
+                                    "arrayValue": {}
+                                  },
+                                  "color": {
+                                    "stringValue": "special"
+                                  },
+                                  "packableOnly": {
+                                    "booleanValue": false
+                                  },
+                                  "newProbability": {
+                                    "integerValue": "100"
+                                  },
+                                  "nationId": {
+                                    "integerValue": "-1"
+                                  },
+                                  "cover": {
+                                    "stringValue": ""
+                                  },
+                                  "price": {
+                                    "integerValue": "50000"
+                                  },
+                                  "maxRating": {
+                                    "integerValue": "90"
+                                  },
+                                  "description": {
+                                    "stringValue": ""
+                                  }
+                                }
+                              }
+                            },
+                            "type": {
+                              "stringValue": "rewardQuery"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "87_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "pp_new_85_88"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "40000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "players": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "82"
+                            },
+                            "PHY": {
+                              "integerValue": "78"
+                            },
+                            "itemId": {
+                              "integerValue": "177023"
+                            },
+                            "control": {
+                              "integerValue": "82"
+                            },
+                            "clubId": {
+                              "integerValue": "5"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "rare_gold"
+                            },
+                            "DEF": {
+                              "integerValue": "67"
+                            },
+                            "inTokens": {
+                              "booleanValue": true
+                            },
+                            "PAC": {
+                              "integerValue": "76"
+                            },
+                            "url": {
+                              "booleanValue": false
+                            },
+                            "altPositions": {
+                              "stringValue": "CM,LM,LW"
+                            },
+                            "id": {
+                              "stringValue": "id260247"
+                            },
+                            "DRI": {
+                              "integerValue": "84"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "260247"
+                            },
+                            "packable": {
+                              "integerValue": "0"
+                            },
+                            "position": {
+                              "stringValue": "CAM"
+                            },
+                            "inPicks": {
+                              "booleanValue": true
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "82"
+                            },
+                            "SHO": {
+                              "integerValue": "82"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Rogers"
+                            },
+                            "tradable": {
+                              "booleanValue": true
+                            },
+                            "nationId": {
+                              "integerValue": "14"
+                            },
+                            "rating": {
+                              "integerValue": "84"
+                            },
+                            "defense": {
+                              "integerValue": "66"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "84"
+                            },
+                            "PHY": {
+                              "integerValue": "81"
+                            },
+                            "itemId": {
+                              "integerValue": "222750"
+                            },
+                            "control": {
+                              "integerValue": "86"
+                            },
+                            "clubId": {
+                              "integerValue": "12"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "67"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "80"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "LW"
+                            },
+                            "id": {
+                              "stringValue": "id007"
+                            },
+                            "DRI": {
+                              "integerValue": "87"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "260247"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CAM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "14"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "85"
+                            },
+                            "SHO": {
+                              "integerValue": "85"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Rogers"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "14"
+                            },
+                            "rating": {
+                              "integerValue": "86"
+                            },
+                            "defense": {
+                              "integerValue": "67"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "88"
+                            },
+                            "PHY": {
+                              "integerValue": "86"
+                            },
+                            "itemId": {
+                              "integerValue": "307581"
+                            },
+                            "control": {
+                              "integerValue": "90"
+                            },
+                            "clubId": {
+                              "integerValue": "2"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "70"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "87"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "LW,RW"
+                            },
+                            "id": {
+                              "stringValue": "id008"
+                            },
+                            "DRI": {
+                              "integerValue": "92"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "260247"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CAM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "90"
+                            },
+                            "SHO": {
+                              "integerValue": "93"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Rogers"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "14"
+                            },
+                            "rating": {
+                              "integerValue": "90"
+                            },
+                            "defense": {
+                              "integerValue": "71"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "91"
+                            },
+                            "PHY": {
+                              "integerValue": "89"
+                            },
+                            "itemId": {
+                              "integerValue": "362671"
+                            },
+                            "control": {
+                              "integerValue": "93"
+                            },
+                            "clubId": {
+                              "integerValue": "5"
+                            },
+                            "date": {
+                              "integerValue": "0"
+                            },
+                            "color": {
+                              "stringValue": "evo_elite"
+                            },
+                            "DEF": {
+                              "integerValue": "71"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "90"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "LM,LW"
+                            },
+                            "id": {
+                              "stringValue": "id009"
+                            },
+                            "DRI": {
+                              "integerValue": "95"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "260247"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CAM"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "93"
+                            },
+                            "SHO": {
+                              "integerValue": "96"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "Rogers"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "14"
+                            },
+                            "rating": {
+                              "integerValue": "93"
+                            },
+                            "defense": {
+                              "integerValue": "73"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "standardRequirements": {
+                  "arrayValue": {}
+                },
+                "id": {
+                  "integerValue": "3"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "13"
+                                  },
+                                  "type": {
+                                    "stringValue": "league"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "7"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Rogers,260247"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftGoal"
+                            },
+                            "points": {
+                              "integerValue": "10"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "CAM"
+                                  },
+                                  "type": {
+                                    "stringValue": "position"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftAssist"
+                            },
+                            "points": {
+                              "integerValue": "10"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "12"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "30"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Rogers,260247"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "2"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "12"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "5"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "Rogers,260247"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "points": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "integerValue": "50"
+                      },
+                      {
+                        "integerValue": "100"
+                      },
+                      {
+                        "integerValue": "200"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "name": {
+                  "stringValue": "David Luiz"
+                },
+                "standardUpgrades": {
+                  "arrayValue": {}
+                },
+                "fullChem": {
+                  "booleanValue": false
+                },
+                "rewards": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "token_88"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "1"
+                            },
+                            "type": {
+                              "stringValue": "rainbow"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "2"
+                            },
+                            "type": {
+                              "stringValue": "op_special"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "amount": {
+                              "integerValue": "40000"
+                            },
+                            "type": {
+                              "stringValue": "coins"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "players": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "78"
+                            },
+                            "PHY": {
+                              "integerValue": "83"
+                            },
+                            "itemId": {
+                              "integerValue": "412096"
+                            },
+                            "control": {
+                              "integerValue": "76"
+                            },
+                            "clubId": {
+                              "integerValue": "132794"
+                            },
+                            "date": {
+                              "integerValue": "7"
+                            },
+                            "color": {
+                              "stringValue": "hall_of_fut"
+                            },
+                            "DEF": {
+                              "integerValue": "84"
+                            },
+                            "inTokens": {
+                              "booleanValue": true
+                            },
+                            "PAC": {
+                              "integerValue": "79"
+                            },
+                            "url": {
+                              "booleanValue": false
+                            },
+                            "altPositions": {
+                              "stringValue": "CDM"
+                            },
+                            "id": {
+                              "stringValue": "id179944"
+                            },
+                            "DRI": {
+                              "integerValue": "75"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "179944"
+                            },
+                            "packable": {
+                              "integerValue": "0"
+                            },
+                            "position": {
+                              "stringValue": "CB"
+                            },
+                            "inPicks": {
+                              "booleanValue": true
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "73"
+                            },
+                            "SHO": {
+                              "integerValue": "69"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "David Luiz"
+                            },
+                            "tradable": {
+                              "booleanValue": true
+                            },
+                            "nationId": {
+                              "integerValue": "54"
+                            },
+                            "rating": {
+                              "integerValue": "85"
+                            },
+                            "defense": {
+                              "integerValue": "84"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "84"
+                            },
+                            "PHY": {
+                              "integerValue": "87"
+                            },
+                            "itemId": {
+                              "integerValue": "334571"
+                            },
+                            "control": {
+                              "integerValue": "80"
+                            },
+                            "clubId": {
+                              "integerValue": "1"
+                            },
+                            "date": {
+                              "integerValue": "36"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "89"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "81"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CDM"
+                            },
+                            "id": {
+                              "stringValue": "id012"
+                            },
+                            "DRI": {
+                              "integerValue": "81"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "179944"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CB"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "74"
+                            },
+                            "SHO": {
+                              "integerValue": "74"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "David Luiz"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "54"
+                            },
+                            "rating": {
+                              "integerValue": "87"
+                            },
+                            "defense": {
+                              "integerValue": "88"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "87"
+                            },
+                            "PHY": {
+                              "integerValue": "90"
+                            },
+                            "itemId": {
+                              "integerValue": "379625"
+                            },
+                            "control": {
+                              "integerValue": "83"
+                            },
+                            "clubId": {
+                              "integerValue": "73"
+                            },
+                            "date": {
+                              "integerValue": "36"
+                            },
+                            "color": {
+                              "stringValue": "evo"
+                            },
+                            "DEF": {
+                              "integerValue": "93"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "82"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CDM"
+                            },
+                            "id": {
+                              "stringValue": "id013"
+                            },
+                            "DRI": {
+                              "integerValue": "83"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "179944"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CB"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "16"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "75"
+                            },
+                            "SHO": {
+                              "integerValue": "76"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "David Luiz"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "54"
+                            },
+                            "rating": {
+                              "integerValue": "90"
+                            },
+                            "defense": {
+                              "integerValue": "91"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "PAS": {
+                              "integerValue": "91"
+                            },
+                            "PHY": {
+                              "integerValue": "94"
+                            },
+                            "itemId": {
+                              "integerValue": "412691"
+                            },
+                            "control": {
+                              "integerValue": "85"
+                            },
+                            "clubId": {
+                              "integerValue": "5"
+                            },
+                            "date": {
+                              "integerValue": "36"
+                            },
+                            "color": {
+                              "stringValue": "evo_elite"
+                            },
+                            "DEF": {
+                              "integerValue": "95"
+                            },
+                            "inTokens": {
+                              "booleanValue": false
+                            },
+                            "PAC": {
+                              "integerValue": "87"
+                            },
+                            "url": {
+                              "booleanValue": true
+                            },
+                            "altPositions": {
+                              "stringValue": "CDM"
+                            },
+                            "id": {
+                              "stringValue": "id014"
+                            },
+                            "DRI": {
+                              "integerValue": "85"
+                            },
+                            "man": {
+                              "booleanValue": true
+                            },
+                            "baseId": {
+                              "integerValue": "179944"
+                            },
+                            "packable": {
+                              "integerValue": "-5"
+                            },
+                            "position": {
+                              "stringValue": "CB"
+                            },
+                            "inPicks": {
+                              "booleanValue": false
+                            },
+                            "leagueId": {
+                              "integerValue": "13"
+                            },
+                            "normalFaceUrl": {
+                              "stringValue": ""
+                            },
+                            "attack": {
+                              "integerValue": "76"
+                            },
+                            "SHO": {
+                              "integerValue": "74"
+                            },
+                            "attributes": {
+                              "mapValue": {}
+                            },
+                            "name": {
+                              "stringValue": "David Luiz"
+                            },
+                            "tradable": {
+                              "booleanValue": false
+                            },
+                            "nationId": {
+                              "integerValue": "54"
+                            },
+                            "rating": {
+                              "integerValue": "93"
+                            },
+                            "defense": {
+                              "integerValue": "93"
+                            },
+                            "specialChem": {
+                              "stringValue": ""
+                            },
+                            "totwNumber": {
+                              "integerValue": "-1"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "standardRequirements": {
+                  "arrayValue": {}
+                },
+                "id": {
+                  "integerValue": "4"
+                },
+                "conditions": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "54"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "73"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "1"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draft"
+                            },
+                            "points": {
+                              "integerValue": "7"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "David Luiz,179944"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftGoal"
+                            },
+                            "points": {
+                              "integerValue": "4"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "73"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftAssist"
+                            },
+                            "points": {
+                              "integerValue": "3"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftTackle"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "54"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "draftCleanSheet"
+                            },
+                            "points": {
+                              "integerValue": "6"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "1"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "3"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "73"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "pack"
+                            },
+                            "points": {
+                              "integerValue": "30"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "David Luiz,179944"
+                                  },
+                                  "type": {
+                                    "stringValue": "player"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "54"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "fatalDuel"
+                            },
+                            "points": {
+                              "integerValue": "2"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "5"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "73"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "1"
+                                  },
+                                  "type": {
+                                    "stringValue": "club"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "category": {
+                              "stringValue": "sbc"
+                            },
+                            "points": {
+                              "integerValue": "1"
+                            },
+                            "condition": {
+                              "mapValue": {
+                                "fields": {
+                                  "minmax": {
+                                    "stringValue": "min"
+                                  },
+                                  "attribute": {
+                                    "stringValue": "54"
+                                  },
+                                  "type": {
+                                    "stringValue": "nation"
+                                  },
+                                  "value": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "points": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "integerValue": "100"
+                      },
+                      {
+                        "integerValue": "150"
+                      },
+                      {
+                        "integerValue": "250"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "createTime": "2026-10-22T17:30:46.590702Z",
+  "updateTime": "2026-10-22T17:30:46.590702Z"
+}

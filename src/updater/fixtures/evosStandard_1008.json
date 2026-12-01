@@ -1,0 +1,1486 @@
+{
+ "name": "projects/__FIRESTORE_PROJECT__/databases/(default)/documents/evosStandard/1008",
+ "fields": {
+  "evos": {
+   "arrayValue": {
+    "values": [
+     {
+      "mapValue": {
+       "fields": {
+        "name": {
+         "stringValue": "German Defender"
+        },
+        "standardUpgrades": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "1,1,1,1"
+           },
+           {
+            "stringValue": "1,2,1,1"
+           },
+           {
+            "stringValue": "2,2,3,2"
+           }
+          ]
+         }
+        },
+        "fullChem": {
+         "booleanValue": false
+        },
+        "rewards": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "87_special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "random"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "token_84"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "10000"
+              },
+              "type": {
+               "stringValue": "coins"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "players": {
+         "arrayValue": {}
+        },
+        "standardRequirements": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "nation,21"
+           },
+           {
+            "stringValue": "rating,70-82"
+           },
+           {
+            "stringValue": "position,defenders"
+           }
+          ]
+         }
+        },
+        "id": {
+         "integerValue": "1000"
+        },
+        "conditions": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "21"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "10"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "2"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "21"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftAssist"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "20"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "fatalDuel"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "21"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "points": {
+         "arrayValue": {
+          "values": [
+           {
+            "integerValue": "20"
+           },
+           {
+            "integerValue": "20"
+           },
+           {
+            "integerValue": "55"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "name": {
+         "stringValue": "Silver Maestro"
+        },
+        "standardUpgrades": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "1,1,1,1"
+           },
+           {
+            "stringValue": "2,2,2,2"
+           },
+           {
+            "stringValue": "3,3,3,3"
+           }
+          ]
+         }
+        },
+        "fullChem": {
+         "booleanValue": false
+        },
+        "rewards": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "random_special_1"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "pp_new_85_88"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "10000"
+              },
+              "type": {
+               "stringValue": "coins"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "players": {
+         "arrayValue": {}
+        },
+        "standardRequirements": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "color,rare_silver"
+           },
+           {
+            "stringValue": "PAS,75-99"
+           }
+          ]
+         }
+        },
+        "id": {
+         "integerValue": "1001"
+        },
+        "conditions": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftAssist"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "position"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftTackle"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "20"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "fatalDuel"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "rare_silver"
+                 },
+                 "type": {
+                  "stringValue": "color"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "points": {
+         "arrayValue": {
+          "values": [
+           {
+            "integerValue": "15"
+           },
+           {
+            "integerValue": "35"
+           },
+           {
+            "integerValue": "50"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "name": {
+         "stringValue": "Pacy Bronze"
+        },
+        "standardUpgrades": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "1,1,2,1"
+           },
+           {
+            "stringValue": "1,1,1,1"
+           },
+           {
+            "stringValue": "2,2,2,3"
+           }
+          ]
+         }
+        },
+        "fullChem": {
+         "booleanValue": true
+        },
+        "rewards": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "pp_new_special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "op_special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "2"
+              },
+              "type": {
+               "stringValue": "totw"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "10000"
+              },
+              "type": {
+               "stringValue": "coins"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "players": {
+         "arrayValue": {}
+        },
+        "standardRequirements": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "color,rare_bronze"
+           },
+           {
+            "stringValue": "PAC,85-99"
+           }
+          ]
+         }
+        },
+        "id": {
+         "integerValue": "1002"
+        },
+        "conditions": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "2"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "2"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftAssist"
+              },
+              "points": {
+               "integerValue": "3"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "20"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "fatalDuel"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "fatalDuel"
+              },
+              "points": {
+               "integerValue": "5"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "sbc"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "points": {
+         "arrayValue": {
+          "values": [
+           {
+            "integerValue": "20"
+           },
+           {
+            "integerValue": "20"
+           },
+           {
+            "integerValue": "65"
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "mapValue": {
+       "fields": {
+        "name": {
+         "stringValue": "Austrian Bundesliga Bronze"
+        },
+        "standardUpgrades": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "2,2,2,2"
+           },
+           {
+            "stringValue": "2,2,2,2"
+           },
+           {
+            "stringValue": "3,3,4,4"
+           }
+          ]
+         }
+        },
+        "fullChem": {
+         "booleanValue": false
+        },
+        "rewards": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "86_special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "special"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "1"
+              },
+              "type": {
+               "stringValue": "token_84"
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "amount": {
+               "integerValue": "10000"
+              },
+              "type": {
+               "stringValue": "coins"
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "players": {
+         "arrayValue": {}
+        },
+        "standardRequirements": {
+         "arrayValue": {
+          "values": [
+           {
+            "stringValue": "league,80"
+           },
+           {
+            "stringValue": "color,rare_bronze"
+           }
+          ]
+         }
+        },
+        "id": {
+         "integerValue": "1003"
+        },
+        "conditions": {
+         "arrayValue": {
+          "values": [
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draft"
+              },
+              "points": {
+               "integerValue": "10"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "5"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "league"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftGoal"
+              },
+              "points": {
+               "integerValue": "2"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "draftAssist"
+              },
+              "points": {
+               "integerValue": "5"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "club"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "pack"
+              },
+              "points": {
+               "integerValue": "20"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "player"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           {
+            "mapValue": {
+             "fields": {
+              "category": {
+               "stringValue": "fatalDuel"
+              },
+              "points": {
+               "integerValue": "1"
+              },
+              "condition": {
+               "mapValue": {
+                "fields": {
+                 "minmax": {
+                  "stringValue": "min"
+                 },
+                 "attribute": {
+                  "stringValue": "?"
+                 },
+                 "type": {
+                  "stringValue": "nation"
+                 },
+                 "value": {
+                  "integerValue": "1"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          ]
+         }
+        },
+        "points": {
+         "arrayValue": {
+          "values": [
+           {
+            "integerValue": "20"
+           },
+           {
+            "integerValue": "25"
+           },
+           {
+            "integerValue": "55"
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ },
+ "createTime": "2025-11-25T18:00:04.975420Z",
+ "updateTime": "2026-10-25T20:06:07.189154Z"
+}

@@ -1,0 +1,150 @@
+/* ---- Right column of the results: summary, and in Fatal My Club the duel-by-duel guide ---- */
+/* My Club: the duel-by-duel guide needs a wider column than the summary alone. */
+.gen-stage.myclub { --side-w: 420px; }
+.gen-side { display: grid; gap: 14px; align-content: start; min-width: 0; container-type: inline-size; }
+
+.guide {
+  display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 0 24px rgba(227,176,75, 0.08);
+}
+.guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.guide-head .gen-h2 { margin: 0; }
+.guide-tools { display: flex; gap: 6px; }
+.guide-tool {
+  height: 28px; padding: 0 10px; border: 1px solid var(--line); border-radius: 14px; background: transparent;
+  color: var(--text-2); font: inherit; font-size: 12px; cursor: pointer; transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.guide-tool:hover { color: var(--text); border-color: var(--line-strong); }
+.guide-tool.danger { border-color: rgba(255, 92, 122, 0.6); background: rgba(255, 92, 122, 0.1); color: var(--loss); }
+.guide-score { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; color: var(--text-3); font-size: 12px; }
+.guide-score-num b { color: var(--text); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.guide-score-num small { font-size: 12px; }
+
+.guide-step { display: grid; gap: 12px; border-radius: var(--radius-sm); outline: none; }
+/* Focus lands here when the step changes; the ring keeps its distance from the text. */
+.guide-step:focus-visible { outline: 2px solid rgba(227,176,75, 0.45); outline-offset: 5px; }
+.guide-block { display: grid; gap: 6px; }
+.guide-turn {
+  justify-self: start; padding: 3px 9px; border-radius: 10px; background: var(--neon-soft); color: var(--neon);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.guide-turn.rival { background: rgba(255, 143, 163, 0.12); color: var(--att); }
+.guide-q { margin: 0; color: var(--text-2); font-size: 13px; font-weight: 600; }
+.guide-help { margin: 0; color: var(--text-3); font-size: 12px; line-height: 1.5; }
+
+/* What to play: the instruction is the loudest thing in the guide */
+.guide-pick { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06); box-shadow: inset 3px 0 0 var(--neon); }
+.guide-pick-main { margin: 0; font-size: 17px; line-height: 1.35; }
+.guide-pick-main b { font-weight: 800; }
+.guide-val {
+  display: inline-grid; place-items: center; min-width: 32px; height: 24px; margin-left: 2px; padding: 0 7px; border-radius: 6px;
+  background: rgba(227,176,75, 0.14); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px;
+}
+.guide-val.att { color: var(--att); }
+.guide-val.ctl { color: var(--neon); }
+.guide-val.def { color: var(--def); }
+.guide-odds { margin: 0; color: var(--text-2); font-size: 12px; }
+.guide-calc { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06); color: var(--text-2); font-size: 13px; }
+
+/* "¿Has jugado otra carta?" */
+.guide-other summary { width: fit-content; color: var(--text-3); font-size: 12px; cursor: pointer; }
+.guide-other summary:hover { color: var(--text-2); }
+.guide-other-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.guide-select {
+  flex: 1 1 140px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(8, 6, 4, 0.7); color: var(--text); font: inherit; font-size: 12px;
+}
+.guide-select:focus-visible { outline: none; border-color: var(--line-strong); box-shadow: var(--glow); }
+.guide-note { margin: 0; color: #ffa23c; font-size: 12px; }
+
+.guide-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
+.guide-btn {
+  min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06);
+  color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.guide-btn:hover { border-color: var(--line-strong); background: rgba(227,176,75, 0.1); }
+.guide-btn.on { background: var(--neon-soft); box-shadow: inset 0 0 0 1px rgba(227,176,75, 0.55); }
+.guide-btn.att { color: var(--att); }
+.guide-btn.ctl { color: var(--neon); }
+.guide-btn.def { color: var(--def); }
+.guide-btn.win { color: var(--win); }
+.guide-btn.win:hover { border-color: rgba(98, 224, 131, 0.6); background: rgba(98, 224, 131, 0.08); }
+.guide-btn.draw { color: var(--draw); }
+.guide-btn.loss { color: var(--loss); }
+.guide-btn.loss:hover { border-color: rgba(255, 92, 122, 0.6); background: rgba(255, 92, 122, 0.08); }
+.guide-end { margin: 0; font-size: 22px; font-weight: 800; }
+.guide-end.win { color: var(--win); }
+.guide-end.draw { color: var(--draw); }
+.guide-end.loss { color: var(--loss); }
+
+/* Optional clue about the rival card */
+.guide-hint { display: grid; gap: 6px; }
+.guide-hint-label { color: var(--text-3); font-size: 12px; }
+.guide-hint-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-hint-row .gen-lock-search { flex: 1 1 130px; width: auto; min-width: 0; margin: 0; }
+.guide-chipbtn {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: transparent; color: var(--text-2); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.guide-chipbtn:hover { color: var(--text); border-color: var(--line-strong); }
+.guide-hint img { width: 18px; height: 18px; object-fit: contain; }
+.guide-hint small { color: var(--text-3); font-size: 11px; }
+.guide-hint-results { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.guide-hint-results button {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; font-size: 13px;
+  text-align: left; cursor: pointer;
+}
+.guide-hint-results button:hover { background: rgba(227,176,75, 0.08); }
+.guide-hint-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-hint-chip {
+  display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid var(--line-strong); border-radius: 18px;
+  background: var(--neon-soft); font-size: 13px; font-weight: 600;
+}
+.guide-hint-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-hint-chip .gen-x { margin-left: auto; width: 24px; height: 24px; }
+
+/* Country / league / club: three parallel fields (one column on narrow screens) */
+.guide-combos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+.guide-combo { position: relative; display: grid; gap: 4px; min-width: 0; }
+.guide-combo-field {
+  display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(8, 6, 4, 0.7);
+}
+.guide-combo-field:focus-within { border-color: var(--line-strong); box-shadow: var(--glow); }
+.guide-combo-input {
+  width: 100%; min-width: 0; height: 28px; padding: 0 6px; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13px;
+}
+.guide-combo-input:focus { outline: none; }
+.guide-combo-list {
+  position: absolute; z-index: 5; top: 100%; left: 0; right: 0; max-height: 240px; overflow-y: auto; margin-top: 4px; padding: 4px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg-2, #110d08);
+}
+.guide-combo-list button { grid-template-columns: 18px minmax(0, 1fr); }
+.guide-combo-list button.on { background: rgba(227,176,75, 0.14); }
+@media (max-width: 640px) {
+  .guide-combos { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* History of the duels played */
+.guide-log { display: grid; gap: 4px; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--line); list-style: none; font-size: 12px; }
+.guide-log li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: baseline; gap: 6px; color: var(--text-2); }
+.guide-log-n { color: var(--text-3); font-variant-numeric: tabular-nums; text-align: right; }
+.guide-log li > b { font-weight: 700; }
+.guide-log li.win > b { color: var(--win); }
+.guide-log li.draw > b { color: var(--draw); }
+.guide-log li.loss > b { color: var(--loss); }
+
+@media (prefers-reduced-motion: reduce) { .guide-tool, .guide-btn { transition: none; } }
+
+/* Rival input: exact card or narrowed down by slot + attribute */
+.guide-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.guide-slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-slots .guide-chipbtn { min-width: 42px; justify-content: center; padding: 0 8px; }
+.guide-chipbtn.on { color: var(--text); border-color: var(--line-strong); background: var(--neon-soft); }
+.guide-hint-results .guide-card-row { grid-template-columns: 22px minmax(0, 1fr) auto; }
+.guide-card-row img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.guide-cands { margin: 0; font-size: 12px; color: var(--text-2); }
+.guide-cands b { color: var(--text); }
+.guide-cover { margin: 0; font-size: 12px; color: var(--text-2); }

@@ -1,0 +1,43 @@
+# Dependencies and build output
+node_modules/
+dist/
+dist-web/
+web-build/
+release/
+.wrangler/
+
+# Local work files
+shots/
+design/
+.claude/
+docs/
+androguard.db
+*.log
+.env*
+__pycache__/
+
+# Real brand values (copy brand.example.json to brand.local.json)
+brand.local.json
+
+# Cloudflare config with the real project and KV id
+wrangler.toml
+
+# Local data-extraction and deploy tooling
+tools/apk/
+tools/build_data.py
+tools/fetch_faces.py
+tools/fetch_firestore.py
+tools/mirror_sbc_badges.py
+tools/schedule_web_deploy.ps1
+tools/deploy_web_task.cmd
+
+# Secrets, backups and generated files that must never be committed
+.dev.vars
+*.bak
+*.pfx
+*.p12
+*.pem
+*.key
+coverage/
+*.tsbuildinfo
+user-data*.json

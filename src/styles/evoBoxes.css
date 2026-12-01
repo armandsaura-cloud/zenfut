@@ -1,0 +1,76 @@
+/* ---- Big boxes of the Evoluciones and Cartas LTM pages: 4 per row on a wide main area (container queries). ----
+   New class names only: .evo-tile / .evo-grid are shared with the generator tiles and stay untouched. */
+.evo-panel, .ltm-page { container-type: inline-size; container-name: boxes; }
+
+.evo-bgrid, .ltm-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; align-items: stretch;
+}
+.evo-bgrid > li { display: flex; min-width: 0; }
+@container boxes (min-width: 560px) { .evo-bgrid, .ltm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container boxes (min-width: 780px) { .evo-bgrid, .ltm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container boxes (min-width: 1000px) { .evo-bgrid, .ltm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Evolution box */
+.evo-tile.evo-box {
+  display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 18px 16px 16px; text-align: left; cursor: pointer;
+  background: linear-gradient(180deg, rgba(34, 27, 18, 0.95), var(--surface) 38%);
+}
+.evo-box::before { height: 4px; }
+.evo-box:hover, .evo-box:focus-within { transform: translateY(-3px); border-color: var(--line-strong); background: linear-gradient(180deg, rgba(48, 38, 22, 0.97), rgba(26, 21, 14, 0.98) 45%); }
+.evo-box:has(.evo-box-hit:focus-visible) { outline: 2px solid var(--neon); outline-offset: 2px; }
+.evo-box-hit { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.evo-box-hit:focus-visible { outline: none; }
+.evo-box .evo-tile-head { align-items: flex-start; }
+.evo-box .evo-tile-name { margin: 0; font-size: 16px; line-height: 1.25; }
+.evo-box .evo-tile-pts { font-size: 13px; padding: 3px 10px; }
+
+.evo-box-stage { display: grid; justify-items: center; padding: 6px 0 2px; }
+.evo-box-stage.empty { min-height: 150px; align-content: center; }
+.evo-box-none { margin: 0; color: var(--text-3); font-size: 13px; text-align: center; }
+.evo-box-change { display: grid; justify-items: center; gap: 1px; margin: 0; text-align: center; }
+.evo-box-from { max-width: 100%; color: var(--text-3); font-size: 12px; overflow-wrap: anywhere; }
+.evo-box-change b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+/* Both ratings upright: titleStyle.css slants <b> (specificity 0,2,1 and loaded last), so this out-ranks it. */
+:root .evo-box .evo-box-change b, :root .evo-box .evo-box-change em { font-style: normal; }
+.evo-box-change i { color: var(--text-3); font-style: normal; }
+.evo-box-change em { color: var(--up, #62e083); font-style: normal; }
+.evo-box.elite .evo-box-change em { color: var(--elite); }
+.evo-box-count { margin: -4px 0 0; color: var(--neon); font-size: 12px; font-weight: 700; text-align: center; }
+
+.evo-box-sec { display: grid; gap: 6px; }
+.evo-box-h { margin: 0; color: var(--text-3); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.evo-box-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.evo-box-chips li {
+  padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 9, 7, 0.55); color: var(--text-3);
+  font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere;
+}
+.evo-box-chips b { color: var(--text); font-weight: 600; }
+.evo-box-levels { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.evo-box-levels li {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px;
+  border-radius: var(--radius-sm); background: rgba(227, 176, 75, 0.05); font-size: 12px;
+}
+.evo-box-lv {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(227, 176, 75, 0.14); color: var(--neon);
+  font-size: 11px; font-weight: 800;
+}
+.evo-box.elite .evo-box-lv { background: rgba(201, 167, 255, 0.16); color: var(--elite); }
+.evo-box-parts { min-width: 0; color: var(--up, #62e083); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.evo-box.elite .evo-box-parts { color: var(--text); font-weight: 600; }
+.evo-box-lpts { color: var(--text-3); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.evo-box-lpts::after { content: ' pts'; }
+.evo-box .mf-panel { gap: 5px; }
+.evo-box .mf-stat dd { font-size: 26px; }
+
+/* LTM card panel in the same grid: the card is the centre, everything else is compact */
+.ltm-grid { align-items: start; }
+.ltm-card { padding: 18px 16px 16px; gap: 12px; }
+.ltm-card .mf-panel { gap: 5px; }
+.ltm-card .mf-stat dd { font-size: 26px; }
+
+@media (prefers-reduced-motion: reduce) { .evo-box:hover, .evo-box:focus-within { transform: none; } }
+
+/* Evo detail: the game stats panel under each top card (same look as Inicio) with the total below. */
+.evo-top-item .mf-panel { padding: 0 6px; width: 100%; box-sizing: border-box; }
+.evo-top-item .mf-stat dd { font-size: 26px; }
+:root .evo-top-total b { font-style: normal; }

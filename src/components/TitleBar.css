@@ -1,0 +1,29 @@
+.titlebar {
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--titlebar-h); padding-left: 14px;
+  background: linear-gradient(180deg, rgba(23, 19, 13, 0.95), rgba(12, 9, 7, 0.9));
+  border-bottom: 1px solid var(--line);
+  -webkit-app-region: drag;
+}
+.titlebar-brand { display: flex; align-items: center; gap: 10px; }
+.brand-wordmark { font-size: 17px; }
+.titlebar-controls { display: flex; height: 100%; -webkit-app-region: no-drag; }
+.titlebar-controls button {
+  width: 46px; height: 100%; border: 0; background: transparent; display: grid; place-items: center;
+  transition: background 0.15s var(--ease);
+}
+.titlebar-controls svg { width: 12px; height: 12px; fill: none; stroke: var(--text-2); stroke-width: 1.2; }
+.titlebar-controls button:hover { background: rgba(227,176,75, 0.12); }
+.titlebar-controls button.close:hover { background: #c42b3a; }
+.titlebar-controls button:hover svg { stroke: var(--text); }
+
+/* Transient zoom level (ZoomIndicator), centered under the title bar. */
+.zoom-indicator {
+  position: fixed; top: calc(var(--titlebar-h) + 8px); left: 50%; z-index: 900; transform: translateX(-50%);
+  padding: 5px 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: rgba(12, 9, 7, 0.94); color: var(--neon); font: 700 13px var(--font-ui); font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55); pointer-events: none;
+  transition: opacity 0.18s var(--ease);
+}
+.zoom-indicator[data-visible='false'] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .zoom-indicator { transition: none; } }

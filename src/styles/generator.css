@@ -1,0 +1,198 @@
+/* ---- Generator page: frame + form panel (results live in generatorResults.css) ---- */
+.gen-page {
+  --win: #62e083;
+  --draw: #8fa3c7;
+  --loss: #ff5c7a;
+  --att: #ff8fa3;
+  --def: #9db4ff;
+}
+.gen-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; }
+.gen-head .page-title { margin: 0; font-size: 22px; }
+.gen-sub { margin: 0; color: var(--text-2); font-size: 13px; }
+.gen-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
+.gen-results { min-width: 0; }
+
+/* ---- Form panel: scrollable body + run controls pinned to the bottom ---- */
+.gen-form {
+  position: sticky; top: 12px; display: flex; flex-direction: column;
+  /* titlebar + main padding (28px) + page header (~44px) + bottom breathing room */
+  max-height: calc(100vh - var(--titlebar-h) - 90px); min-height: 0;
+}
+.gen-form-body { flex: 1; min-height: 0; overflow-y: auto; display: grid; gap: 18px; align-content: start; padding: 16px; }
+.gen-field { min-width: 0; }
+.gen-label { color: var(--text-2); font-size: 13px; font-weight: 600; }
+.gen-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.gen-help { margin: 6px 0 0; color: var(--text-3); font-size: 12px; line-height: 1.4; }
+.gen-muted { color: var(--text-3); font-size: 12px; }
+
+/* Segmented controls (mode, bonus criterion) */
+.gen-seg, .gen-kinds {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px;
+  border: 1px solid var(--line); border-radius: 8px; background: rgba(8, 6, 4, 0.6);
+}
+.gen-field > .gen-seg { margin-top: 6px; }
+.gen-seg button, .gen-kinds button {
+  height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--text-3); font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.gen-seg button { height: 34px; font-size: 13px; }
+.gen-seg button:hover, .gen-kinds button:hover { color: var(--text); }
+.gen-seg button.on, .gen-kinds button.on { background: var(--neon-soft); color: var(--neon); box-shadow: inset 0 0 0 1px rgba(227,176,75, 0.45); }
+
+/* Formation select + dot preview */
+.gen-formation { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+.gen-select {
+  flex: 1; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(8, 6, 4, 0.7); color: var(--text); font: inherit; font-size: 13px; cursor: pointer;
+}
+.gen-select:focus-visible { outline: none; border-color: var(--line-strong); box-shadow: var(--glow); }
+.gen-dots { flex: none; width: 46px; height: 59px; }
+.gen-dots-pitch { fill: rgba(40, 120, 70, 0.28); stroke: rgba(227,176,75, 0.32); stroke-width: 1; }
+.gen-dots-line { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 0.8; }
+.gen-dot { fill: var(--text); }
+.gen-dot.gk { fill: var(--neon); }
+/* Automatic formation: badge in place of the dot preview */
+.gen-auto {
+  flex: none; display: grid; place-items: center; width: 46px; height: 59px; border: 1px dashed var(--line-strong);
+  border-radius: 6px; color: var(--neon); font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+}
+
+/* Bonuses */
+.gen-add {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: rgba(19, 15, 10, 0.85); color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.gen-add svg { width: 10px; height: 10px; fill: none; stroke: var(--neon); stroke-width: 1.6; stroke-linecap: round; }
+.gen-add:hover { color: var(--text); border-color: var(--line-strong); box-shadow: var(--glow); }
+.gen-bonus-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.gen-bonus {
+  display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: rgba(13, 11, 7, 0.62);
+}
+.gen-bonus-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gen-bonus-name { color: var(--text-2); font-size: 12px; font-weight: 700; }
+/* Criterion: "Cartas de" nation / league / club, then "Cuántos distintos" card types / nations / leagues / clubs */
+.gen-kinds-group { display: grid; gap: 6px; min-width: 0; }
+.gen-kinds-row { display: grid; gap: 3px; }
+.gen-kinds-cap { color: var(--text-3); font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+/* Buttons share the row by the length of their label, so "Tipos de carta" stays on one line. */
+.gen-kinds-row .gen-kinds { display: flex; flex-wrap: wrap; }
+.gen-kinds-row .gen-kinds button { flex: 1 1 auto; padding: 0 8px; white-space: nowrap; }
+/* Team bonus: minimum / maximum, count and the condition as the game writes it */
+.gen-team { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 10px; }
+.gen-team-op button { height: 30px; font-size: 12px; }
+.gen-team-text { grid-column: 1 / -1; margin: 0; color: var(--text-3); font-size: 12px; }
+.gen-team-text b { color: var(--neon); }
+.gen-x {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--text-3); cursor: pointer; transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+.gen-x svg { width: 9px; height: 9px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.gen-x:hover { color: var(--loss); border-color: rgba(255, 92, 122, 0.55); }
+.gen-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gen-step { display: grid; gap: 4px; justify-items: center; min-width: 0; }
+.gen-step-label { color: var(--text-3); font-size: 11px; font-weight: 600; }
+.gen-step-ctl { display: flex; align-items: center; gap: 2px; }
+.gen-step-ctl button {
+  display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 6px;
+  background: rgba(19, 15, 10, 0.85); color: var(--text-2); cursor: pointer;
+  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.gen-step-ctl button svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.gen-step-ctl button:hover:not(:disabled) { color: var(--neon); border-color: var(--line-strong); }
+.gen-step-ctl button:disabled { opacity: 0.35; cursor: default; }
+.gen-step-val { min-width: 30px; text-align: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-2); }
+.gen-step-val.pos { color: var(--neon); }
+.gen-step-val.neg { color: var(--loss); }
+
+/* Opponent level: single-thumb slider */
+.gen-level-val { color: var(--neon); font-weight: 700; font-variant-numeric: tabular-nums; }
+.gen-range { --r: 9px; display: block; width: 100%; height: 24px; margin: 4px 0 0; padding: 0; background: transparent; -webkit-appearance: none; appearance: none; outline: none; }
+.gen-range::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 4px; -webkit-appearance: none;
+  background: linear-gradient(90deg, var(--neon-2), var(--neon) var(--fill), rgba(227,176,75, 0.2) var(--fill));
+}
+.gen-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-top: calc(2px - var(--r));
+  border-radius: 50%; border: 0; background: #fff; cursor: grab; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(227,176,75, 0.35);
+  transition: box-shadow 0.15s var(--ease);
+}
+.gen-range:hover::-webkit-slider-thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(227,176,75, 0.28); }
+.gen-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 5px var(--neon), 0 0 14px var(--neon); }
+
+/* Run controls */
+.gen-run { display: grid; gap: 10px; padding: 14px 16px 16px; border-top: 1px solid var(--line); background: rgba(10, 8, 6, 0.55); border-radius: 0 0 var(--radius) var(--radius); }
+.gen-chem-badge {
+  display: inline-flex; align-items: center; gap: 7px; width: fit-content; margin: 0; padding: 4px 10px; border-radius: 999px;
+  border: 1px solid rgba(227,176,75, 0.4); background: var(--neon-soft); color: var(--neon); font-size: 12px; font-weight: 700;
+}
+.gen-chem-badge svg { width: 11px; height: 11px; fill: currentColor; filter: drop-shadow(0 0 4px rgba(227,176,75, 0.7)); }
+.gen-run-btns { display: flex; gap: 8px; }
+.gen-go {
+  flex: 1; height: 44px; border: 0; border-radius: var(--radius); color: #1a1206; font-size: 15px; font-weight: 800; letter-spacing: 0.01em;
+  background: linear-gradient(135deg, var(--neon-2), var(--neon)); cursor: pointer; box-shadow: var(--glow);
+  transition: box-shadow 0.2s var(--ease), filter 0.2s var(--ease);
+}
+.gen-go:hover:not(:disabled) { box-shadow: var(--glow-strong); filter: brightness(1.08); }
+.gen-go:disabled { background: rgba(168,118,31, 0.22); color: var(--text-2); cursor: default; box-shadow: none; }
+.gen-cancel {
+  height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(19, 15, 10, 0.85);
+  color: var(--text-2); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.gen-cancel:hover { color: var(--text); border-color: rgba(255, 92, 122, 0.55); }
+.gen-progress { display: grid; gap: 6px; }
+.gen-progress-text { display: flex; justify-content: space-between; gap: 8px; color: var(--text-2); font-size: 12px; }
+.gen-progress-text b { color: var(--neon); font-variant-numeric: tabular-nums; }
+.gen-bar { height: 6px; border-radius: 6px; background: rgba(227,176,75, 0.18); overflow: hidden; }
+.gen-bar span {
+  display: block; width: 100%; height: 100%; transform-origin: left center; transition: transform 0.2s linear;
+  background: linear-gradient(90deg, var(--neon-2), var(--neon)); box-shadow: 0 0 10px rgba(227,176,75, 0.6);
+}
+.gen-error { margin: 0; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid rgba(255, 92, 122, 0.5); background: rgba(255, 92, 122, 0.08); color: #ffb3c1; font-size: 12px; }
+
+@media (max-width: 1180px) { .gen-layout { grid-template-columns: 330px minmax(0, 1fr); gap: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .gen-seg button, .gen-kinds button, .gen-add, .gen-x, .gen-step-ctl button, .gen-go, .gen-bar span, .gen-range::-webkit-slider-thumb { transition: none; }
+}
+
+/* Locked players: mini search with green checks, and the list of the ones ticked */
+.gen-lock-count { color: var(--text-3); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gen-lock-search {
+  width: 100%; height: 34px; margin-top: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: rgba(8, 6, 4, 0.7); color: var(--text); font: inherit; font-size: 13px; user-select: text;
+}
+.gen-lock-search:focus { outline: none; border-color: var(--line-strong); }
+.gen-lock-search:focus-visible { box-shadow: var(--glow); }
+.gen-lock-results, .gen-locked { display: grid; gap: 2px; margin: 6px 0 0; padding: 0; list-style: none; }
+.gen-lock-row {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; width: 100%; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); text-align: left;
+  cursor: pointer; transition: background 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.gen-lock-row:hover { background: rgba(227,176,75, 0.07); }
+.gen-lock-row.on { border-color: rgba(98, 224, 131, 0.45); background: rgba(98, 224, 131, 0.08); }
+/* Dim the card, not the reason it cannot be ticked (the hint keeps full contrast). */
+.gen-lock-row.off { cursor: not-allowed; }
+.gen-lock-row.off > :not(.gen-lock-hint) { opacity: 0.55; }
+.gen-lock-row.off:hover { background: transparent; }
+.gen-lock-name { overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.gen-lock-name b { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.gen-lock-meta { color: var(--text-3); font-size: 11px; white-space: nowrap; }
+.gen-lock-hint { grid-column: 2 / -1; color: #ffa23c; font-size: 11px; }
+/* The green check: an empty box until the card is locked. */
+.gen-check {
+  display: grid; place-items: center; width: 16px; height: 16px; border: 1.5px solid var(--line-strong); border-radius: 4px;
+}
+.gen-check svg { width: 10px; height: 10px; fill: none; stroke: transparent; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gen-check.on { border-color: var(--win); background: var(--win); box-shadow: 0 0 8px rgba(98, 224, 131, 0.5); }
+.gen-check.on svg { stroke: #04120a; }
+.gen-locked li {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 4px 4px 8px;
+  border: 1px solid rgba(98, 224, 131, 0.3); border-radius: var(--radius-sm); background: rgba(98, 224, 131, 0.05);
+}
+.gen-locked li.out { border-color: rgba(255, 162, 60, 0.4); background: rgba(255, 162, 60, 0.05); }
+.gen-locked small { color: #ffa23c; font-size: 11px; white-space: nowrap; }
+.gen-locked .gen-x { width: 24px; height: 24px; }
+@media (prefers-reduced-motion: reduce) { .gen-lock-row { transition: none; } }

@@ -1,0 +1,57 @@
+/* Replacement list (one empty slot) and packs (several): stats under each card, "show more", the removed-cards notice. */
+.stat-triplet { display: inline-flex; gap: 6px; margin-top: 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.stat-triplet b { padding: 0 3px; border-radius: 4px; font-weight: 600; opacity: 0.72; }
+.stat-triplet b.top { font-weight: 800; opacity: 1; background: rgba(227, 176, 75, 0.16); box-shadow: inset 0 -2px 0 currentColor; }
+
+.swap-more {
+  justify-self: center; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--neon-soft); color: var(--neon); font: 700 12px var(--font-ui); cursor: pointer;
+}
+.swap-more small { color: var(--text-3); font-weight: 500; }
+.swap-more:hover { background: var(--neon); color: var(--on-neon); }
+.swap-more:hover small { color: inherit; }
+
+.es-removed {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 10px 12px;
+  border: 1px solid rgba(255, 196, 61, 0.35); border-radius: var(--radius-sm);
+  background: rgba(255, 196, 61, 0.07); color: var(--draw); font-size: 12px; line-height: 1.4;
+}
+.es-removed button {
+  padding: 3px 12px; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit;
+  font: 600 11px var(--font-ui); cursor: pointer;
+}
+.es-removed button:hover { background: rgba(255, 196, 61, 0.15); }
+.es-removed .es-removed-go { background: var(--neon); border-color: var(--neon); color: var(--on-neon); font-weight: 800; }
+.es-removed .es-removed-go:hover { filter: brightness(1.1); }
+
+.pack-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pack { padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(12, 9, 7, 0.55); }
+.pack:first-child { border-color: var(--line-strong); }
+.pack-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.pack-rank { font-weight: 800; color: var(--neon); }
+.pack-win { flex: 1; font-size: 12px; color: var(--text-2); }
+.pack-win b { color: var(--text); font-size: 14px; }
+.pack-use {
+  padding: 5px 12px; border: 0; border-radius: 999px; background: var(--neon); color: var(--on-neon);
+  font: 800 11px var(--font-ui); cursor: pointer;
+}
+.pack-use:hover { filter: brightness(1.1); }
+.pack-cards { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
+.pack-card { display: grid; justify-items: center; gap: 2px; }
+.pack-pos { font-size: 10px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-3); }
+.pack-busy { display: grid; gap: 6px; }
+.pack-bar { display: block; height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.pack-bar i { display: block; height: 100%; background: var(--neon); transform-origin: left; transition: transform 0.2s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .pack-bar i { transition: none; } }
+
+/* The squad before removing cards and each pack's difference to it (same rivals, so they compare). */
+.pack-current { margin: 0 0 10px; font-size: 12px; color: var(--text-2); }
+.pack-current b { color: var(--text); }
+.pack-delta { display: block; font-size: 11px; font-weight: 600; color: var(--text-3); }
+
+/* Global combinations: squads that also change cards the user kept (shown below the packs / the single list). */
+.global-combos { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.global-title { margin: 0 0 4px; font-size: 14px; color: var(--text); }
+.global-note { margin: 0 0 6px; font-size: 11px; color: var(--text-2); }
+.pack-card.extra { outline: 1px dashed var(--line-strong); outline-offset: 2px; border-radius: 6px; }
+.global-go { margin-top: 12px; width: 100%; }
