@@ -453,5 +453,5 @@ describe('generator with a per-player OVR cap (Fatal plantillas)', () => {
       const trial = squad.map((x, i) => (i === 3 ? a : x));
       expect(computeChemistry(f433.slots, trial).total).toBe(33);
     }
-  }, 120_000);
+  }, 360_000); // ~45-160 s depending on how busy the PC is (a full generate at cap 84 plus the slot search)
 });
