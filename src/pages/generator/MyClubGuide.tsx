@@ -194,7 +194,8 @@ export function MyClubGuide({ squad, cards, data, opponentMaxOvr }: Props) {
   if (status) progress = status.phase === 'over' ? 'Final' : status.phase === 'final' ? 'Duelo 11' : `Duelo ${status.duel + 1} de 10`;
 
   return (
-    <section className="guide" ref={rootRef} aria-labelledby={titleId}>
+    // A match in progress is lost when the detail is left: Escape asks first (hooks/useEscapeBack).
+    <section className="guide" ref={rootRef} aria-labelledby={titleId} data-unsaved={status && status.phase !== 'over' ? '' : undefined}>
       <header className="guide-head">
         <h2 className="gen-h2" id={titleId}>Guía del partido</h2>
         {status && (

@@ -109,9 +109,15 @@ export function SwapPicker({ slot, options, results, currentId, query, cardStyle
   const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     searchRef.current?.focus({ preventScroll: true });
-    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
-    window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
+    // Escape closes only this picker, the topmost layer: caught before the detail's own Escape (capture phase) and
+    // marked as handled so the detail does not also leave. The player sheet above it keeps the key for itself.
+    const close = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || event.defaultPrevented || document.querySelector('.pdx-root, [aria-modal="true"]')) return;
+      event.preventDefault();
+      onClose();
+    };
+    window.addEventListener('keydown', close, true);
+    return () => window.removeEventListener('keydown', close, true);
   }, [onClose]);
   const searching = query.trim().length >= 2;
 

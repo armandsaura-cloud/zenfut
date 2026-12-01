@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useMemo, type RefObject } from 'react';
 import { AuroraArrive } from '../../components/AuroraArrive';
-import { BackHeader } from '../../components/BackHeader';
+import { BackHeader, UNSAVED_ESCAPE_NOTICE } from '../../components/BackHeader';
 import type { DataBundle, Player } from '../../data/types';
 import type { FatalMode } from '../../engine/fatal';
 import { ltmCardsForCap } from '../../engine/ltm';
@@ -20,10 +20,14 @@ interface Props {
   ltmRatings: LtmRatings;
   evoCards: readonly Player[];
   onBack: () => void;
+  /** Root of the detail (scope of its Escape handling). */
+  rootRef?: RefObject<HTMLDivElement>;
+  /** A first Escape found unsaved work: ask before leaving. */
+  askingToLeave?: boolean;
 }
 
 /** One plantilla full width: back button and the squad (its hero shows the title) with its swap pool for this cap. */
-export function FatalDetail({ mode, index, result, state, data, ltmRatings, evoCards, onBack }: Props) {
+export function FatalDetail({ mode, index, result, state, data, ltmRatings, evoCards, onBack, rootRef, askingToLeave = false }: Props) {
   const plantilla = data.fatal[mode].plantillas[index];
   const cap = plantilla?.cap ?? 99;
   // The user's cards for this cap: LTM cards at their saved rating, a maxed one lowered to the cap.
@@ -33,8 +37,11 @@ export function FatalDetail({ mode, index, result, state, data, ltmRatings, evoC
   }, [data.ltm, data.byId, data.players, ltmRatings, evoCards, cap]);
   if (!plantilla) return null;
   return (
-    <AuroraArrive className="evo-detail">
-      <BackHeader backLabel={`Plantillas ${FATAL_MODE_INFO[mode].label.replace('Fatal ', '')}`} onBack={onBack} />
+    <AuroraArrive className="evo-detail" rootRef={rootRef}>
+      <BackHeader
+        backLabel={`Plantillas ${FATAL_MODE_INFO[mode].label.replace('Fatal ', '')}`} onBack={onBack}
+        notice={askingToLeave ? UNSAVED_ESCAPE_NOTICE : null}
+      />
       {result ? (
         <FatalPlantillaView
           key={`${mode}:${index}`} result={result} plantilla={plantilla} mode={mode} week={data.fatal[mode].week} data={data} pool={pool}

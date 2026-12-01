@@ -90,7 +90,11 @@ export function FatalPlantillaView({ result, plantilla, mode, week, data, pool }
   const displayOption = { players: squad, chemistry: view.chem.total, rating: teamRating(squad.map((p) => p.rating)), stats: option.stats };
 
   return (
-    <article ref={detailRef} className="sbc-detail fg-detail" style={fit ? ({ '--fit-h': `${fit.height}px` } as CSSProperties) : undefined}>
+    // Cards swapped by hand are lost when the detail is left: Escape asks first (hooks/useEscapeBack).
+    <article
+      ref={detailRef} className="sbc-detail fg-detail" style={fit ? ({ '--fit-h': `${fit.height}px` } as CSSProperties) : undefined}
+      data-unsaved={edited ? '' : undefined}
+    >
       {hero}
       <EditableSquad
         className="sbc-body fg-body" asideClassName="sbc-aside fg-aside"

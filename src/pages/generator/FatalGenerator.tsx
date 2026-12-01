@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { scrollMainTop } from '../../components/MobileBack';
 import type { DataBundle, Player } from '../../data/types';
 import type { FatalMode } from '../../engine/fatal';
@@ -36,13 +36,14 @@ export function FatalGenerator({ mode, data, ltmRatings, evoCards }: Props) {
 
   const open = useCallback((index: number) => { setOpenIndex(index); scrollMainTop(); }, []);
   const close = useCallback(() => { setOpenIndex(null); scrollMainTop(); }, []);
-  useEscapeBack(openIndex !== null, close);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const askingToLeave = useEscapeBack(openIndex !== null, close, detailRef);
 
   if (openIndex !== null) {
     return (
       <FatalDetail
         mode={mode} index={openIndex} result={state.slots?.[mode][openIndex] ?? null} state={state} data={data}
-        ltmRatings={ltmRatings} evoCards={evoCards} onBack={close}
+        ltmRatings={ltmRatings} evoCards={evoCards} onBack={close} rootRef={detailRef} askingToLeave={askingToLeave}
       />
     );
   }

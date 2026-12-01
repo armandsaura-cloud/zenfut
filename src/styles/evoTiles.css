@@ -39,6 +39,10 @@
 
 /* Detail header */
 .evo-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.evo-back-notice {
+  margin: 0; padding: 6px 12px; border: 1px solid rgba(255, 196, 61, 0.35); border-radius: var(--radius-sm);
+  background: rgba(255, 196, 61, 0.07); color: var(--draw); font-size: 12px; line-height: 1.4;
+}
 .evo-detail-title { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
 .evo-back {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 999px;

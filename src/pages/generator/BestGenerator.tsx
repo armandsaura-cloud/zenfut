@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AuroraArrive } from '../../components/AuroraArrive';
-import { BackHeader } from '../../components/BackHeader';
+import { BackHeader, UNSAVED_ESCAPE_NOTICE } from '../../components/BackHeader';
 import { scrollMainTop } from '../../components/MobileBack';
 import { DotsLoader } from '../../components/popart/PopLoaders';
 import '../../styles/popart.css';
@@ -48,7 +48,8 @@ export function BestGenerator({ data }: Props) {
   const [open, setOpen] = useState<Open | null>(null);
   const show = useCallback((mode: FatalMode, index: number) => { setOpen({ mode, index }); scrollMainTop(); }, []);
   const close = useCallback(() => { setOpen(null); scrollMainTop(); }, []);
-  useEscapeBack(open !== null, close);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const askingToLeave = useEscapeBack(open !== null, close, detailRef);
 
   // Never below a squad the user already has with no evolved card (engine/bestPersonalFloor.ts).
   const floored = usePersonalBestFloor(data, shown);
@@ -58,8 +59,8 @@ export function BestGenerator({ data }: Props) {
     const result = squads[open.mode][open.index];
     if (plantilla && result) {
       return (
-        <AuroraArrive className="evo-detail">
-          <BackHeader backLabel="Best" onBack={close} />
+        <AuroraArrive className="evo-detail" rootRef={detailRef}>
+          <BackHeader backLabel="Best" onBack={close} notice={askingToLeave ? UNSAVED_ESCAPE_NOTICE : null} />
           <BestPlantillaView
             key={`${open.mode}:${open.index}`} result={result} plantilla={plantilla} mode={open.mode} week={data.fatal[open.mode].week}
             data={data} tags={tags[open.mode][open.index]}
