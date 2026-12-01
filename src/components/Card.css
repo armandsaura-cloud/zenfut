@@ -2,11 +2,13 @@
 .card {
   position: relative; width: 100%; aspect-ratio: 645 / 791; container-type: inline-size;
   color: var(--card-text); font-family: var(--font-card); letter-spacing: 0; font-feature-settings: normal; transform-style: preserve-3d;
-  will-change: transform; border-radius: 6%; outline: none;
+  border-radius: 6%; outline: none;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
   transition: filter 0.25s var(--ease);
 }
 .card-interactive { cursor: pointer; }
+/* Own compositor layer only while the card tilts: a page can hold ~1000 cards (home "Por tipo"). */
+.card-interactive:hover, .card-interactive[data-pressed] { will-change: transform; }
 .card-interactive:hover, .card:focus-visible {
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(227,176,75, 0.55));
 }
