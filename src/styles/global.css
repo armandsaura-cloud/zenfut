@@ -16,6 +16,12 @@ body {
   overflow: hidden;
   user-select: none;
 }
+/* Content (card names, texts, tables) in the pages, the player sheet and the panels can be selected and copied; the
+   window chrome (title bar, sidebar) and the controls stay unselectable so clicks and drags never highlight them. */
+.app-main, .pdx-root, .updates-panel { user-select: text; }
+:is(.app-main, .pdx-root, .updates-panel) :is(button, [role="button"], [role="tab"], [role="switch"], [draggable="true"], label, img, svg) {
+  user-select: none;
+}
 button { font: inherit; letter-spacing: inherit; color: inherit; }
 h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: var(--tracking-title); }
 :focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; border-radius: 4px; }
