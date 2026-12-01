@@ -59,13 +59,25 @@ function durationSeconds(text: string): number | null {
 }
 
 /**
+ * "HH:MM" in UTC of a StartBoundary that carries its zone ("…T21:30:00Z" or "…T22:30:00+01:00", however the Task
+ * Scheduler writes it back); null for a local-time boundary (no zone: the tasks of the older versions) or bad text.
+ */
+function utcTimeOf(boundary: string): string | null {
+  if (!/(Z|[+-]\d{2}:\d{2})$/.test(boundary)) return null;
+  const at = Date.parse(boundary);
+  if (Number.isNaN(at)) return null;
+  const d = new Date(at);
+  return `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}
+
+/**
  * True when an existing task (its XML, from `schtasks /Query /XML`) has to be created again: it limits the run to less
  * time than the current definition allows, or it does not run at every one of CHECK_TIMES_UTC (the tasks made before
  * the GitHub packages ran once a day at 20:00 local time). No limit (PT0S), a longer one, or an XML that cannot be read: left alone.
  */
 export function isTaskOutdated(xml: string): boolean {
-  const boundaries = [...xml.matchAll(/<StartBoundary>([^<]*)<\/StartBoundary>/g)].map((m) => m[1].trim());
-  if (boundaries.length && CHECK_TIMES_UTC.some((time) => !boundaries.some((b) => b.endsWith(`T${time}:00Z`)))) return true;
+  const boundaries = [...xml.matchAll(/<StartBoundary>([^<]*)<\/StartBoundary>/g)].map((m) => utcTimeOf(m[1].trim()));
+  if (boundaries.length && CHECK_TIMES_UTC.some((time) => !boundaries.includes(time))) return true;
   const found = /<ExecutionTimeLimit>([^<]*)<\/ExecutionTimeLimit>/.exec(xml);
   const seconds = found ? durationSeconds(found[1]) : null;
   const wanted = durationSeconds(EXECUTION_TIME_LIMIT) as number;

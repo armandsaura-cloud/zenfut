@@ -129,12 +129,21 @@ describe('installing a GitHub data package', () => {
     expect(state.packageSequence).toBe(5);
   });
 
-  it('refuses a package with a missing data file or an unexpected file, leaving the data in use untouched', async () => {
+  it('leaves out (never writes) files it does not know', async () => {
+    const { io, store } = fakeIO();
+    const outcome = await installPackage(io, makePackage({}, (f) => {
+      f.set('data/future.json', enc({}));
+      f.set('assets/img/card/../../x.png', new Uint8Array([1]));
+      f.set('assets/img/other/y.png', new Uint8Array([1]));
+    }));
+    expect(outcome.status).toBe('installed');
+    expect([...store.keys()].filter((k) => /future|x\.png|other/.test(k))).toEqual([]);
+  });
+
+  it('refuses a package with a missing or damaged data file, leaving the data in use untouched', async () => {
     for (const edit of [
       (f: Map<string, Uint8Array>) => f.delete('data/players.json'),
       (f: Map<string, Uint8Array>) => f.delete('data/runner_state.json'),
-      (f: Map<string, Uint8Array>) => f.set('data/evil.json', enc({})),
-      (f: Map<string, Uint8Array>) => f.set('assets/img/card/../../x.png', new Uint8Array([1])),
       (f: Map<string, Uint8Array>) => f.set('data/runner_state.json', enc({ ...RUNNER, extra: 1 })),
       (f: Map<string, Uint8Array>) => f.set('data/players.json', new Uint8Array([0xff, 0xfe])),
     ]) {

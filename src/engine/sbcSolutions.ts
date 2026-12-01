@@ -98,5 +98,8 @@ export function lookupSbcSolution(
   if (!f || typeof f !== 'object' || f.fileVersion !== SBC_SOLUTIONS_FILE_VERSION || f.solverVersion !== SBC_SOLVER_VERSION) return null;
   if (f.seed !== options.seed || f.iterations !== options.iterations) return null;
   const entry = f.entries?.[String(sbc.id)];
-  return entry && entry.key === sbcInputKey(players, formations, sbc, options) ? entry.result : null;
+  if (!entry || typeof entry.key !== 'string') return null;
+  // The key ends in the pool size: a different pool is told apart without hashing every card (the UI thread pays this).
+  if (!entry.key.endsWith(`-${sbcPool(players, sbc).length}`)) return null;
+  return entry.key === sbcInputKey(players, formations, sbc, options) ? entry.result : null;
 }

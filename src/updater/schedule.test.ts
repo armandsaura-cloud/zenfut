@@ -57,6 +57,12 @@ describe('execution time limit', () => {
     expect(isTaskOutdated(oneOfTwo)).toBe(true);
   });
 
+  it('the current task is recognised however Windows writes its UTC start back (Z or an offset)', () => {
+    const withOffsets = taskXml('app.exe', '--update', new Date(2026, 9, 25))
+      .replace('T21:30:00Z', 'T22:30:00+01:00').replace('T09:00:00Z', 'T11:00:00+02:00');
+    expect(isTaskOutdated(withOffsets)).toBe(false);
+  });
+
   it('reads whether the task itself was disabled in the Task Scheduler (its trigger flag does not count)', () => {
     const xml = taskXml('app.exe', '--update', new Date());
     expect(isTaskDisabled(xml)).toBe(false);

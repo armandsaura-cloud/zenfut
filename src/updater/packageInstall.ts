@@ -81,7 +81,10 @@ function mergeFirstSeen(fromPackage: unknown, inUse: unknown): Record<string, st
   return merged;
 }
 
-/** Splits and checks the package files: data files by name, images by path; anything else is refused. */
+/**
+ * Splits and checks the package files: data files by name, images by path. A file this app does not know (a newer job
+ * may add data files; breaking changes raise minAppVersion instead) is left out, never written.
+ */
 function sortFiles(pkg: DataPackage): { data: Map<string, unknown>; images: Map<string, Uint8Array>; runner: RunnerFields } {
   const data = new Map<string, unknown>();
   const images = new Map<string, Uint8Array>();
@@ -90,7 +93,6 @@ function sortFiles(pkg: DataPackage): { data: Map<string, unknown>; images: Map<
     if (path === RUNNER_STATE_PATH) runner = parseRunnerFields(parseJson(bytes, 'runner_state.json'));
     else if (path.startsWith('data/') && [...REQUIRED_DATA, ...OPTIONAL_DATA].includes(path.slice(5))) data.set(path.slice(5), parseJson(bytes, path));
     else if (IMAGE_RX.test(path)) images.set(path, bytes);
-    else throw new Error(`archivo no admitido en el paquete: ${path.slice(0, 80)}`);
   }
   const missing = REQUIRED_DATA.find((name) => !data.has(name));
   if (missing) throw new Error(`al paquete le falta ${missing}`);
@@ -149,13 +151,14 @@ export async function installPackage(io: RunnerIO, pkg: DataPackage): Promise<Pa
     const fatalPending = squads?.key !== fatalSquadsJobKey(bundle) && io.computeFatalSquads !== undefined;
 
     const nextPrevious = state.current && state.current !== manifest.versionName ? state.current : state.previous;
-    const keep = new Set([manifest.versionName, state.current, nextPrevious].filter(Boolean));
-    for (const old of await io.store.listDirs('versions')) if (!keep.has(old)) await io.store.removeDir(`versions/${old}`);
     const next: UpdateState = {
       ...state, ...runner, current: manifest.versionName, previous: nextPrevious, baseBundle: manifest.baseBundle, packageSequence: manifest.sequence,
     };
     const status = summary === 'Sin novedades' ? 'unchanged' : 'updated';
     const result = await saveResult(io, next, { status, summary, warnings, errors: [], changes: news, fatalPending });
+    // Only once the new state is saved: never remove the version in use, the one rollback goes back to, or the new one.
+    const keep = new Set([manifest.versionName, nextPrevious].filter(Boolean));
+    for (const old of await io.store.listDirs('versions')) if (!keep.has(old)) await io.store.removeDir(`versions/${old}`);
     return { status: 'installed', result };
   } catch (err) {
     return { status: 'failed', message: err instanceof Error ? err.message : String(err) };
@@ -184,8 +187,12 @@ export async function checkPackage(io: RunnerIO): Promise<PackageOutcome> {
 export async function runUpdateWithPackage(io: RunnerIO, options: { force?: boolean } = {}): Promise<{ result: RunResult; pkg: PackageOutcome }> {
   const pkg = await checkPackage(io);
   const local = await runUpdate(io, options);
-  if (pkg.status !== 'installed' || local.status === 'updated') {
-    return { result: pkg.status === 'installed' ? { ...local, fatalPending: local.fatalPending || pkg.result.fatalPending } : local, pkg };
+  if (pkg.status !== 'installed') return { result: local, pkg };
+  if (local.status === 'updated') {
+    // The server moved after the GitHub run: both brought news (the server's are measured against the package's version).
+    const summary = pkg.result.status === 'updated' ? `${pkg.result.summary} Después: ${local.summary}` : local.summary;
+    const both: RunResult = { ...local, summary, fatalPending: local.fatalPending || pkg.result.fatalPending };
+    return { result: await saveResult(io, await readState(io), both), pkg };
   }
   const merged: RunResult = {
     ...pkg.result,
