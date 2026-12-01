@@ -60,6 +60,8 @@ module.exports = {
     installerLanguages: ['es_ES'],
     runAfterFinish: true,
     include: 'build/installer.nsh',
-    deleteAppDataOnUninstall: true,
+    // The user's own data (their cards, missing lists, sync code, computed squads) survive an uninstall: a reinstall
+    // finds them again. They live in %APPDATA%\<productName> and can be deleted by hand.
+    deleteAppDataOnUninstall: false,
   },
 };

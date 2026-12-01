@@ -2,6 +2,7 @@ const { app, BrowserWindow, ipcMain, Notification, protocol, net, session, safeS
 const path = require('node:path');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
+const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { createUpdater } = require('./updater.cjs');
 const { ensureSchedule, getSchedule, setSchedule } = require('./schedule.cjs');
@@ -313,8 +314,21 @@ app.on('second-instance', (_e, argv, _cwd, data) => {
   }
 });
 
+/** Priority of this process (and its worker threads); a failure only means the default priority stays. */
+function setProcessPriority(priority) {
+  try {
+    os.setPriority(0, priority);
+  } catch (err) {
+    console.error('process priority change failed:', err);
+  }
+}
+
 /** The scheduled run without a window: update, notify, precompute the Best squads and the user's Fatal squads, quit (the toast stays in the action center). */
 async function runHeadless() {
+  // The windowless run may compute for a long while on several threads: below-normal priority keeps the PC responsive
+  // (the worker threads share the process priority). Back to normal if the user opens the window meanwhile.
+  setProcessPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);
+  void windowRequested.then(() => setProcessPriority(os.constants.priority.PRIORITY_NORMAL));
   try {
     await updater.status();
     const result = await updater.run();
