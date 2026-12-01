@@ -43,11 +43,23 @@ describe('elite stages under a rating cap (root cause of Best below the default 
     expect(ctx.pool.excludeFor(final.rating)).toContain(mid.id);
     expect(ctx.pool.excludeFor(99)).toEqual(expect.arrayContaining(ctx.pool.excludeIds));
   });
+  // A default Sim squad (cap 90) of FATAL_SQUADS_VERSION 7 that used an intermediate elite stage (id008). The shipped
+  // squads are regenerated with every generator change and may no longer use one, so the case is kept here.
+  const stageSquad: FatalSquadEntry = {
+    formation: '3-4-1-2',
+    ids: ['id243075', 'id50573494', 'id008', 'id029', 'id227324', 'id50560350', 'id025', 'id84025036', 'id1615', 'id030', 'id5479'],
+    rating: 90, chemistry: 33,
+    stats: { win: 0.8916666666666667, draw: 0.09833333333333333, loss: 0.01, matches: 6000, margin: 2.2596666666666665 },
+    formationsTried: 30, message: null,
+  };
   it('judges a default squad that uses an intermediate stage under its cap (it used to be rejected)', () => {
-    const hit = (['sim', 'myclub'] as const).flatMap((mode) => defaults[mode].flatMap((e, i) => (
+    const shippedHits = (['sim', 'myclub'] as const).flatMap((mode) => defaults[mode].flatMap((e, i) => (
       e.ids.some((id) => ctx.pool.excludeIds.includes(id)) ? [{ mode, i, e }] : [])));
-    expect(hit.length).toBeGreaterThan(0);
-    for (const { mode, i, e } of hit) expect(bestRules(ctx, mode, fatal[mode].plantillas[i]).evaluate(e)).not.toBeNull();
+    const i = fatal.sim.plantillas.findIndex((p) => p.cap === 90);
+    const hit = [...shippedHits, { mode: 'sim' as const, i, e: stageSquad }];
+    expect(i).toBeGreaterThanOrEqual(0);
+    expect(stageSquad.ids.some((id) => ctx.pool.excludeIds.includes(id))).toBe(true);
+    for (const { mode, i: at, e } of hit) expect(bestRules(ctx, mode, fatal[mode].plantillas[at]).evaluate(e)).not.toBeNull();
   });
 });
 
