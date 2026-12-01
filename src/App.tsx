@@ -129,9 +129,12 @@ export function App() {
   const rollbackUpdate = async () => { if (window.zenfut) setUpdateStatus(await window.zenfut.updates.rollback()); };
   const changeSchedule = async (enabled: boolean) => { if (window.zenfut) setSchedule(await window.zenfut.updates.setSchedule(enabled)); };
 
+  // The entry (scroll to top, focus, reveal) runs when the page changes or the data first loads, not when the data is
+  // refreshed in place (e.g. the Fatal squads arriving), so the page keeps its scroll and focus and does not re-animate.
+  const dataReady = data !== null;
   useLayoutEffect(() => {
     const el = mainRef.current;
-    if (!el || !data) return undefined;
+    if (!el || !dataReady) return undefined;
     el.scrollTop = 0;
     el.focus({ preventScroll: true });
     if (prefersReducedMotion()) return undefined;
@@ -139,7 +142,7 @@ export function App() {
       gsap.fromTo('.reveal', { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: 'power2.out', stagger: 0.025 });
     }, el);
     return () => ctx.revert();
-  }, [page, data]);
+  }, [page, dataReady]);
 
   let content;
   if (error) content = <div className="loading" role="alert">Error al cargar los datos: {error}</div>;
