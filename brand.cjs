@@ -31,6 +31,8 @@ function load() {
     if (typeof raw[field] !== 'string' || raw[field].trim() === '') throw new Error(`brand: ${origin} is missing the string field "${field}"`);
   }
   if (typeof raw.isExample !== 'boolean') throw new Error(`brand: ${origin} is missing the boolean field "isExample"`);
+  // Optional: name of the game whose cards and designs the app shows, credited in Configuración > Acerca de.
+  if (raw.gameName !== undefined && typeof raw.gameName !== 'string') throw new Error(`brand: ${origin} has a non-string "gameName"`);
   return raw;
 }
 

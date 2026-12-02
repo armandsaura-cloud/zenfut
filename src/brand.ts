@@ -9,6 +9,8 @@ export interface Brand {
   readonly gameId: string;
   readonly cdnBase: string;
   readonly isExample: boolean;
+  /** Name of the game whose cards and designs the app shows (credited in Acerca de); absent in the example brand. */
+  readonly gameName?: string;
 }
 
 declare const __BRAND__: Brand;

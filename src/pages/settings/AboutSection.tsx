@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { APP_NAME, COPYRIGHT_LINE, DISCLAIMER_TEXT, LICENCE_TEXT } from './legal';
+import { BRAND } from '../../brand';
+import { APP_NAME, COPYRIGHT_LINE, DISCLAIMER_TEXT, LICENCE_TEXT, gameCreditText } from './legal';
 
 /** The running app's version, asked to the main process (desktop only; null in the web build or while unknown). */
 function useAppVersion(): string | null {
@@ -17,6 +18,7 @@ function useAppVersion(): string | null {
 /** Configuración > Acerca de: name, version, copyright, licence and the non-affiliation notice. */
 export function AboutSection() {
   const version = useAppVersion();
+  const credit = gameCreditText(BRAND.gameName);
   return (
     <>
       <dl className="settings-facts">
@@ -26,6 +28,7 @@ export function AboutSection() {
       <div className="settings-legal">
         <p className="settings-copyright">{COPYRIGHT_LINE}</p>
         <p>{LICENCE_TEXT}</p>
+        {credit && <p className="settings-credit">{credit}</p>}
         <p>{DISCLAIMER_TEXT}</p>
       </div>
     </>
