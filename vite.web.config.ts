@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { createRequire } from 'node:module';
+import { themeBoot } from './tools/themeBootPlugin';
 
 const brand = createRequire(import.meta.url)('./brand.cjs');
 
@@ -70,7 +71,8 @@ export function pwa(): Plugin {
 export default defineConfig({
   base: './',
   define: { __BRAND__: JSON.stringify(brand) },
-  plugins: [react(), pwa()],
+  // themeBoot first: its theme-boot.js must already be in the bundle when pwa() lists the offline shell.
+  plugins: [react(), themeBoot(brand.storagePrefix), pwa()],
   publicDir: false,
   build: { outDir: 'dist-web', assetsDir: 'app', emptyOutDir: true, chunkSizeWarningLimit: 1500 },
 });

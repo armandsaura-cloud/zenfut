@@ -1,25 +1,14 @@
 :root {
   color-scheme: dark;
-  /* ZENFUT gold & black. Variable names (--neon...) are kept from the old theme; they now hold the gold accent. */
-  --bg-0: #050403;
-  --bg-1: #0a0806;
-  --bg-2: #110d08;
-  --bg-3: #1a140c;
-  --surface: rgba(20, 15, 9, 0.72);
-  --line: rgba(227, 176, 75, 0.14);
-  --line-strong: rgba(227, 176, 75, 0.45);
-  --text: #f6efe2;
-  --text-2: #cbbd9f;
-  --text-3: #8e7e60;
-  /* Gold accent: main, light (highlights), deep (gradient end), soft (tinted backgrounds). */
-  --neon: #e3b04b;
-  --neon-light: #f6d58a;
-  --neon-2: #a8761f;
-  --neon-soft: rgba(227, 176, 75, 0.12);
-  /* Text/icon colour to put on top of a gold fill (contrast >= 9:1 on --neon, >= 4.8:1 on --neon-2). */
-  --on-neon: #1a1206;
-  --glow: 0 0 0 1px rgba(227, 176, 75, 0.35), 0 0 22px rgba(227, 176, 75, 0.2);
-  --glow-strong: 0 0 0 1px rgba(246, 213, 138, 0.6), 0 0 28px rgba(227, 176, 75, 0.4);
+  /* The app chrome colours (--bg-*, --surface, --line*, --text*, --neon*, --glow*...) are theme tokens: they live in
+     themes.css (generated from src/lib/theme), the original gold & black on :root, the other themes on [data-theme].
+     --neon is the theme's key colour, --neon-2 its accent, --neon-text the key when used as text, --on-neon the ink
+     on a key fill. */
+  /* Fixed gold of the game's own visuals (player stat colours, chemistry, ratings, game numerals): never themed. */
+  --gold: #e3b04b;
+  --gold-light: #f6d58a;
+  --gold-deep: #a8761f;
+  --gold-rgb: 227, 176, 75;
   --radius: 10px;
   --radius-sm: 6px;
   /* Apple look: real SF on iPhone/Mac, SF Pro if installed on a PC, otherwise the bundled Inter Variable (tuned to resemble it). */

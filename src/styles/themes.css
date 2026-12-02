@@ -1,0 +1,565 @@
+/* GENERATED from src/lib/theme (palettes.ts, tokens.ts, themeCss.ts): do not edit by hand.
+   Regenerate with `npx vitest run src/lib/theme -u`. Only app chrome colours live here (no fonts, cards or stats). */
+
+:root, [data-theme] {
+  --line: rgba(var(--neon-rgb), 0.14);
+  --line-strong: rgba(var(--neon-rgb), 0.45);
+  --neon-soft: rgba(var(--neon-rgb), 0.12);
+  --glow: 0 0 0 1px rgba(var(--neon-rgb), 0.35), 0 0 22px rgba(var(--neon-rgb), 0.2);
+  --glow-strong: 0 0 0 1px rgba(var(--neon-light-rgb), 0.6), 0 0 28px rgba(var(--neon-rgb), 0.4);
+}
+
+/* Oro ZENFUT: Original / negro y oro */
+:root, [data-theme='original'] {
+  --bg-0: #050403;
+  --bg-1: #0a0806;
+  --bg-2: #110d08;
+  --bg-3: #1a140c;
+  --surface: rgba(20, 15, 9, 0.72);
+  --text: #f6efe2;
+  --text-2: #cbbd9f;
+  --text-3: #8e7e60;
+  --neon: #e3b04b;
+  --neon-light: #f6d58a;
+  --neon-2: #a8761f;
+  --neon-text: #e3b04b;
+  --on-neon: #1a1206;
+  --neon-rgb: 227, 176, 75;
+  --neon-light-rgb: 246, 213, 138;
+  --neon-2-rgb: 168, 118, 31;
+  --flash-rgb: 255, 211, 107;
+  --flash-2-rgb: 255, 220, 130;
+  --sparkle-rgb: 255, 236, 170;
+  --sparkle-2: #fffbe8;
+  --bg-0-rgb: 5, 4, 3;
+  --bg-1-rgb: 10, 8, 6;
+  --deep-rgb: 8, 6, 4;
+  --well-rgb: 12, 9, 7;
+  --well-2-rgb: 14, 11, 8;
+  --raised-rgb: 19, 15, 10;
+  --raised-2-rgb: 26, 21, 14;
+  --raised-3-rgb: 34, 27, 18;
+  --raised-4-rgb: 48, 38, 22;
+  --tile-hi: #54503f;
+  --tile-lo: #25221c;
+  --tile-face-hi: #2a2721;
+  --tile-face-lo: #0d0b08;
+}
+
+/* Peacock: Exploración / mar */
+[data-theme='peacock'] {
+  --bg-0: #0b3d2e;
+  --bg-1: #0b3f31;
+  --bg-2: #0c4235;
+  --bg-3: #0d453a;
+  --surface: rgba(12, 67, 55, 0.72);
+  --text: #ffffff;
+  --text-2: #ced8d5;
+  --text-3: #99aea7;
+  --neon: #1c9bb8;
+  --neon-light: #82c8d8;
+  --neon-2: #3e5fd9;
+  --neon-text: #57b5ca;
+  --on-neon: #03120e;
+  --neon-rgb: 28, 155, 184;
+  --neon-light-rgb: 130, 200, 216;
+  --neon-2-rgb: 62, 95, 217;
+  --flash-rgb: 96, 185, 205;
+  --flash-2-rgb: 123, 197, 214;
+  --sparkle-rgb: 169, 217, 228;
+  --sparkle-2: #e8f5f8;
+  --bg-0-rgb: 11, 61, 46;
+  --bg-1-rgb: 11, 63, 49;
+  --deep-rgb: 7, 37, 28;
+  --well-rgb: 8, 46, 35;
+  --well-2-rgb: 9, 50, 38;
+  --raised-rgb: 12, 67, 54;
+  --raised-2-rgb: 13, 69, 58;
+  --raised-3-rgb: 13, 73, 64;
+  --raised-4-rgb: 14, 79, 72;
+  --tile-hi: #54776d;
+  --tile-lo: #285447;
+  --tile-face-hi: #305a4d;
+  --tile-face-lo: #124334;
+}
+
+/* Cherry Cola: Guerra / sangre */
+[data-theme='cherry-cola'] {
+  --bg-0: #2a0a0d;
+  --bg-1: #2e0d10;
+  --bg-2: #341013;
+  --bg-3: #3c1618;
+  --surface: rgba(55, 18, 21, 0.72);
+  --text: #ffe4e1;
+  --text-2: #d4b8b7;
+  --text-3: #a68888;
+  --neon: #f28b82;
+  --neon-light: #f8bfba;
+  --neon-2: #c0262e;
+  --neon-text: #f28b82;
+  --on-neon: #0d0304;
+  --neon-rgb: 242, 139, 130;
+  --neon-light-rgb: 248, 191, 186;
+  --neon-2-rgb: 192, 38, 46;
+  --flash-rgb: 246, 174, 168;
+  --flash-2-rgb: 247, 188, 183;
+  --sparkle-rgb: 250, 211, 208;
+  --sparkle-2: #fef3f3;
+  --bg-0-rgb: 42, 10, 13;
+  --bg-1-rgb: 46, 13, 16;
+  --deep-rgb: 25, 6, 8;
+  --well-rgb: 32, 8, 10;
+  --well-2-rgb: 34, 8, 11;
+  --raised-rgb: 54, 18, 20;
+  --raised-2-rgb: 60, 22, 24;
+  --raised-3-rgb: 68, 27, 28;
+  --raised-4-rgb: 80, 35, 35;
+  --tile-hi: #6a4b4d;
+  --tile-lo: #442426;
+  --tile-face-hi: #4a2b2d;
+  --tile-face-lo: #301113;
+}
+
+/* Midnight Bloom: Misterio / arte */
+[data-theme='midnight-bloom'] {
+  --bg-0: #0a0a1f;
+  --bg-1: #0f0c22;
+  --bg-2: #150e25;
+  --bg-3: #1d102a;
+  --surface: rgba(24, 15, 39, 0.72);
+  --text: #ffffff;
+  --text-2: #ceced2;
+  --text-3: #9898a1;
+  --neon: #e05297;
+  --neon-light: #eea0c6;
+  --neon-2: #7b2cbf;
+  --neon-text: #e05297;
+  --on-neon: #030309;
+  --neon-rgb: 224, 82, 151;
+  --neon-light-rgb: 238, 160, 198;
+  --neon-2-rgb: 123, 44, 191;
+  --flash-rgb: 233, 134, 182;
+  --flash-2-rgb: 237, 155, 195;
+  --sparkle-rgb: 243, 189, 215;
+  --sparkle-2: #fceef5;
+  --bg-0-rgb: 10, 10, 31;
+  --bg-1-rgb: 15, 12, 34;
+  --deep-rgb: 6, 6, 19;
+  --well-rgb: 8, 8, 23;
+  --well-2-rgb: 8, 8, 25;
+  --raised-rgb: 23, 14, 38;
+  --raised-2-rgb: 29, 16, 42;
+  --raised-3-rgb: 38, 19, 47;
+  --raised-4-rgb: 51, 24, 54;
+  --tile-hi: #545462;
+  --tile-lo: #27273a;
+  --tile-face-hi: #2f2f41;
+  --tile-face-lo: #111126;
+}
+
+/* Steel Sky: Neutral / moderno */
+[data-theme='steel-sky'] {
+  --bg-0: #0f172a;
+  --bg-1: #121a2d;
+  --bg-2: #161e31;
+  --bg-3: #1b2437;
+  --surface: rgba(24, 32, 51, 0.72);
+  --text: #ffffff;
+  --text-2: #cfd1d4;
+  --text-3: #9a9ea6;
+  --neon: #94a3b8;
+  --neon-light: #c4ccd8;
+  --neon-2: #cbd5e1;
+  --neon-text: #94a3b8;
+  --on-neon: #05070d;
+  --neon-rgb: 148, 163, 184;
+  --neon-light-rgb: 196, 204, 216;
+  --neon-2-rgb: 203, 213, 225;
+  --flash-rgb: 180, 191, 205;
+  --flash-2-rgb: 193, 202, 214;
+  --sparkle-rgb: 214, 220, 228;
+  --sparkle-2: #f4f6f8;
+  --bg-0-rgb: 15, 23, 42;
+  --bg-1-rgb: 18, 26, 45;
+  --deep-rgb: 9, 14, 25;
+  --well-rgb: 11, 17, 32;
+  --well-2-rgb: 12, 19, 34;
+  --raised-rgb: 23, 31, 51;
+  --raised-2-rgb: 27, 36, 55;
+  --raised-3-rgb: 32, 41, 60;
+  --raised-4-rgb: 40, 50, 69;
+  --tile-hi: #575d6a;
+  --tile-lo: #2c3344;
+  --tile-face-hi: #333a4a;
+  --tile-face-lo: #161e30;
+}
+
+/* Tropical Punch: Curiosidad / viral */
+[data-theme='tropical-punch'] {
+  --bg-0: #5a189a;
+  --bg-1: #5e1999;
+  --bg-2: #621b98;
+  --bg-3: #691d97;
+  --surface: rgba(101, 28, 152, 0.72);
+  --text: #ffe14d;
+  --text-2: #deb95c;
+  --text-3: #d6af60;
+  --neon: #ff4f79;
+  --neon-light: #ff9eb5;
+  --neon-2: #ff9f1c;
+  --neon-text: #ff95af;
+  --on-neon: #1b072e;
+  --neon-rgb: 255, 79, 121;
+  --neon-light-rgb: 255, 158, 181;
+  --neon-2-rgb: 255, 159, 28;
+  --flash-rgb: 255, 132, 161;
+  --flash-2-rgb: 255, 153, 177;
+  --sparkle-rgb: 255, 188, 204;
+  --sparkle-2: #ffedf2;
+  --bg-0-rgb: 90, 24, 154;
+  --bg-1-rgb: 94, 25, 153;
+  --deep-rgb: 54, 14, 92;
+  --well-rgb: 68, 18, 116;
+  --well-2-rgb: 74, 20, 126;
+  --raised-rgb: 100, 27, 152;
+  --raised-2-rgb: 105, 29, 151;
+  --raised-3-rgb: 111, 31, 150;
+  --raised-4-rgb: 121, 34, 148;
+  --tile-hi: #8c5483;
+  --tile-lo: #6e3091;
+  --tile-face-hi: #73368e;
+  --tile-face-lo: #5f1e98;
+}
+
+/* Volcanic: Destrucción / fuego */
+[data-theme='volcanic'] {
+  --bg-0: #0d0d0d;
+  --bg-1: #120e0d;
+  --bg-2: #19100e;
+  --bg-3: #23120e;
+  --surface: rgba(29, 16, 14, 0.72);
+  --text: #ffffff;
+  --text-2: #cfcfcf;
+  --text-3: #999999;
+  --neon: #ff401c;
+  --neon-light: #ff9682;
+  --neon-2: #ffb347;
+  --neon-text: #ff401c;
+  --on-neon: #040404;
+  --neon-rgb: 255, 64, 28;
+  --neon-light-rgb: 255, 150, 130;
+  --neon-2-rgb: 255, 179, 71;
+  --flash-rgb: 255, 121, 96;
+  --flash-2-rgb: 255, 144, 123;
+  --sparkle-rgb: 255, 182, 169;
+  --sparkle-2: #ffece8;
+  --bg-0-rgb: 13, 13, 13;
+  --bg-1-rgb: 18, 14, 13;
+  --deep-rgb: 8, 8, 8;
+  --well-rgb: 10, 10, 10;
+  --well-2-rgb: 11, 11, 11;
+  --raised-rgb: 28, 16, 14;
+  --raised-2-rgb: 35, 18, 14;
+  --raised-3-rgb: 44, 20, 15;
+  --raised-4-rgb: 59, 23, 16;
+  --tile-hi: #565656;
+  --tile-lo: #2a2a2a;
+  --tile-face-hi: #313131;
+  --tile-face-lo: #141414;
+}
+
+/* Matcha Latte: Naturaleza */
+[data-theme='matcha-latte'] {
+  --bg-0: #24452c;
+  --bg-1: #27482e;
+  --bg-2: #2b4c30;
+  --bg-3: #305133;
+  --surface: rgba(45, 78, 49, 0.72);
+  --text: #f7f3e3;
+  --text-2: #cdd0be;
+  --text-3: #b3bca8;
+  --neon: #a9c97a;
+  --neon-light: #d0e1b6;
+  --neon-2: #dce6b8;
+  --neon-text: #a9c97a;
+  --on-neon: #0b150d;
+  --neon-rgb: 169, 201, 122;
+  --neon-light-rgb: 208, 225, 182;
+  --neon-2-rgb: 220, 230, 184;
+  --flash-rgb: 195, 217, 162;
+  --flash-2-rgb: 205, 224, 178;
+  --sparkle-rgb: 222, 234, 204;
+  --sparkle-2: #f6faf2;
+  --bg-0-rgb: 36, 69, 44;
+  --bg-1-rgb: 39, 72, 46;
+  --deep-rgb: 22, 41, 26;
+  --well-rgb: 27, 52, 33;
+  --well-2-rgb: 30, 57, 36;
+  --raised-rgb: 44, 77, 49;
+  --raised-2-rgb: 48, 81, 51;
+  --raised-3-rgb: 53, 86, 54;
+  --raised-4-rgb: 61, 94, 59;
+  --tile-hi: #637963;
+  --tile-lo: #3d5a42;
+  --tile-face-hi: #445f47;
+  --tile-face-lo: #2a4a31;
+}
+
+/* Deep Ocean: Narrada / documental */
+[data-theme='deep-ocean'] {
+  --bg-0: #0a1a4a;
+  --bg-1: #0b1d4d;
+  --bg-2: #0c2051;
+  --bg-3: #0d2557;
+  --surface: rgba(12, 34, 83, 0.72);
+  --text: #ffffff;
+  --text-2: #ced1db;
+  --text-3: #989fb3;
+  --neon: #2a8fd8;
+  --neon-light: #8ac1ea;
+  --neon-2: #7fd4f5;
+  --neon-text: #3796da;
+  --on-neon: #030816;
+  --neon-rgb: 42, 143, 216;
+  --neon-light-rgb: 138, 193, 234;
+  --neon-2-rgb: 127, 212, 245;
+  --flash-rgb: 106, 177, 228;
+  --flash-2-rgb: 131, 190, 232;
+  --sparkle-rgb: 174, 212, 240;
+  --sparkle-2: #eaf4fb;
+  --bg-0-rgb: 10, 26, 74;
+  --bg-1-rgb: 11, 29, 77;
+  --deep-rgb: 6, 16, 44;
+  --well-rgb: 8, 20, 56;
+  --well-2-rgb: 8, 21, 61;
+  --raised-rgb: 12, 33, 83;
+  --raised-2-rgb: 13, 37, 87;
+  --raised-3-rgb: 14, 41, 92;
+  --raised-4-rgb: 16, 48, 101;
+  --tile-hi: #545f80;
+  --tile-lo: #273560;
+  --tile-face-hi: #2f3c65;
+  --tile-face-lo: #11214f;
+}
+
+/* Neon Citrus: Acción / comercio */
+[data-theme='neon-citrus'] {
+  --bg-0: #0a5c7a;
+  --bg-1: #0e5f79;
+  --bg-2: #136478;
+  --bg-3: #1a6a76;
+  --surface: rgba(21, 102, 119, 0.72);
+  --text: #f4ff61;
+  --text-2: #dff163;
+  --text-3: #d1e765;
+  --neon: #b8f94a;
+  --neon-light: #d8fc9b;
+  --neon-2: #4fe08a;
+  --neon-text: #b8f94a;
+  --on-neon: #031c25;
+  --neon-rgb: 184, 249, 74;
+  --neon-light-rgb: 216, 252, 155;
+  --neon-2-rgb: 79, 224, 138;
+  --flash-rgb: 205, 251, 128;
+  --flash-2-rgb: 214, 252, 150;
+  --sparkle-rgb: 228, 253, 186;
+  --sparkle-2: #f8feed;
+  --bg-0-rgb: 10, 92, 122;
+  --bg-1-rgb: 14, 95, 121;
+  --deep-rgb: 6, 55, 73;
+  --well-rgb: 8, 69, 92;
+  --well-2-rgb: 8, 75, 100;
+  --raised-rgb: 20, 101, 119;
+  --raised-2-rgb: 26, 106, 118;
+  --raised-3-rgb: 33, 112, 116;
+  --raised-4-rgb: 43, 122, 113;
+  --tile-hi: #508d73;
+  --tile-lo: #267077;
+  --tile-face-hi: #2d7476;
+  --tile-face-lo: #116179;
+}
+
+/* Coral Reef: Romance / drama */
+[data-theme='coral-reef'] {
+  --bg-0: #6b1e4f;
+  --bg-1: #6e204f;
+  --bg-2: #722250;
+  --bg-3: #782551;
+  --surface: rgba(117, 35, 80, 0.72);
+  --text: #ffe5d9;
+  --text-2: #e1bdbd;
+  --text-3: #d1a7ae;
+  --neon: #ff6f61;
+  --neon-light: #ffb0a8;
+  --neon-2: #e63e6d;
+  --neon-text: #ff948a;
+  --on-neon: #200918;
+  --neon-rgb: 255, 111, 97;
+  --neon-light-rgb: 255, 176, 168;
+  --neon-2-rgb: 230, 62, 109;
+  --flash-rgb: 255, 154, 144;
+  --flash-2-rgb: 255, 171, 163;
+  --sparkle-rgb: 255, 200, 195;
+  --sparkle-2: #fff1ef;
+  --bg-0-rgb: 107, 30, 79;
+  --bg-1-rgb: 110, 32, 79;
+  --deep-rgb: 64, 18, 47;
+  --well-rgb: 80, 23, 59;
+  --well-2-rgb: 88, 25, 65;
+  --raised-rgb: 116, 35, 80;
+  --raised-2-rgb: 120, 37, 81;
+  --raised-3-rgb: 126, 41, 81;
+  --raised-4-rgb: 135, 45, 82;
+  --tile-hi: #975a78;
+  --tile-lo: #7d3660;
+  --tile-face-hi: #813c64;
+  --tile-face-lo: #6f2453;
+}
+
+/* Lilac Haze: Mito / magia */
+[data-theme='lilac-haze'] {
+  --bg-0: #3b2e9e;
+  --bg-1: #3e30a0;
+  --bg-2: #4134a3;
+  --bg-3: #4638a7;
+  --surface: rgba(67, 53, 164, 0.72);
+  --text: #ffffff;
+  --text-2: #d8d5ec;
+  --text-3: #bab5dd;
+  --neon: #b49cff;
+  --neon-light: #d6c9ff;
+  --neon-2: #dcc8ff;
+  --neon-text: #c2aeff;
+  --on-neon: #120e2f;
+  --neon-rgb: 180, 156, 255;
+  --neon-light-rgb: 214, 201, 255;
+  --neon-2-rgb: 220, 200, 255;
+  --flash-rgb: 203, 186, 255;
+  --flash-2-rgb: 212, 198, 255;
+  --sparkle-rgb: 227, 217, 255;
+  --sparkle-2: #f8f5ff;
+  --bg-0-rgb: 59, 46, 158;
+  --bg-1-rgb: 62, 48, 160;
+  --deep-rgb: 35, 28, 95;
+  --well-rgb: 44, 35, 119;
+  --well-2-rgb: 48, 38, 130;
+  --raised-rgb: 66, 53, 164;
+  --raised-2-rgb: 70, 56, 167;
+  --raised-3-rgb: 75, 60, 171;
+  --raised-4-rgb: 82, 67, 176;
+  --tile-hi: #766dbb;
+  --tile-lo: #5347aa;
+  --tile-face-hi: #584dad;
+  --tile-face-lo: #4134a1;
+}
+
+/* Aurora Night: Misterio / noche */
+[data-theme='aurora-night'] {
+  --bg-0: #0b1033;
+  --bg-1: #0c1536;
+  --bg-2: #0e1b39;
+  --bg-3: #11243f;
+  --surface: rgba(15, 31, 59, 0.72);
+  --text: #d6ffe9;
+  --text-2: #adcfc5;
+  --text-3: #819b9d;
+  --neon: #4ff0b4;
+  --neon-light: #9ef7d6;
+  --neon-2: #2e8bc0;
+  --neon-text: #4ff0b4;
+  --on-neon: #03050f;
+  --neon-rgb: 79, 240, 180;
+  --neon-light-rgb: 158, 247, 214;
+  --neon-2-rgb: 46, 139, 192;
+  --flash-rgb: 132, 245, 203;
+  --flash-2-rgb: 153, 246, 212;
+  --sparkle-rgb: 188, 249, 227;
+  --sparkle-2: #edfef8;
+  --bg-0-rgb: 11, 16, 51;
+  --bg-1-rgb: 12, 21, 54;
+  --deep-rgb: 7, 10, 31;
+  --well-rgb: 8, 12, 38;
+  --well-2-rgb: 9, 13, 42;
+  --raised-rgb: 15, 29, 59;
+  --raised-2-rgb: 17, 36, 63;
+  --raised-3-rgb: 20, 45, 68;
+  --raised-4-rgb: 24, 59, 76;
+  --tile-hi: #48586a;
+  --tile-lo: #232d49;
+  --tile-face-hi: #29344e;
+  --tile-face-lo: #111738;
+}
+
+/* Mango Tango: Ascenso / oro */
+[data-theme='mango-tango'] {
+  --bg-0: #8e1f4a;
+  --bg-1: #90214a;
+  --bg-2: #942449;
+  --bg-3: #982949;
+  --surface: rgba(149, 38, 73, 0.72);
+  --text: #fff1b8;
+  --text-2: #e8c7a2;
+  --text-3: #e6c19f;
+  --neon: #ff8a3d;
+  --neon-light: #ffbf94;
+  --neon-2: #ffc24b;
+  --neon-text: #ffb98b;
+  --on-neon: #2b0916;
+  --neon-rgb: 255, 138, 61;
+  --neon-light-rgb: 255, 191, 148;
+  --neon-2-rgb: 255, 194, 75;
+  --flash-rgb: 255, 173, 119;
+  --flash-2-rgb: 255, 187, 142;
+  --sparkle-rgb: 255, 211, 181;
+  --sparkle-2: #fff3ec;
+  --bg-0-rgb: 142, 31, 74;
+  --bg-1-rgb: 144, 33, 74;
+  --deep-rgb: 85, 19, 44;
+  --well-rgb: 107, 23, 56;
+  --well-2-rgb: 116, 25, 61;
+  --raised-rgb: 149, 37, 73;
+  --raised-2-rgb: 152, 41, 73;
+  --raised-3-rgb: 157, 45, 72;
+  --raised-4-rgb: 163, 51, 72;
+  --tile-hi: #b05e6b;
+  --tile-lo: #9c3857;
+  --tile-face-hi: #9f3f5b;
+  --tile-face-lo: #91254d;
+}
+
+/* Gold: Riqueza / economía */
+[data-theme='gold'] {
+  --bg-0: #4a3210;
+  --bg-1: #4d3512;
+  --bg-2: #513914;
+  --bg-3: #573e18;
+  --surface: rgba(84, 59, 22, 0.72);
+  --text: #f6e7b8;
+  --text-2: #d4c396;
+  --text-3: #bfad82;
+  --neon: #ddb866;
+  --neon-light: #ecd8ab;
+  --neon-2: #a87b2c;
+  --neon-text: #ddb866;
+  --on-neon: #160f05;
+  --neon-rgb: 221, 184, 102;
+  --neon-light-rgb: 236, 216, 171;
+  --neon-2-rgb: 168, 123, 44;
+  --flash-rgb: 231, 205, 148;
+  --flash-2-rgb: 235, 214, 166;
+  --sparkle-rgb: 242, 228, 197;
+  --sparkle-2: #fcf8f0;
+  --bg-0-rgb: 74, 50, 16;
+  --bg-1-rgb: 77, 53, 18;
+  --deep-rgb: 44, 30, 10;
+  --well-rgb: 56, 38, 12;
+  --well-2-rgb: 61, 41, 13;
+  --raised-rgb: 83, 58, 21;
+  --raised-2-rgb: 87, 62, 24;
+  --raised-3-rgb: 93, 67, 27;
+  --raised-4-rgb: 102, 75, 32;
+  --tile-hi: #7e6842;
+  --tile-lo: #5f4824;
+  --tile-face-hi: #644d29;
+  --tile-face-lo: #4f3715;
+}

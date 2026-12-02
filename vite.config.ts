@@ -2,6 +2,7 @@ import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { createRequire } from 'node:module';
+import { themeBoot } from './tools/themeBootPlugin';
 
 const brand = createRequire(import.meta.url)('./brand.cjs');
 /** Scheme of the desktop app's resource protocol (see electron/main.cjs). */
@@ -34,7 +35,7 @@ function cspForBuild(): Plugin {
 export default defineConfig({
   base: './',
   define: { __BRAND__: JSON.stringify(brand) },
-  plugins: [react(), cspForBuild()],
+  plugins: [react(), cspForBuild(), themeBoot(brand.storagePrefix)],
   publicDir: false,
   server: { port: 5173, strictPort: true },
   build: { outDir: 'dist', emptyOutDir: true, chunkSizeWarningLimit: 1500 },

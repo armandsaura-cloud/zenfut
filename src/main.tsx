@@ -18,7 +18,11 @@ import { initFatalCache } from './lib/fatal/fatalCache';
 import { initUserData } from './lib/storage/userData';
 import { IS_WEB } from './lib/platform/platform';
 import { startCloudSync } from './lib/sync/syncRuntime';
+import { browserStorage } from './lib/storage/browserStorage';
+import { applyTheme, readThemePreference } from './lib/theme/themePreference';
 
+// theme-boot.js already set html[data-theme] before the first paint; this also tints the theme-color meta tag.
+applyTheme(readThemePreference(browserStorage()));
 initPressMotion();
 initBoxMotion();
 
