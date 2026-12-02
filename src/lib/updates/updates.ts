@@ -4,7 +4,8 @@ import type { RunResult, UpdateState } from '../../updater/runner';
 /** fatalPending: the default Fatal squads of the data in use are still being computed by the main process. */
 export type UpdateStatus = UpdateState & { active: boolean; fatalPending?: boolean };
 export interface ScheduleInfo { supported: boolean; enabled: boolean; error?: string | null }
-export interface UpdateEvent { result: RunResult | null; status: UpdateStatus }
+/** sbcSolutions: the main process has just (re)written sbc_solutions.json of the data in use (electron/sbcPrecompute.cjs). */
+export interface UpdateEvent { result: RunResult | null; status: UpdateStatus; sbcSolutions?: boolean }
 export interface UpdatesBridge {
   status(): Promise<UpdateStatus>;
   run(): Promise<RunResult>;
@@ -34,6 +35,10 @@ export function resultText(r: RunResult): string {
 /** The data in use changed after the window loaded it (an update arrived or was undone): offer to reload. */
 export const needsReload = (loaded: UpdateStatus | null, now: UpdateStatus): boolean =>
   loaded !== null && (loaded.active !== now.active || (now.active && loaded.current !== now.current));
+
+/** SBC solutions of the version already loaded were computed in the background: the page fetches the file (no reload). */
+export const sbcSolutionsArrived = (loaded: UpdateStatus | null, event: UpdateEvent): boolean =>
+  event.sbcSolutions === true && !needsReload(loaded, event.status);
 
 /** The default Fatal squads of the version already loaded have just been computed: the page fetches them (no reload). */
 export const fatalSquadsArrived = (loaded: UpdateStatus | null, now: UpdateStatus): boolean =>

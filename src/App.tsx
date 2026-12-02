@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { BreathLoader } from './components/BreathLoader';
 import { TitleBar } from './components/TitleBar';
 import { Sidebar } from './components/Sidebar';
-import { loadData, loadFatalSquads, loadMeta } from './data/store';
+import { loadData, loadFatalSquads, loadMeta, loadSbcSolutions } from './data/store';
 import { IS_WEB, dataDateLabel } from './lib/platform/platform';
 import type { DataBundle } from './data/types';
 import type { PageId } from './pages/registry';
@@ -24,7 +24,7 @@ import { configureFatalSquads } from './pages/generator/fatalSquadsService';
 import { UpdatePanel } from './components/UpdatePanel';
 import { SyncPanel } from './components/SyncPanel';
 import { getCloudSync } from './lib/sync/syncRuntime';
-import { fatalSquadsArrived, needsReload, resultText, type ScheduleInfo, type UpdateStatus } from './lib/updates/updates';
+import { fatalSquadsArrived, needsReload, resultText, sbcSolutionsArrived, type ScheduleInfo, type UpdateStatus } from './lib/updates/updates';
 import type { RunResult } from './updater/runner';
 
 /** Pages that fill the whole main area and scroll internally (the page itself must not scroll). */
@@ -83,8 +83,15 @@ export function App() {
     const unsubscribe = window.zenfut?.onShotNavigate((p) => {
       if (PAGES.some((d) => d.id === p)) setPage(p as PageId);
     });
-    const unsubscribeUpdate = window.zenfut?.updates.onChange(({ status }) => {
+    const unsubscribeUpdate = window.zenfut?.updates.onChange((event) => {
+      const { status } = event;
       const loaded = statusRef.current;
+      // SBCs the main process just solved in the background: the SBC page opens them ready, without a reload.
+      if (sbcSolutionsArrived(loaded, event)) {
+        loadSbcSolutions()
+          .then((sbcSolutions) => { if (!cancelled && sbcSolutions) setData((d) => (d ? { ...d, sbcSolutions } : d)); })
+          .catch(() => undefined);
+      }
       if (needsReload(loaded, status)) setReloadReady(true);
       if (!fatalSquadsArrived(loaded, status)) {
         setUpdateStatus(status);

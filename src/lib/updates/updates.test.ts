@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RunResult } from '../../updater/runner';
-import { fatalSquadsArrived, footerText, formatWhen, needsReload, resultText, type UpdateStatus } from './updates';
+import { fatalSquadsArrived, footerText, formatWhen, needsReload, resultText, sbcSolutionsArrived, type UpdateStatus } from './updates';
 
 const status = (over: Partial<UpdateStatus>): UpdateStatus => ({
   current: null, previous: null, baseBundle: 'b', configId: null, gameVersionSeen: null, standardSeen: null, fatalSeen: null, objectivesSeen: null, sourcesSeen: null, fatalSquadsVersion: null, packageSequence: null,
@@ -45,5 +45,14 @@ describe('update status texts', () => {
     // Another version arrived meanwhile: that is a reload, not just the squads.
     expect(fatalSquadsArrived(pending, status({ active: true, current: 'v2', fatalPending: false }))).toBe(false);
     expect(fatalSquadsArrived(null, ready)).toBe(false);
+  });
+
+  it('tells when the SBC solutions of the data already loaded were completed in the background (fetched, no reload)', () => {
+    const v1 = status({ active: true, current: 'v1' });
+    expect(sbcSolutionsArrived(v1, { result: null, status: v1, sbcSolutions: true })).toBe(true);
+    expect(sbcSolutionsArrived(null, { result: null, status: v1, sbcSolutions: true })).toBe(true);
+    expect(sbcSolutionsArrived(v1, { result: null, status: v1 })).toBe(false);
+    // They belong to another version than the loaded one: the page offers a reload instead.
+    expect(sbcSolutionsArrived(v1, { result: null, status: status({ active: true, current: 'v2' }), sbcSolutions: true })).toBe(false);
   });
 });

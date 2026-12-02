@@ -37,6 +37,8 @@ export async function loadFreshOptionalJson(file: string): Promise<unknown> {
 export const loadMeta = (): Promise<unknown> => getOptionalJson('meta.json');
 /** The default Fatal squads again, fresh (they are written to the update in use after the page loaded it). */
 export const loadFatalSquads = (): Promise<unknown> => getOptionalJson('fatal_squads.json', { cache: 'no-store' });
+/** The SBC solutions again, fresh (the main process completes them in the update in use after the page loaded them). */
+export const loadSbcSolutions = (): Promise<unknown> => loadFreshOptionalJson('sbc_solutions.json');
 
 export function rowsToPlayers(cols: string[], rows: unknown[][]): Player[] {
   return rows.map((row) => {
