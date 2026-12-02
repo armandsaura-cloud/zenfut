@@ -185,7 +185,7 @@ function disposeRun(run: Run, restoreSheet: boolean): void {
   }
   const s = run.sheet;
   if (restoreSheet && s?.panel.isConnected) {
-    gsap.set(s.panel, { clearProps: 'opacity,transform' });
+    gsap.set(s.panel, { clearProps: 'opacity,transform,willChange' });
     gsap.set(s.backdrop, { clearProps: 'opacity' });
     s.card.style.removeProperty('opacity');
     s.panel.removeAttribute('inert');

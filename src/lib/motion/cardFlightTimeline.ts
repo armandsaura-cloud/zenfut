@@ -82,6 +82,10 @@ export function buildFlightTimeline(i: TimelineInput): FlightTimeline {
   tl.to(l.hold, { scale: plan.peakScale, duration: t.tornado, ease: 'power2.in' }, t.lift);
   tl.to(l.glow, { opacity: 0.9, scale: 1.3, duration: t.tornado, ease: 'power2.in' }, t.lift);
   addRings(tl, l.rings, t.lift, t.tornado);
+  // The hidden sheet gets its own layer while the card whirls (the GPU is idle then), so it is rastered now and not all at
+  // once in the frame of the impact, when it appears (that frame used to stutter). Cleared when the flight ends.
+  // Opacity only: a will-change: transform layer would keep the raster of the 0.95 scale and look soft once it is at 1.
+  tl.set(sheet.panel, { willChange: 'opacity' }, t.lift);
 
   // ---- slam
   const end = plan.end;
