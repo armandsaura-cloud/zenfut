@@ -179,5 +179,5 @@ describe('hard SBCs (chemistry 33 puzzles, specific players, untradable card typ
     // Without the card-type condition, untradable cards stay out.
     const plain = sbc({ conditions: [cond('color', 'min', 0, 'test_nominee'), cond('players', 'exactly', 3)] });
     expect(solveSbc([...players, ...special], formations, plain).solutions.flatMap((s) => s.players).some((p) => !p.tradable)).toBe(false);
-  });
+  }, 30_000); // two full solves over the whole card list: ~4-8 s depending on how busy the PC is
 });
