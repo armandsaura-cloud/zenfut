@@ -3,7 +3,7 @@
    Default (Jugadores): the digits are FILLED with the tier colour (a little brighter), with a darker outline of the same
    hue, a soft glow and a top shine. The gold points numeral (.pts-num-v) keeps its dark interior + gold outline. */
 .gnum {
-  --gn: var(--c, var(--neon, #e3b04b));
+  --gn: var(--c, var(--gold));
   --gn-fill: color-mix(in srgb, var(--gn) 82%, #fff 18%);
   --gn-edge: color-mix(in srgb, var(--gn) 45%, #000);
   /* line-height 1 + a little block padding: the box must hold the whole glyph, or the ::after shine (clipped to the box)

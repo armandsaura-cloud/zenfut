@@ -66,7 +66,7 @@
 /* Not done yet: dimmed numeral and a thin gold ring that breathes. */
 .fpn-slot.pending .fpn-num, .fpn-slot.pending .fpn-num-text { opacity: 0.45; }
 .fpn-slot.pending:not(.on) .fpn-ring {
-  inset: 1px; opacity: 0.8; transform: none; border: 1px solid var(--neon); box-shadow: 0 0 6px rgba(227, 176, 75, 0.45);
+  inset: 1px; opacity: 0.8; transform: none; border: 1px solid var(--neon); box-shadow: 0 0 6px rgba(var(--neon-rgb), 0.45);
   animation: fpn-breath 1.8s var(--fpn-ease) infinite;
 }
 @keyframes fpn-breath { 0%, 100% { opacity: 0.35; transform: scale(0.97); } 50% { opacity: 0.95; transform: scale(1.03); } }

@@ -3,5 +3,5 @@
   display: inline-block; padding-right: 0.08em; font: italic 800 1em/1 var(--font-display); letter-spacing: -0.01em;
   background: linear-gradient(180deg, var(--neon-light) 0%, var(--neon) 48%, var(--neon-2) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 8px rgba(227, 176, 75, 0.35));
+  filter: drop-shadow(0 0 8px rgba(var(--neon-rgb), 0.35));
 }

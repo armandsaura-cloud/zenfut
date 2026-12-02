@@ -3,13 +3,14 @@
    the page blur is a STATIC backdrop-filter whose opacity animates, the glows are pre-softened radial gradients. */
 
 :root {
-  /* ---- AURORA COLOURS: the ONLY place to change them. Gold + black (user's choice, 26-11-2026). No white, no copper. ---- */
-  --aurora-gold: #e3b04b;
-  --aurora-gold-light: #ffd36b; /* hot line of the crest, rim highlight */
-  --aurora-amber: #b8791f; /* haze above the crest */
-  --aurora-bronze: #5a3a0c; /* core of the horizon band */
+  /* ---- AURORA COLOURS: the ONLY place to change them. Theme key + black (gold + black in the original theme, user's
+     choice 26-11-2026). No white, no copper. ---- */
+  --aurora-gold: var(--neon);
+  --aurora-gold-light: rgb(var(--flash-rgb)); /* hot line of the crest, rim highlight */
+  --aurora-amber: color-mix(in srgb, var(--neon-2) 86%, var(--neon)); /* haze above the crest */
+  --aurora-bronze: color-mix(in srgb, var(--neon-2) 52%, #000); /* core of the horizon band */
   --aurora-black: #000;
-  --aurora-ink: #0b0906;
+  --aurora-ink: rgb(var(--well-rgb));
   /* Moving border (detail hero and the lifted card): black with a gold comet; light-gold highlight at its head. */
   --aurora-rim: conic-gradient(var(--aurora-ink) 0deg, var(--aurora-amber) 50deg, var(--aurora-gold) 100deg, var(--aurora-gold-light) 140deg,
     var(--aurora-gold) 175deg, var(--aurora-amber) 225deg, var(--aurora-ink) 290deg, var(--aurora-ink) 360deg);
@@ -21,7 +22,7 @@
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; pointer-events: none; opacity: 0;
   /* Strong enough that the page swap under the closed shutter cannot be seen (user, 28-11-2026: "que no se vea cuando
      cambia de pantalla"); still a static filter, only the layer's opacity animates. */
-  background: rgba(5, 4, 3, 0.86);
+  background: rgba(var(--bg-0-rgb), 0.86);
   -webkit-backdrop-filter: blur(28px) saturate(0.8); backdrop-filter: blur(28px) saturate(0.8);
 }
 /* ---- Stage: perspective for the tilt. The card sits at the exact rect of the pressed element. ---- */
@@ -33,13 +34,13 @@
 /* Real shadow under the lifted card: a pre-softened gradient (no filter), only its opacity/scale move. */
 .aurora-shadow {
   position: absolute; inset: -9% -7% -13% -7%; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(227, 176, 75, 0.07) 72%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(var(--neon-rgb), 0.07) 72%, transparent 100%);
   transform: translateY(5%);
 }
 /* Specular sheen across the card face (gold, never white): a wide gradient that slides with the tilt. */
 .aurora-sheen {
   position: absolute; top: 0; bottom: 0; left: -60%; width: 220%; pointer-events: none; will-change: transform, opacity;
-  background: linear-gradient(105deg, transparent 32%, rgba(227, 176, 75, 0.1) 42%, rgba(255, 211, 107, 0.34) 49%, rgba(255, 211, 107, 0.1) 56%, transparent 66%);
+  background: linear-gradient(105deg, transparent 32%, rgba(var(--neon-rgb), 0.1) 42%, rgba(var(--flash-rgb), 0.34) 49%, rgba(var(--flash-rgb), 0.1) 56%, transparent 66%);
 }
 .aurora-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; isolation: isolate; }
 .aurora-clip > * { will-change: opacity; }
@@ -57,7 +58,7 @@
   animation: hero-rim-spin 6s linear infinite;
 }
 .aurora-rim { padding: 3px; z-index: 2; }
-.fg-hero { box-shadow: 0 0 22px rgba(227, 176, 75, 0.14); }
+.fg-hero { box-shadow: 0 0 22px rgba(var(--neon-rgb), 0.14); }
 @keyframes hero-rim-spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 @keyframes aurora-fade-in { from { opacity: 0; } to { opacity: 1; } }
 

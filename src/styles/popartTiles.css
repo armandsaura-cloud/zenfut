@@ -4,22 +4,22 @@
 
 .nav-tile {
   --tile: 30px; position: relative; flex: none; width: var(--tile); height: var(--tile); border-radius: calc(var(--tile) * 0.32);
-  overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #54503f, #25221c);
+  overflow: hidden; isolation: isolate; background: linear-gradient(160deg, var(--tile-hi), var(--tile-lo));
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(0, 0, 0, 0.35);
   transition: box-shadow 0.25s var(--ease);
 }
 /* FOLLOW THE LIGHT: a conic highlight rotating behind the face, visible only in the 1.5px border band. */
 .nav-tile::before {
   content: ''; position: absolute; inset: -55%; z-index: 0; opacity: var(--pa-light, 0);
-  background: conic-gradient(from 0deg, transparent 0 55%, rgba(246, 213, 138, 0.2) 63%, #f6d58a 86%, #fffbe8 96%, transparent 100%);
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(var(--neon-light-rgb), 0.2) 63%, var(--neon-light) 86%, var(--sparkle-2) 96%, transparent 100%);
   animation: var(--a-light, none); transition: opacity 0.25s var(--ease);
 }
 .nav-tile-face {
   position: absolute; inset: 1.5px; z-index: 1; border-radius: calc(var(--tile) * 0.32 - 1.5px);
-  background: radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.13), transparent 58%), linear-gradient(165deg, #2a2721, #0d0b08);
+  background: radial-gradient(120% 80% at 30% 0%, rgba(255, 255, 255, 0.13), transparent 58%), linear-gradient(165deg, var(--tile-face-hi), var(--tile-face-lo));
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -7px 10px rgba(0, 0, 0, 0.45);
 }
-.nav-item.active .nav-tile { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(227, 176, 75, 0.55), 0 0 14px rgba(227, 176, 75, 0.45); }
+.nav-item.active .nav-tile { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(var(--neon-rgb), 0.55), 0 0 14px rgba(var(--neon-rgb), 0.45); }
 .pa-art-box { position: absolute; inset: 14%; z-index: 2; display: grid; place-items: center; perspective: 90px; }
 .nav-item .nav-tile .pa-art {
   grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none;

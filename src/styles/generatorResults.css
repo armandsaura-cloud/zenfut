@@ -3,12 +3,12 @@
 .gen-result.stale { opacity: 0.45; pointer-events: none; }
 .gen-empty { display: grid; place-items: center; align-content: center; gap: 12px; min-height: 340px; padding: 40px 28px; text-align: center; color: var(--text-2); }
 .gen-empty p { margin: 0; max-width: 460px; }
-.gen-empty b { color: var(--neon); }
+.gen-empty b { color: var(--neon-text); }
 .gen-warning { padding: 20px 22px; border-color: rgba(255, 162, 60, 0.55); background: rgba(255, 162, 60, 0.07); color: var(--text-2); }
 .gen-warning p { margin: 0 0 6px; }
 .gen-warning .gen-h2 { color: #ffa23c; }
 .gen-note {
-  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid rgba(227,176,75, 0.3);
+  margin: 0; padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid rgba(var(--neon-rgb), 0.3);
   background: var(--neon-soft); color: var(--text-2); font-size: 13px;
 }
 .gen-h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
@@ -22,13 +22,13 @@
   color: var(--text-2); text-align: left; cursor: pointer;
   transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease), background 0.18s var(--ease);
 }
-.gen-option:hover { border-color: rgba(227,176,75, 0.35); }
+.gen-option:hover { border-color: rgba(var(--neon-rgb), 0.35); }
 .gen-option.on { border-color: var(--line-strong); background: var(--neon-soft); box-shadow: var(--glow); }
 .gen-option-name { grid-area: name; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
 .gen-option-win { grid-area: win; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--text); }
-.gen-option.on .gen-option-win { color: var(--neon); text-shadow: 0 0 12px rgba(227,176,75, 0.5); }
+.gen-option.on .gen-option-win { color: var(--neon-text); text-shadow: 0 0 12px rgba(var(--neon-rgb), 0.5); }
 .gen-option-sub { grid-area: sub; color: var(--text-3); font-size: 11px; }
-.gen-wdl { grid-area: bar; display: flex; gap: 2px; height: 6px; margin-top: 7px; border-radius: 6px; overflow: hidden; background: rgba(227,176,75, 0.12); }
+.gen-wdl { grid-area: bar; display: flex; gap: 2px; height: 6px; margin-top: 7px; border-radius: 6px; overflow: hidden; background: rgba(var(--neon-rgb), 0.12); }
 .gen-wdl span { min-width: 0; }
 .gen-wdl .win { background: var(--win); }
 .gen-wdl .draw { background: var(--draw); }
@@ -44,11 +44,11 @@
 .gen-stage .gen-pitch { width: 100%; }
 .gen-pitch {
   position: relative; width: 100%; aspect-ratio: 0.78; border-radius: 14px; background-size: cover; background-position: center;
-  border: 1px solid rgba(227,176,75, 0.35); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 28px rgba(227,176,75, 0.16);
+  border: 1px solid rgba(var(--neon-rgb), 0.35); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 28px rgba(var(--neon-rgb), 0.16);
 }
 .gen-pitch::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 6, 4, 0.3), rgba(8, 6, 4, 0.04) 40%, rgba(8, 6, 4, 0.32));
+  background: linear-gradient(180deg, rgba(var(--deep-rgb), 0.3), rgba(var(--deep-rgb), 0.04) 40%, rgba(var(--deep-rgb), 0.32));
 }
 .gen-slot { position: absolute; z-index: var(--z, 1); transform: translate(-50%, -50%); }
 .gen-slot:hover, .gen-slot:focus-within { z-index: 200; }
@@ -57,7 +57,7 @@
 /* Chip row straddling the lower edge of each card */
 .gen-chips {
   position: absolute; left: 50%; bottom: -7px; z-index: 2; transform: translateX(-50%); display: flex; align-items: center; gap: 4px;
-  padding: 1px 6px 1px 5px; border-radius: 999px; border: 1px solid rgba(227,176,75, 0.3); background: rgba(12, 9, 7, 0.92);
+  padding: 1px 6px 1px 5px; border-radius: 999px; border: 1px solid rgba(var(--neon-rgb), 0.3); background: rgba(var(--well-rgb), 0.92);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); font-size: 10px; font-weight: 700; line-height: 14px; white-space: nowrap;
   font-variant-numeric: tabular-nums; pointer-events: none;
 }
@@ -75,9 +75,9 @@
 .gen-chips .gen-check svg { width: 8px; height: 8px; }
 .gen-diamonds { display: inline-flex; align-items: center; gap: 3px; margin-right: 2px; }
 .gen-diamonds i { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid rgba(169, 184, 214, 0.55); }
-.gen-diamonds i.on { background: var(--neon); border-color: var(--neon); box-shadow: 0 0 5px rgba(227,176,75, 0.85); }
+.gen-diamonds i.on { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 5px rgba(227,176,75, 0.85); }
 .gen-v.att, b.att { color: var(--att); }
-.gen-v.ctl, b.ctl { color: var(--neon); }
+.gen-v.ctl, b.ctl { color: var(--gold); }
 .gen-v.def, b.def { color: var(--def); }
 
 .gen-summary { display: grid; gap: 8px; align-content: start; min-width: 0; }
@@ -91,10 +91,10 @@
 .gen-stat-label { display: block; color: var(--text-3); font-size: 12px; }
 .gen-stat-num { display: block; font-size: 30px; line-height: 1.15; font-weight: 800; font-variant-numeric: tabular-nums; }
 .gen-stat-num small { margin-left: 2px; font-size: 14px; font-weight: 600; color: var(--text-3); }
-.gen-stat-num.ok { color: var(--neon); text-shadow: 0 0 14px rgba(227,176,75, 0.5); }
+.gen-stat-num.ok { color: var(--gold); text-shadow: 0 0 14px rgba(227,176,75, 0.5); }
 .gen-stat-num.warn { color: #ffa23c; }
 .gen-wdlbox { display: grid; gap: 6px; padding: 8px 10px; }
-.gen-wdl-bar { display: flex; gap: 2px; height: 6px; border-radius: 6px; overflow: hidden; background: rgba(227,176,75, 0.12); }
+.gen-wdl-bar { display: flex; gap: 2px; height: 6px; border-radius: 6px; overflow: hidden; background: rgba(var(--neon-rgb), 0.12); }
 .gen-wdl-bar .win { background: var(--win); }
 .gen-wdl-bar .draw { background: var(--draw); }
 .gen-wdl-bar .loss { background: var(--loss); }
@@ -109,7 +109,7 @@
 /* Team bonuses met (✓) or not (✗) by the squad */
 .gen-team-list { display: grid; gap: 3px; margin: 0; padding: 7px 10px; list-style: none; font-size: 12px; }
 .gen-team-list li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; }
-.gen-team-list li.ok > span:first-child { color: var(--neon); font-weight: 800; }
+.gen-team-list li.ok > span:first-child { color: var(--neon-text); font-weight: 800; }
 .gen-team-list li.off { color: var(--text-3); }
 .gen-team-list small { color: var(--text-3); font-size: 11px; }
 .gen-meta { display: grid; gap: 2px; padding: 7px 10px; font-size: 12px; color: var(--text); }
@@ -137,7 +137,7 @@
 .gen-table .chem b { margin-left: 4px; }
 .gen-table .chem small { color: var(--text-3); }
 .gen-table .pts b { font-weight: 700; }
-.gen-table .pts.some b { color: var(--neon); }
+.gen-table .pts.some b { color: var(--neon-text); }
 .gen-table .pts small { margin-left: 4px; color: var(--text-3); font-size: 11px; }
 .gen-table .pts.none { color: var(--text-3); }
 .gen-table .reason { color: var(--text-2); }
@@ -150,11 +150,11 @@
 .gen-count-group ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .gen-count-chip {
   display: inline-flex; align-items: center; gap: 6px; max-width: 100%; height: 26px; padding: 0 8px 0 6px; border: 1px solid var(--line);
-  border-radius: 999px; background: rgba(19, 15, 10, 0.8); font-size: 12px; color: var(--text-2);
+  border-radius: 999px; background: rgba(var(--raised-rgb), 0.8); font-size: 12px; color: var(--text-2);
 }
 .gen-count-chip img { flex: none; width: 16px; height: 16px; object-fit: contain; }
 .gen-count-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gen-count-chip b { color: var(--neon); font-variant-numeric: tabular-nums; }
+.gen-count-chip b { color: var(--neon-text); font-variant-numeric: tabular-nums; }
 
 /* Narrow windows: summary goes below the pitch as a row */
 @media (max-width: 1260px) {

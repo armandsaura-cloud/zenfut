@@ -24,7 +24,7 @@
   .sidebar {
     grid-row: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
     padding: 0 max(0px, env(safe-area-inset-right)) var(--sab) max(0px, env(safe-area-inset-left));
-    border-right: 0; border-top: 1px solid var(--line); background: rgba(12, 9, 7, 0.97);
+    border-right: 0; border-top: 1px solid var(--line); background: rgba(var(--well-rgb), 0.97);
   }
   /* Every tab (the main list and the pinned Configuración) is one equal column of the bar. */
   .sidebar-top, .sidebar-bottom, .sidebar ul { display: contents; }
@@ -35,7 +35,7 @@
   }
   .nav-item span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .nav-item .nav-tile { --tile: 28px; }
-  .nav-item.active { background: transparent; box-shadow: none; color: var(--neon); }
+  .nav-item.active { background: transparent; box-shadow: none; color: var(--neon-text); }
   .nav-item.active::before { left: 22%; right: 22%; top: 0; bottom: auto; width: auto; height: 3px; border-radius: 0 0 3px 3px; }
 
   /* Zoom-free inputs on iOS (it zooms any field under 16 px) and finger-sized controls. */
@@ -48,7 +48,7 @@
   /* Back button of the list -> detail pages. */
   .mobile-back {
     align-items: center; gap: 6px; width: fit-content; margin: 0 0 12px; padding: 0 14px 0 8px; border: 1px solid var(--line); border-radius: 999px;
-    background: rgba(19, 15, 10, 0.85); color: var(--neon); font-size: 14px; font-weight: 700; cursor: pointer;
+    background: rgba(var(--raised-rgb), 0.85); color: var(--neon-text); font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .mobile-back svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .is-detail > .mobile-back { display: inline-flex; }

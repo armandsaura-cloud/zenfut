@@ -3,7 +3,7 @@
 @import './popartTiles.css';
 
 .pa-loader { display: inline-grid; place-items: center; flex: none; }
-.pa-loader svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(227, 176, 75, 0.55)); }
+.pa-loader svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 4px rgba(var(--neon-rgb), 0.55)); }
 .pa-loader * { transform-box: fill-box; transform-origin: center; }
 
 /* Ring of 12 dots (scale + fade wave, no arc) with the % in the middle. */
@@ -14,7 +14,7 @@
   font-size: calc(var(--pa-size, 72px) * var(--pa-k, 0.33)); line-height: 1; white-space: nowrap;
 }
 .pa-dots-pct .gnum { --gn: var(--neon); font-family: var(--font-card, inherit); font-size: 1em; }
-.pa-dots-pct b { color: var(--neon-light); font: 700 0.5em/1 var(--font-card, inherit); text-shadow: 0 0 0.6em rgba(227, 176, 75, 0.6); }
+.pa-dots-pct b { color: var(--neon-light); font: 700 0.5em/1 var(--font-card, inherit); text-shadow: 0 0 0.6em rgba(var(--neon-rgb), 0.6); }
 @keyframes pa-dot { 0%, 100% { transform: scale(0.35); opacity: 0.25; } 50% { transform: scale(1.15); opacity: 1; } }
 
 /* Blocks shuffle: three squares slide around a 2x2 grid (12 steps, one move at a time). */

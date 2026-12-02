@@ -43,7 +43,7 @@
 }
 .card-interactive:hover .card-shine, .card-interactive[data-pressed] .card-shine { opacity: 1; }
 .card-mf { display: flex; gap: 6px; font-size: 11px; color: var(--text-2); }
-.card-mf span { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(26, 21, 14, 0.8); font-size: 10.5px; letter-spacing: 0.04em; }
+.card-mf span { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: rgba(var(--raised-2-rgb), 0.8); font-size: 10.5px; letter-spacing: 0.04em; }
 .card-mf b { color: var(--text); font-weight: 700; font-size: 12px; letter-spacing: 0; }
 .card-mf .mf-att { border-color: rgba(255, 92, 122, 0.4); }
 .card-mf .mf-ctl { border-color: rgba(227,176,75, 0.4); }

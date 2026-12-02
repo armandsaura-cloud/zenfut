@@ -13,10 +13,10 @@
 /* Evolution box */
 .evo-tile.evo-box {
   display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 18px 16px 16px; text-align: left; cursor: pointer;
-  background: linear-gradient(180deg, rgba(34, 27, 18, 0.95), var(--surface) 38%);
+  background: linear-gradient(180deg, rgba(var(--raised-3-rgb), 0.95), var(--surface) 38%);
 }
 .evo-box::before { height: 4px; }
-.evo-box:hover, .evo-box:focus-within { transform: translateY(-3px); border-color: var(--line-strong); background: linear-gradient(180deg, rgba(48, 38, 22, 0.97), rgba(26, 21, 14, 0.98) 45%); }
+.evo-box:hover, .evo-box:focus-within { transform: translateY(-3px); border-color: var(--line-strong); background: linear-gradient(180deg, rgba(var(--raised-4-rgb), 0.97), rgba(var(--raised-2-rgb), 0.98) 45%); }
 .evo-box:has(.evo-box-hit:focus-visible) { outline: 2px solid var(--neon); outline-offset: 2px; }
 .evo-box-hit { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .evo-box-hit:focus-visible { outline: none; }
@@ -35,23 +35,23 @@
 .evo-box-change i { color: var(--text-3); font-style: normal; }
 .evo-box-change em { color: var(--up, #62e083); font-style: normal; }
 .evo-box.elite .evo-box-change em { color: var(--elite); }
-.evo-box-count { margin: -4px 0 0; color: var(--neon); font-size: 12px; font-weight: 700; text-align: center; }
+.evo-box-count { margin: -4px 0 0; color: var(--neon-text); font-size: 12px; font-weight: 700; text-align: center; }
 
 .evo-box-sec { display: grid; gap: 6px; }
 .evo-box-h { margin: 0; color: var(--text-3); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .evo-box-chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .evo-box-chips li {
-  padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(12, 9, 7, 0.55); color: var(--text-3);
+  padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: rgba(var(--well-rgb), 0.55); color: var(--text-3);
   font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere;
 }
 .evo-box-chips b { color: var(--text); font-weight: 600; }
 .evo-box-levels { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .evo-box-levels li {
   display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px;
-  border-radius: var(--radius-sm); background: rgba(227, 176, 75, 0.05); font-size: 12px;
+  border-radius: var(--radius-sm); background: rgba(var(--neon-rgb), 0.05); font-size: 12px;
 }
 .evo-box-lv {
-  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(227, 176, 75, 0.14); color: var(--neon);
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(var(--neon-rgb), 0.14); color: var(--neon-text);
   font-size: 11px; font-weight: 800;
 }
 .evo-box.elite .evo-box-lv { background: rgba(201, 167, 255, 0.16); color: var(--elite); }

@@ -6,9 +6,9 @@
 
 :root {
   --pm-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --pm-ring: rgba(246, 213, 138, 0.42);
-  --pm-fill: rgba(227, 176, 75, 0.2);
-  --pm-glow: 0 0 16px rgba(227, 176, 75, 0.28);
+  --pm-ring: rgba(var(--neon-light-rgb), 0.42);
+  --pm-fill: rgba(var(--neon-rgb), 0.2);
+  --pm-glow: 0 0 16px rgba(var(--neon-rgb), 0.28);
 }
 
 /* ---------- Pills ---------- */
@@ -18,7 +18,7 @@
     scale 0.45s var(--pm-spring), color 0.18s var(--ease), border-color 0.18s var(--ease),
     background-color 0.18s var(--ease), box-shadow 0.25s var(--ease);
 }
-.home-chip { --pill-base: rgba(26, 21, 14, 0.8); }
+.home-chip { --pill-base: rgba(var(--raised-2-rgb), 0.8); }
 
 /* The fill: a layer under the label, revealed by a growing circle. Inactive = closed (fast deflate). */
 :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::before {

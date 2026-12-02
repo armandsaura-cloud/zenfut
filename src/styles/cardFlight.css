@@ -4,7 +4,7 @@
 /* Below the sheet (.pdx-root is z-index 100) so the sheet never looks blurred while it appears. */
 .cf-backdrop {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 99; pointer-events: none; opacity: 0;
-  background: rgba(5, 4, 3, 0.64);
+  background: rgba(var(--bg-0-rgb), 0.64);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 /* Above everything; a click anywhere skips the flight. */
@@ -20,20 +20,20 @@
 /* Soft shadow under the card: pre-softened gradient, only its opacity/scale move. */
 .cf-shadow {
   position: absolute; inset: -9% -7% -13% -7%; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(227, 176, 75, 0.07) 72%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(var(--neon-rgb), 0.07) 72%, transparent 100%);
   transform: translateY(5%);
 }
 .cf-glow {
   position: absolute; inset: -25% -35%; z-index: -1; border-radius: 50%; pointer-events: none; will-change: transform, opacity;
-  background: radial-gradient(closest-side, rgba(255, 211, 107, 0.55), rgba(227, 176, 75, 0.22) 55%, transparent 100%);
+  background: radial-gradient(closest-side, rgba(var(--flash-rgb), 0.55), rgba(var(--neon-rgb), 0.22) 55%, transparent 100%);
 }
 /* Speed rings: flat gold ellipses that sweep up along the card, faster and brighter as the spin speeds up. */
 .cf-ring {
   position: absolute; left: -22%; right: -22%; top: 42%; height: 16%; z-index: -1; border-radius: 50%; pointer-events: none;
-  border: 2px solid rgba(255, 211, 107, 0.85); box-shadow: 0 0 14px rgba(227, 176, 75, 0.5); opacity: 0; will-change: transform, opacity;
+  border: 2px solid rgba(var(--flash-rgb), 0.85); box-shadow: 0 0 14px rgba(var(--neon-rgb), 0.5); opacity: 0; will-change: transform, opacity;
 }
 .cf-flash, .cf-shock { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; will-change: transform, opacity; }
-.cf-flash { background: radial-gradient(closest-side, rgba(255, 236, 170, 0.95), rgba(227, 176, 75, 0.45) 55%, transparent 100%); }
-.cf-shock { border: 3px solid rgba(255, 211, 107, 0.9); box-shadow: 0 0 22px rgba(227, 176, 75, 0.6); }
+.cf-flash { background: radial-gradient(closest-side, rgba(var(--sparkle-rgb), 0.95), rgba(var(--neon-rgb), 0.45) 55%, transparent 100%); }
+.cf-shock { border: 3px solid rgba(var(--flash-rgb), 0.9); box-shadow: 0 0 22px rgba(var(--neon-rgb), 0.6); }
 
 @media (prefers-reduced-motion: reduce) { .cf-backdrop, .cf-stage { display: none; } }

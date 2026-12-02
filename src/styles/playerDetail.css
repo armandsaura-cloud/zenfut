@@ -1,17 +1,17 @@
 /* ---- Player sheet: centred dialog, big card left, big stats right ---- */
 .pdx-root { position: fixed; top: var(--titlebar-h); right: 0; bottom: 0; left: 0; z-index: 100; display: grid; place-items: center; padding: 24px; }
-.pdx-backdrop { position: absolute; inset: 0; background: rgba(6, 5, 4, 0.7); backdrop-filter: blur(3px); }
+.pdx-backdrop { position: absolute; inset: 0; background: rgba(var(--bg-0-rgb), 0.7); backdrop-filter: blur(3px); }
 .pdx-panel {
   position: relative; display: flex; flex-direction: column; width: min(1060px, 100%); max-height: 100%;
   border: 1px solid var(--line-strong); border-radius: 16px; overflow: hidden;
-  background: radial-gradient(520px 420px at 18% 30%, rgba(168,118,31, 0.16), transparent 70%),
-    linear-gradient(180deg, rgba(25, 20, 14, 0.98), rgba(13, 11, 7, 0.99));
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(227,176,75, 0.12);
+  background: radial-gradient(520px 420px at 18% 30%, rgba(var(--neon-2-rgb), 0.16), transparent 70%),
+    linear-gradient(180deg, rgba(var(--raised-2-rgb), 0.98), rgba(var(--well-2-rgb), 0.99));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(var(--neon-rgb), 0.12);
 }
 .pdx-body { min-height: 0; overflow-y: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; padding: 22px 26px; }
 .pdx-close {
   position: absolute; top: 14px; right: 14px; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px;
-  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(19, 15, 10, 0.85); color: var(--text-2); cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--raised-rgb), 0.85); color: var(--text-2); cursor: pointer;
   transition: color 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
 }
 .pdx-close:hover { color: var(--text); border-color: var(--line-strong); box-shadow: var(--glow); }
@@ -32,7 +32,7 @@
 .pdx-tile {
   --c: var(--stat-0); display: grid; justify-items: center; gap: 4px; padding: 12px 8px 10px; min-width: 0;
   border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 12px;
-  background: color-mix(in srgb, var(--c) 10%, rgba(12, 9, 7, 0.6));
+  background: color-mix(in srgb, var(--c) 10%, rgba(var(--well-rgb), 0.6));
 }
 .pdx-tile--t90 { --c: var(--stat-90); }
 .pdx-tile--t80 { --c: var(--stat-80); }

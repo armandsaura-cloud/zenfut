@@ -23,7 +23,7 @@
 .evo-tile-icon { flex: none; width: auto; max-width: 56px; height: 20px; object-fit: contain; }
 .evo-tile-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
 .evo-tile-pts {
-  flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(227,176,75, 0.1); color: var(--neon);
+  flex: none; padding: 2px 8px; border-radius: 999px; background: rgba(var(--neon-rgb), 0.1); color: var(--neon-text);
   font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .evo-tile.elite .evo-tile-pts { color: var(--elite); }
@@ -32,7 +32,7 @@
 .evo-tile-rating { display: grid; gap: 2px; min-width: 0; }
 .evo-tile-rating b { font-size: 18px; font-variant-numeric: tabular-nums; }
 .evo-tile-std { display: grid; gap: 4px; min-width: 0; }
-.evo-tile-count { color: var(--neon); font-size: 13px; font-weight: 700; }
+.evo-tile-count { color: var(--neon-text); font-size: 13px; font-weight: 700; }
 .evo-tile-ovr { margin-top: 2px; font-size: 16px; font-variant-numeric: tabular-nums; }
 .evo-tile-req { font-size: 12px; color: var(--text-2); overflow-wrap: anywhere; }
 .evo-tile-req b { color: var(--text); font-weight: 600; }
@@ -46,7 +46,7 @@
 .evo-detail-title { margin: 0; font-size: 22px; font-weight: 800; overflow-wrap: anywhere; }
 .evo-back {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border: 1px solid var(--line); border-radius: 999px;
-  background: rgba(19, 15, 10, 0.85); color: var(--neon); font: 700 14px var(--font-ui); cursor: pointer;
+  background: rgba(var(--raised-rgb), 0.85); color: var(--neon-text); font: 700 14px var(--font-ui); cursor: pointer;
   transition: border-color 0.16s var(--ease), background 0.16s var(--ease);
 }
 .evo-back:hover { border-color: var(--line-strong); background: var(--neon-soft); }
@@ -62,10 +62,10 @@
 .evo-mine p, .evo-mine-empty-box p, .evo-mine-empty-box .gen-h2 { margin: 0; }
 .evo-mine-note, .evo-mine-evo, .evo-mine-stale { color: var(--text-3); font-size: 0.85rem; }
 .evo-mine-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; }
-.evo-mine-item { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(12, 9, 7, 0.6); }
+.evo-mine-item { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 10px 6px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(var(--well-rgb), 0.6); }
 .evo-mine-name { font-size: 0.85rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .evo-mine-link {
-  min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--neon); font: 600 0.8rem var(--font-ui);
+  min-height: 44px; padding: 0 6px; border: 0; background: transparent; color: var(--neon-text); font: 600 0.8rem var(--font-ui);
   text-align: center; text-decoration: underline; cursor: pointer; overflow-wrap: anywhere;
 }
 
@@ -86,8 +86,8 @@
 .evo-tile.fg-generating { min-height: 188px; cursor: default; opacity: 0.85; }
 .evo-tile.fg-generating:hover { transform: none; border-color: var(--line); background: var(--surface); }
 .fg-generating-body { display: grid; gap: 8px; align-content: center; flex: 1; }
-.fg-generating-card { width: 90px; height: 118px; border-radius: 10px; background: rgba(227, 176, 75, 0.08); border: 1px solid rgba(227, 176, 75, 0.12); box-sizing: border-box; }
-.fg-generating-line { height: 10px; border-radius: 6px; background: rgba(227, 176, 75, 0.08); }
+.fg-generating-card { width: 90px; height: 118px; border-radius: 10px; background: rgba(var(--neon-rgb), 0.08); border: 1px solid rgba(var(--neon-rgb), 0.12); box-sizing: border-box; }
+.fg-generating-line { height: 10px; border-radius: 6px; background: rgba(var(--neon-rgb), 0.08); }
 .fg-generating-line.short { width: 55%; }
 .fg-generating-row { display: flex; align-items: center; gap: 14px; }
 /* Placeholders breathe in gold (opacity only, compositor-friendly) instead of the old paint-heavy shimmer. */

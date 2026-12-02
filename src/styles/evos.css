@@ -20,18 +20,18 @@
 .evo-top-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .evo-top-head .gen-h2 { margin: 0; }
 .evo-top-sub { margin: 4px 0 0; color: var(--text-3); font-size: 12px; }
-.evo-levels { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(12, 9, 7, 0.7); }
+.evo-levels { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--well-rgb), 0.7); }
 .evo-levels button {
   padding: 5px 10px; border: 0; border-radius: 4px; background: transparent; color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer;
   transition: background 0.16s var(--ease), color 0.16s var(--ease);
 }
 .evo-levels button:hover { color: var(--text); }
-.evo-levels button.on { background: var(--neon-soft); color: var(--neon); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.evo-levels button.on { background: var(--neon-soft); color: var(--neon-text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .evo-top-row { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 12px; margin: 0; padding: 0; list-style: none; }
 .evo-top-item { display: grid; justify-items: center; gap: 8px; padding: 8px 0 10px; border: 1px solid transparent; border-radius: var(--radius); }
 .evo-top-item.picked { border-color: var(--line-strong); background: var(--neon-soft); box-shadow: var(--glow); }
 .evo-top-rank { color: var(--text-3); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-.evo-top-item:first-child:not(.picked) .evo-top-rank, .evo-top-item.picked .evo-top-rank { color: var(--neon); }
+.evo-top-item:first-child:not(.picked) .evo-top-rank, .evo-top-item.picked .evo-top-rank { color: var(--neon-text); }
 .evo-top-total { margin: 0; color: var(--text-3); font-size: 12px; }
 .evo-top-total b { color: var(--text); font-size: 14px; font-variant-numeric: tabular-nums; }
 .evo-up-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -40,16 +40,16 @@
 .evo-up-table td.up { color: var(--up); font-weight: 700; }
 .evo-chem-note { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); color: var(--text-2); font-size: 13px; }
 .evo-chem-note.on { border-color: var(--line-strong); background: var(--neon-soft); color: var(--text); }
-.evo-chem-note b { color: var(--neon); }
+.evo-chem-note b { color: var(--neon-text); }
 
 /* How to earn points */
 .evo-earn { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .evo-earn li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px; border-radius: var(--radius-sm); }
-.evo-earn li:nth-child(odd) { background: rgba(227,176,75, 0.04); }
+.evo-earn li:nth-child(odd) { background: rgba(var(--neon-rgb), 0.04); }
 .evo-earn img { object-fit: contain; }
 .evo-earn-text { display: grid; gap: 1px; font-size: 13px; color: var(--text); }
 .evo-earn-mode { color: var(--text-3); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.evo-earn-pts { color: var(--neon); font-size: 14px; white-space: nowrap; }
+.evo-earn-pts { color: var(--neon-text); font-size: 14px; white-space: nowrap; }
 
 /* Eligible cards (reuses the players toolbar + table) */
 .evo-eligible { display: flex; flex-direction: column; gap: 10px; }

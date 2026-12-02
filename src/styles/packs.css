@@ -5,7 +5,7 @@
 
 .swap-more {
   justify-self: center; padding: 8px 18px; border: 1px solid var(--line-strong); border-radius: 999px;
-  background: var(--neon-soft); color: var(--neon); font: 700 12px var(--font-ui); cursor: pointer;
+  background: var(--neon-soft); color: var(--neon-text); font: 700 12px var(--font-ui); cursor: pointer;
 }
 .swap-more small { color: var(--text-3); font-weight: 500; }
 .swap-more:hover { background: var(--neon); color: var(--on-neon); }
@@ -25,10 +25,10 @@
 .es-removed .es-removed-go:hover { filter: brightness(1.1); }
 
 .pack-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.pack { padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(12, 9, 7, 0.55); }
+.pack { padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--well-rgb), 0.55); }
 .pack:first-child { border-color: var(--line-strong); }
 .pack-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
-.pack-rank { font-weight: 800; color: var(--neon); }
+.pack-rank { font-weight: 800; color: var(--neon-text); }
 .pack-win { flex: 1; font-size: 12px; color: var(--text-2); }
 .pack-win b { color: var(--text); font-size: 14px; }
 .pack-use {

@@ -5,7 +5,7 @@
 
 .guide {
   display: grid; gap: 12px; padding: 14px; border: 1px solid var(--line-strong); border-radius: var(--radius);
-  background: var(--surface); box-shadow: 0 0 24px rgba(227,176,75, 0.08);
+  background: var(--surface); box-shadow: 0 0 24px rgba(var(--neon-rgb), 0.08);
 }
 .guide-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .guide-head .gen-h2 { margin: 0; }
@@ -22,10 +22,10 @@
 
 .guide-step { display: grid; gap: 12px; border-radius: var(--radius-sm); outline: none; }
 /* Focus lands here when the step changes; the ring keeps its distance from the text. */
-.guide-step:focus-visible { outline: 2px solid rgba(227,176,75, 0.45); outline-offset: 5px; }
+.guide-step:focus-visible { outline: 2px solid rgba(var(--neon-rgb), 0.45); outline-offset: 5px; }
 .guide-block { display: grid; gap: 6px; }
 .guide-turn {
-  justify-self: start; padding: 3px 9px; border-radius: 10px; background: var(--neon-soft); color: var(--neon);
+  justify-self: start; padding: 3px 9px; border-radius: 10px; background: var(--neon-soft); color: var(--neon-text);
   font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
 }
 .guide-turn.rival { background: rgba(255, 143, 163, 0.12); color: var(--att); }
@@ -33,18 +33,18 @@
 .guide-help { margin: 0; color: var(--text-3); font-size: 12px; line-height: 1.5; }
 
 /* What to play: the instruction is the loudest thing in the guide */
-.guide-pick { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06); box-shadow: inset 3px 0 0 var(--neon); }
+.guide-pick { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(var(--neon-rgb), 0.06); box-shadow: inset 3px 0 0 var(--neon); }
 .guide-pick-main { margin: 0; font-size: 17px; line-height: 1.35; }
 .guide-pick-main b { font-weight: 800; }
 .guide-val {
   display: inline-grid; place-items: center; min-width: 32px; height: 24px; margin-left: 2px; padding: 0 7px; border-radius: 6px;
-  background: rgba(227,176,75, 0.14); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px;
+  background: rgba(var(--neon-rgb), 0.14); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; vertical-align: 1px;
 }
 .guide-val.att { color: var(--att); }
-.guide-val.ctl { color: var(--neon); }
+.guide-val.ctl { color: var(--gold); }
 .guide-val.def { color: var(--def); }
 .guide-odds { margin: 0; color: var(--text-2); font-size: 12px; }
-.guide-calc { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06); color: var(--text-2); font-size: 13px; }
+.guide-calc { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(var(--neon-rgb), 0.06); color: var(--text-2); font-size: 13px; }
 
 /* "¿Has jugado otra carta?" */
 .guide-other summary { width: fit-content; color: var(--text-3); font-size: 12px; cursor: pointer; }
@@ -52,21 +52,21 @@
 .guide-other-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .guide-select {
   flex: 1 1 140px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--radius-sm);
-  background: rgba(8, 6, 4, 0.7); color: var(--text); font: inherit; font-size: 12px;
+  background: rgba(var(--deep-rgb), 0.7); color: var(--text); font: inherit; font-size: 12px;
 }
 .guide-select:focus-visible { outline: none; border-color: var(--line-strong); box-shadow: var(--glow); }
 .guide-note { margin: 0; color: #ffa23c; font-size: 12px; }
 
 .guide-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 6px; }
 .guide-btn {
-  min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(227,176,75, 0.06);
+  min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--neon-rgb), 0.06);
   color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
   transition: border-color 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
 }
-.guide-btn:hover { border-color: var(--line-strong); background: rgba(227,176,75, 0.1); }
-.guide-btn.on { background: var(--neon-soft); box-shadow: inset 0 0 0 1px rgba(227,176,75, 0.55); }
+.guide-btn:hover { border-color: var(--line-strong); background: rgba(var(--neon-rgb), 0.1); }
+.guide-btn.on { background: var(--neon-soft); box-shadow: inset 0 0 0 1px rgba(var(--neon-rgb), 0.55); }
 .guide-btn.att { color: var(--att); }
-.guide-btn.ctl { color: var(--neon); }
+.guide-btn.ctl { color: var(--gold); }
 .guide-btn.def { color: var(--def); }
 .guide-btn.win { color: var(--win); }
 .guide-btn.win:hover { border-color: rgba(98, 224, 131, 0.6); background: rgba(98, 224, 131, 0.08); }
@@ -96,7 +96,7 @@
   border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); font: inherit; font-size: 13px;
   text-align: left; cursor: pointer;
 }
-.guide-hint-results button:hover { background: rgba(227,176,75, 0.08); }
+.guide-hint-results button:hover { background: rgba(var(--neon-rgb), 0.08); }
 .guide-hint-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .guide-hint-chip {
   display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 10px; border: 1px solid var(--line-strong); border-radius: 18px;
@@ -110,7 +110,7 @@
 .guide-combo { position: relative; display: grid; gap: 4px; min-width: 0; }
 .guide-combo-field {
   display: flex; flex-direction: column; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-sm);
-  background: rgba(8, 6, 4, 0.7);
+  background: rgba(var(--deep-rgb), 0.7);
 }
 .guide-combo-field:focus-within { border-color: var(--line-strong); box-shadow: var(--glow); }
 .guide-combo-input {
@@ -122,7 +122,7 @@
   border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg-2, #110d08);
 }
 .guide-combo-list button { grid-template-columns: 18px minmax(0, 1fr); }
-.guide-combo-list button.on { background: rgba(227,176,75, 0.14); }
+.guide-combo-list button.on { background: rgba(var(--neon-rgb), 0.14); }
 @media (max-width: 640px) {
   .guide-combos { grid-template-columns: minmax(0, 1fr); }
 }

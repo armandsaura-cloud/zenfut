@@ -13,7 +13,7 @@
 }
 .mc-row {
   display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 8px; min-width: 0;
-  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(12, 9, 7, 0.55);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--well-rgb), 0.55);
 }
 .mc-row.on { border-color: var(--line-strong); background: var(--neon-soft); }
 .mc-row > :first-child { flex: none; }
@@ -25,7 +25,7 @@
   border-radius: 999px; font: 700 12px var(--font-ui); cursor: pointer;
   transition: background 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
 }
-.mc-toggle { flex: none; padding: 6px 12px; border: 1px solid var(--line-strong); background: transparent; color: var(--neon); }
+.mc-toggle { flex: none; padding: 6px 12px; border: 1px solid var(--line-strong); background: transparent; color: var(--neon-text); }
 .mc-toggle:hover { background: var(--neon); color: var(--on-neon); }
 .mc-toggle.on { background: var(--neon-soft); color: var(--text-2); border-color: var(--line); }
 .mc-toggle.on:hover { background: var(--neon); color: var(--on-neon); }
@@ -33,7 +33,7 @@
 .mc-ghost:hover { color: var(--text); border-color: var(--line-strong); }
 .mc-danger { padding: 6px 14px; border: 0; background: var(--loss); color: #1a0410; }
 .mc-danger:hover { filter: brightness(1.1); }
-.mc-more { justify-self: center; padding: 8px 18px; border: 1px solid var(--line-strong); background: var(--neon-soft); color: var(--neon); }
+.mc-more { justify-self: center; padding: 8px 18px; border: 1px solid var(--line-strong); background: var(--neon-soft); color: var(--neon-text); }
 .mc-more small { color: var(--text-3); font-weight: 500; }
 .mc-more:hover { background: var(--neon); color: var(--on-neon); }
 .mc-more:hover small { color: inherit; }

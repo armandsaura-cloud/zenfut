@@ -5,12 +5,12 @@
 
 .rs-track { position: relative; height: 24px; margin-top: 4px; }
 .rs-rail, .rs-active { position: absolute; top: 50%; height: 4px; margin-top: -2px; border-radius: 4px; }
-.rs-rail { left: var(--r); right: var(--r); background: rgba(227,176,75, 0.2); }
+.rs-rail { left: var(--r); right: var(--r); background: rgba(var(--neon-rgb), 0.2); }
 .rs-active {
   left: calc(var(--r) + (100% - 2 * var(--r)) * var(--from));
   right: calc(var(--r) + (100% - 2 * var(--r)) * (1 - var(--to)));
   background: linear-gradient(90deg, var(--neon-2), var(--neon));
-  box-shadow: 0 0 10px rgba(227,176,75, 0.55);
+  box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.55);
 }
 
 /* Both inputs overlay the track; only their thumbs receive the pointer. */
@@ -24,10 +24,10 @@
   -webkit-appearance: none; appearance: none; pointer-events: auto; cursor: grab;
   width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-top: calc(12px - var(--r));
   border-radius: 50%; border: 0; background: #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(227,176,75, 0.35);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--neon-rgb), 0.35);
   transition: box-shadow 0.15s var(--ease), transform 0.15s var(--ease);
 }
 .rs-input:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.08); }
-.rs-input:hover::-webkit-slider-thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(227,176,75, 0.28); }
+.rs-input:hover::-webkit-slider-thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 0 3px rgba(var(--neon-rgb), 0.28); }
 .rs-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 5px var(--neon), 0 0 14px var(--neon); }
 @media (prefers-reduced-motion: reduce) { .rs-input::-webkit-slider-thumb { transition: none; } }

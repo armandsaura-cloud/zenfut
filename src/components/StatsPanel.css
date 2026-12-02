@@ -1,8 +1,8 @@
 /* Three big game stats under a card: label, large number, bar on a 0-99 scale. */
 .mf-panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin: 0; }
 .mf-stat {
-  --mf-color: var(--neon); --c: var(--mf-color); display: grid; justify-items: center; gap: 2px; padding: 8px 4px 9px; min-width: 0;
-  border: 1px solid var(--line); border-top: 2px solid var(--mf-color); border-radius: 10px; background: rgba(26, 21, 14, 0.82);
+  --mf-color: var(--gold); --c: var(--mf-color); display: grid; justify-items: center; gap: 2px; padding: 8px 4px 9px; min-width: 0;
+  border: 1px solid var(--line); border-top: 2px solid var(--mf-color); border-radius: 10px; background: rgba(var(--raised-2-rgb), 0.82);
 }
 .mf-stat dt { color: var(--text-2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; }
 .mf-stat dd { margin: 0; color: var(--text); font-family: var(--font-card); font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }

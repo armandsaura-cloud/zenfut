@@ -1,11 +1,11 @@
-/* Points numeral in gold (tokens: --neon, --neon-light, --neon-2). The digits are a dark fill with a wide gold outer
+/* Points numeral in the game's fixed gold (tokens: --gold, --gold-light; never themed). The digits are a dark fill with a wide gold outer
    outline (paint-order: stroke first), a thin bright inner line + top highlight in ::after, and a soft gold glow. */
 .pts-num { --pts-size: 26px; display: inline-flex; align-items: flex-end; gap: 4px; flex: none; white-space: nowrap; }
 .pts-num.sm { --pts-size: 20px; }
 .pts-num.lg { --pts-size: 44px; gap: 6px; }
 .pts-num-v { display: contents; }
-.pts-num .gnum { --gn: var(--neon); --gn-light: var(--neon-light); font-family: var(--font-card, inherit); font-size: var(--pts-size); font-weight: 700; letter-spacing: 0.01em; padding-inline: 0.06em; text-shadow: 0 0 0.3em rgba(227, 176, 75, 0.75), 0 0 0.8em rgba(227, 176, 75, 0.35); }
+.pts-num .gnum { --gn: var(--gold); --gn-light: var(--gold-light); font-family: var(--font-card, inherit); font-size: var(--pts-size); font-weight: 700; letter-spacing: 0.01em; padding-inline: 0.06em; text-shadow: 0 0 0.3em rgba(227, 176, 75, 0.75), 0 0 0.8em rgba(227, 176, 75, 0.35); }
 .pts-num i {
-  margin-bottom: calc(var(--pts-size) * 0.08); color: var(--neon-light); font: 700 calc(var(--pts-size) * 0.4)/1 var(--font-card, inherit);
+  margin-bottom: calc(var(--pts-size) * 0.08); color: var(--gold-light); font: 700 calc(var(--pts-size) * 0.4)/1 var(--font-card, inherit);
   font-style: normal; letter-spacing: 0.1em;
 }
