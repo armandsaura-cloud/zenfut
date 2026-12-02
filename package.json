@@ -11,12 +11,13 @@
   "scripts": {
     "predev": "npm run build:updater",
     "dev": "concurrently -k -n vite,electron \"vite\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
-    "build": "tsc --noEmit && vite build && npm run build:updater && npm run build:fatal && npm run build:best",
+    "build": "tsc --noEmit && vite build && npm run build:updater && npm run build:fatal && npm run build:best && npm run build:sbc",
     "build:web": "tsc --noEmit && vite build --config vite.web.config.ts --mode web",
     "deploy:web": "node tools/deploy_web.cjs",
     "build:updater": "node tools/build_updater.cjs",
     "build:fatal": "node tools/fatal_squads.cjs data",
     "build:best": "node tools/fatal_best.cjs data",
+    "build:sbc": "node tools/sbc_solutions.cjs data",
     "build:dates": "node tools/release_dates.mjs",
     "daily": "node tools/daily/run.cjs",
     "daily:package": "node tools/daily/package.cjs",
@@ -28,7 +29,7 @@
     "lint": "eslint .",
     "icon": "python tools/make_icon.py",
     "dist": "npm run build:dates && npm run build && electron-builder --config electron-builder.config.cjs --win nsis",
-    "data": "python tools/build_data.py .. && npm run build:updater && npm run build:fatal && npm run build:best"
+    "data": "python tools/build_data.py .. && npm run build:updater && npm run build:fatal && npm run build:best && npm run build:sbc"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
