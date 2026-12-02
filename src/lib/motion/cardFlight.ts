@@ -6,6 +6,7 @@ import {
 } from './cardFlightGeometry';
 import { buildFlightLayers, type FlightLayers } from './cardFlightLayers';
 import { buildFlightTimeline, type FlightTimeline } from './cardFlightTimeline';
+import { holdPageLayer, releasePageLayer } from './pageDepth';
 import '../../styles/cardFlight.css';
 
 /**
@@ -123,6 +124,7 @@ function build(p: Pending, sheet: FlightSheet): Run | null {
   sheet.card.style.opacity = '0';
   sheet.panel.setAttribute('inert', '');
   if (p.element) p.element.style.opacity = '0';
+  holdPageLayer(root);
   document.body.append(layers.backdrop, layers.stage);
   layers.stage.addEventListener('pointerdown', () => finish(run));
   current = run;
@@ -177,7 +179,10 @@ function disposeRun(run: Run, restoreSheet: boolean): void {
   if (window.__cardFlightTl === run.tl) delete window.__cardFlightTl;
   run.layers.stage.remove();
   run.layers.backdrop.remove();
-  if (run.root) gsap.set(run.root, { clearProps: 'transform,transformOrigin' });
+  if (run.root) {
+    gsap.set(run.root, { clearProps: 'transform,transformOrigin' });
+    releasePageLayer(run.root);
+  }
   const s = run.sheet;
   if (restoreSheet && s?.panel.isConnected) {
     gsap.set(s.panel, { clearProps: 'opacity,transform' });

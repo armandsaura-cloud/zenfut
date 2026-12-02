@@ -5,6 +5,7 @@ import {
 } from './auroraGeometry';
 import { buildLayers, type Layers } from './auroraLayers';
 import { addHandOver, buildTimeline, type AuroraTimeline } from './auroraTimeline';
+import { holdPageLayer, releasePageLayer } from './pageDepth';
 import { dollyScale, holdRemaining, shutterTimes, type ShutterTimes } from './shutterGeometry';
 import { preloadShutterImages } from './shutterLayers';
 
@@ -81,10 +82,7 @@ function dispose(run: Run): void {
   run.timeline?.kill();
   run.layers.stage.remove();
   run.layers.backdrop.remove();
-  if (run.root) {
-    run.root.style.removeProperty('transform');
-    run.root.style.removeProperty('transform-origin');
-  }
+  releasePageLayer(run.root);
   if (run.source.isConnected) run.source.style.visibility = run.prevVisibility;
 }
 
@@ -116,6 +114,7 @@ function start(source: HTMLElement, open: () => void): boolean {
     layers, source, root, from, plan, times, open, prevVisibility: source.style.visibility, timeline: null, timer: 0, opened: false, dead: false,
     stopListening: () => undefined,
   };
+  holdPageLayer(root);
   document.body.append(layers.backdrop, layers.stage);
   source.style.visibility = 'hidden';
   current = run;
