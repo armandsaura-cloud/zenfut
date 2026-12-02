@@ -18,7 +18,7 @@ import draft1 from '../../assets/nav/draft-1.webp';
 import draft2 from '../../assets/nav/draft-2.webp';
 import draft3 from '../../assets/nav/draft-3.webp';
 import draft4 from '../../assets/nav/draft-4.webp';
-import { TargetArt } from './NavArt';
+import { GearArt, TargetArt } from './NavArt';
 
 interface Props {
   id: PageId;
@@ -35,7 +35,8 @@ interface Props {
  * trophy) are renders shown from several angles (design/nav_{ball,dna,trophy}_sheet.webp, cropped + background-keyed
  * into src/assets/nav/{gen,evo,draft}-N.webp). They are a stack of frames that crossfade in a loop = the object turns
  * (CSS keyframes in popartTiles.css, staggered by --i of --n; static first frame at rest / reduced motion). The
- * DNA plays 0-1-2-1 so the turn reverses. Objetivos (target + dart) has no usable drawable: drawn in NavArt.tsx.
+ * DNA plays 0-1-2-1 so the turn reverses. Objetivos (target + dart) and Configuración (gear) have no usable drawable:
+ * drawn in NavArt.tsx.
  */
 const IMAGE_ART: Partial<Record<PageId, string>> = {
   home: homeArt, players: playersArt, sbcs: sbcsArt, ltm: ltmArt,
@@ -75,7 +76,7 @@ export function NavIcon({ id }: Props) {
     <span className={`nav-tile pa-tile-${id}${frames ? ' pa-turn' : ''}`} aria-hidden="true">
       <span className="nav-tile-face" />
       <span className="pa-art-box">
-        {frames ? <TurnArt frames={frames} /> : src ? <ImageArt id={id} src={src} /> : <TargetArt />}
+        {frames ? <TurnArt frames={frames} /> : src ? <ImageArt id={id} src={src} /> : id === 'settings' ? <GearArt /> : <TargetArt />}
       </span>
     </span>
   );

@@ -9,6 +9,8 @@ interface AppBridge {
   /** Desktop only: the page zoom in percent after Ctrl + wheel / Ctrl +/-/0. */
   onZoomChange(cb: (percent: number) => void): () => void;
   onShotNavigate(cb: (page: string) => void): () => void;
+  /** The app's version from package.json (read-only). */
+  appVersion(): Promise<string>;
   userData: import('./lib/storage/userData').UserDataBridge;
   fatalCache: import('./lib/fatal/fatalCache').FatalCacheBridge;
   sync: import('./lib/sync/syncRuntime').SyncBridge;

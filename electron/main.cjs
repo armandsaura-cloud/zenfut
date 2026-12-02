@@ -202,6 +202,8 @@ ipc.on('win:toggle-maximize', (e) => {
 });
 ipc.on('win:close', (e) => fromSender(e)?.close());
 ipc.handle('win:is-maximized', (e) => Boolean(fromSender(e)?.isMaximized()));
+// Read-only: the app's version (package.json) for Configuración > Acerca de.
+ipc.handle('app:version', () => app.getVersion());
 
 /** Windows notification for a run that brought news or failed ("Sin novedades" stays quiet). */
 function notify(result) {

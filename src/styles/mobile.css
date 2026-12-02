@@ -22,12 +22,13 @@
 
   /* Bottom tab bar (the desktop sidebar). */
   .sidebar {
-    grid-row: 2; flex-direction: row; padding: 0 max(0px, env(safe-area-inset-right)) var(--sab) max(0px, env(safe-area-inset-left));
+    grid-row: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    padding: 0 max(0px, env(safe-area-inset-right)) var(--sab) max(0px, env(safe-area-inset-left));
     border-right: 0; border-top: 1px solid var(--line); background: rgba(12, 9, 7, 0.97);
   }
-  .sidebar-top { display: contents; }
-  .sidebar-brand { display: none; }
-  .sidebar ul { flex: 1; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+  /* Every tab (the main list and the pinned Configuración) is one equal column of the bar. */
+  .sidebar-top, .sidebar-bottom, .sidebar ul { display: contents; }
+  .sidebar-brand, .sidebar-bottom > :not(.sidebar-pinned) { display: none; }
   .nav-item {
     flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 6px 1px 5px; border: 0; border-radius: 0;
     font-size: 10px; font-weight: 600; letter-spacing: -0.01em; text-align: center;

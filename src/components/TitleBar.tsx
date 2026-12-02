@@ -1,22 +1,17 @@
 import { useEffect, useState } from 'react';
 import { IS_WEB } from '../lib/platform/platform';
-import { useSyncState } from '../lib/sync/syncRuntime';
-import { syncStatusText } from '../lib/sync/syncText';
 import { Wordmark } from './Wordmark';
 import { ZoomIndicator } from './ZoomIndicator';
 import './Wordmark.css';
-import './SyncPanel.css';
 import './TitleBar.css';
 
 interface Props {
   /** Web build only: "Datos del 23/11/2026", shown where the desktop app has the window controls. */
   dataLabel?: string | null;
-  /** Opens the sync panel (only given where sync exists). */
-  onSync?: () => void;
 }
 
-export function TitleBar({ dataLabel, onSync }: Props) {
-  const sync = useSyncState();
+/** Window title bar: wordmark and the window controls (sync lives in Configuración). */
+export function TitleBar({ dataLabel }: Props) {
   const [maximized, setMaximized] = useState(false);
   useEffect(() => {
     window.zenfut?.isMaximized().then(setMaximized).catch(() => setMaximized(false));
@@ -30,11 +25,6 @@ export function TitleBar({ dataLabel, onSync }: Props) {
       </div>
       <div className="titlebar-right">
       {IS_WEB && dataLabel && <span className="titlebar-data" role="status">{dataLabel}</span>}
-      {onSync && (
-        <button type="button" className="titlebar-sync" data-status={sync.status} onClick={onSync} title={syncStatusText(sync)}>
-          <i aria-hidden="true" />Sincronización
-        </button>
-      )}
       {!IS_WEB && <div className="titlebar-controls">
         <button type="button" aria-label="Minimizar" onClick={() => window.zenfut?.minimize()}>
           <svg viewBox="0 0 12 12"><path d="M2 6h8" /></svg>

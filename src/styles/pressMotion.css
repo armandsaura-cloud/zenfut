@@ -52,16 +52,16 @@
 }
 
 /* ---------- Regular buttons ---------- */
-:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync) {
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go) {
   scale: 1;
   transition-property: scale, color, border-color, background-color, background, box-shadow, filter;
   transition-duration: 0.45s, 0.18s, 0.18s, 0.18s, 0.18s, 0.2s, 0.2s;
   transition-timing-function: var(--pm-spring), var(--ease);
 }
-:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):hover:not(:disabled):not(:focus-visible) {
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go):hover:not(:disabled):not(:focus-visible) {
   outline: 1.5px solid var(--pm-ring); outline-offset: 1px; animation: pm-ring 0.18s var(--ease);
 }
-:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):active:not(:disabled) {
+:is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go):active:not(:disabled) {
   scale: 0.95; transition-duration: 0.09s; transition-timing-function: ease-out;
 }
 @keyframes pm-ring { from { outline-color: transparent; } to { outline-color: var(--pm-ring); } }
@@ -89,18 +89,18 @@
 /* ---------- Reduced motion: instant state changes, a short opacity fade for the fill, no scale / blur / bloom. ---------- */
 @media (prefers-reduced-motion: reduce) {
   :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn),
-  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync) {
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go) {
     transition-property: color, border-color, background-color, box-shadow, opacity; transition-duration: 0.01s; transition-timing-function: linear;
     animation: none;
   }
   :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):active:not(:disabled),
-  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):active:not(:disabled) { scale: 1; }
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go):active:not(:disabled) { scale: 1; }
   :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::before,
   :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn):is(.on, [aria-pressed='true'], [aria-selected='true'])::before {
     clip-path: none; transition: opacity 0.12s linear;
   }
   :is(.fg-tabs button, .home-chip, .obj-tab, .evo-levels button, .gen-seg button, .gen-kinds button, .guide-chipbtn)::after { transition: none; }
-  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go, .titlebar-sync):hover:not(:disabled):not(:focus-visible) { animation: none; }
+  :is(.pl-btn, .gen-go, .gen-cancel, .gen-add, .guide-btn, .mc-ghost, .evo-back, .mobile-back, .updates-primary, .updates-reload, .global-go):hover:not(:disabled):not(:focus-visible) { animation: none; }
   .gen-panel, .home-big-item, .home-item { animation: pm-fade 0.12s linear backwards; }
   @keyframes pm-fade { from { opacity: 0; } }
 }

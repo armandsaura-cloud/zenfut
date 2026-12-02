@@ -27,3 +27,4 @@
 }
 .zoom-indicator[data-visible='false'] { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .zoom-indicator { transition: none; } }
+.titlebar-right { display: flex; align-items: center; height: 100%; }

@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('zenfut', {
   onMaximizedChange: (cb) => subscribe('win:maximized', cb, Boolean),
   onZoomChange: (cb) => subscribe('zoom:changed', cb, Number),
   onShotNavigate: (cb) => subscribe('shot:navigate', cb, String),
+  appVersion: () => ipcRenderer.invoke('app:version'),
   userData: {
     load: () => ipcRenderer.invoke('userData:load'),
     save: (partial) => ipcRenderer.invoke('userData:save', partial),

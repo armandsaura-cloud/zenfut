@@ -52,6 +52,7 @@
   --a-turn-draft: pa-turn-5 3.4s ease-in-out infinite;
   --a-dart: pa-dart 3.2s ease-in-out infinite;
   --a-tring: pa-tring 3.2s ease-out infinite;
+  --a-gear: pa-gear 2.8s var(--ease) infinite;
 }
 .pa-tile-home .pa-art { animation: var(--a-home, none); }
 .pa-tile-players .pa-art:not(.pa-art-back) { animation: var(--a-pl-front, none); }
@@ -69,6 +70,7 @@
 .pa-turn .pa-frame:first-child { opacity: 1; }
 .pa-tgt-dart { animation: var(--a-dart, none); }
 .pa-tgt-ring { opacity: 0; animation: var(--a-tring, none); }
+.pa-gear { animation: var(--a-gear, none); }
 
 @keyframes pa-spin { to { transform: rotate(360deg); } }
 @keyframes pa-sheen { 0%, 50% { transform: translateX(-130%) skewX(-18deg); } 85%, 100% { transform: translateX(330%) skewX(-18deg); } }
@@ -87,6 +89,8 @@
   28%, 82% { transform: translate(0, 0); opacity: 1; }
   94%, 100% { transform: translate(0, 0); opacity: 0; }
 }
+/* One tooth (45deg of 8) with a small overshoot, then a pause: the gear looks the same at 0 and 45deg. */
+@keyframes pa-gear { 0%, 38% { transform: rotate(0); } 64% { transform: rotate(51deg); } 78%, 100% { transform: rotate(45deg); } }
 @keyframes pa-tring { 0%, 18% { transform: scale(1); opacity: 0; } 22% { opacity: 0.9; } 60%, 100% { transform: scale(4.4); opacity: 0; } }
 
 /* Touch: hover is sticky after a tap, so only the active section (or a finger down) animates. */

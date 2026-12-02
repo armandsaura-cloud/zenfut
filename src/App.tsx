@@ -21,9 +21,7 @@ import { useLtmRatings } from './lib/cards/ltmRatings';
 import { useEvoChoices } from './lib/evo/evoChoices';
 import { useMissingCards } from './lib/generator/missingCards';
 import { configureFatalSquads } from './pages/generator/fatalSquadsService';
-import { UpdatePanel } from './components/UpdatePanel';
-import { SyncPanel } from './components/SyncPanel';
-import { getCloudSync } from './lib/sync/syncRuntime';
+import { SettingsPage } from './pages/SettingsPage';
 import { fatalSquadsArrived, needsReload, resultText, sbcSolutionsArrived, type ScheduleInfo, type UpdateStatus } from './lib/updates/updates';
 import type { RunResult } from './updater/runner';
 
@@ -48,8 +46,6 @@ export function App() {
   // Desktop: the Fatal squads wait for the first status (it says whether the main process is computing them).
   const [statusKnown, setStatusKnown] = useState(!window.zenfut);
   const [schedule, setSchedule] = useState<ScheduleInfo | null>(null);
-  const [updatesOpen, setUpdatesOpen] = useState(false);
-  const [syncOpen, setSyncOpen] = useState(false);
   const [dataLabel, setDataLabel] = useState<string | null>(null);
   const [reloadReady, setReloadReady] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
@@ -151,8 +147,11 @@ export function App() {
     return () => ctx.revert();
   }, [page, dataReady]);
 
+  const updateControls = { status: updateStatus, schedule, onRun: runUpdate, onRollback: rollbackUpdate, onSchedule: changeSchedule };
   let content;
-  if (error) content = <div className="loading" role="alert">Error al cargar los datos: {error}</div>;
+  // Configuración does not need the data: it stays reachable when they fail to load (e.g. to go back to the previous data).
+  if (page === 'settings') content = <SettingsPage updates={updateControls} />;
+  else if (error) content = <div className="loading" role="alert">Error al cargar los datos: {error}</div>;
   else if (!data) content = <div className="loading" role="status"><BreathLoader />Cargando datos de ZENFUT…</div>;
   else if (page === 'home') content = <HomePage data={data} />;
   else if (page === 'players') content = <PlayersPage data={data} />;
@@ -163,10 +162,10 @@ export function App() {
 
   return (
     <div className="app-shell">
-      <TitleBar dataLabel={dataLabel} onSync={getCloudSync() ? () => setSyncOpen(true) : undefined} />
+      <TitleBar dataLabel={dataLabel} />
       <div className="app-body">
         <Sidebar
-          current={page} onChange={setPage} updateStatus={updateStatus} onUpdates={() => setUpdatesOpen(true)}
+          current={page} onChange={setPage} updateStatus={updateStatus}
           onRefresh={refresh} refreshing={refreshing} refreshNote={refreshNote}
         />
         <main ref={mainRef} className={`app-main${FULL_HEIGHT_PAGES.includes(page) ? ' app-main--fill' : ''}`} tabIndex={-1}>
@@ -177,8 +176,6 @@ export function App() {
         </main>
       </div>
       {reloadReady && <button type="button" className="updates-reload" onClick={() => window.location.reload()}>Datos nuevos · recargar</button>}
-      {syncOpen && <SyncPanel onClose={() => setSyncOpen(false)} />}
-      {updatesOpen && <UpdatePanel status={updateStatus} schedule={schedule} onClose={() => setUpdatesOpen(false)} onRun={runUpdate} onRollback={rollbackUpdate} onSchedule={changeSchedule} />}
     </div>
   );
 }
