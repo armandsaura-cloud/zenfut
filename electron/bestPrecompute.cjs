@@ -147,4 +147,4 @@ function createBestPrecompute({ core, runWorker, readData, store, activeVersion,
   };
 }
 
-module.exports = { createBestPrecompute };
+module.exports = { createBestPrecompute, createLatestSaver };

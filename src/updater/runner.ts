@@ -61,6 +61,7 @@ export interface RunnerIO {
 
 const FATAL_SQUADS_FILE = 'fatal_squads.json';
 const FIRST_SEEN_FILE = 'first_seen.json';
+const SBC_SOLUTIONS_FILE = 'sbc_solutions.json';
 /** first_seen.json entries older than this are dropped (the home screen only needs the last 7 days). */
 const FIRST_SEEN_KEEP_DAYS = 30;
 
@@ -336,6 +337,18 @@ export async function completeFatalSquads(io: RunnerIO): Promise<FatalCompletion
   }
 }
 
+/**
+ * The SBC solutions a new data version starts from: the file of the update in use, else the installed one (the installer
+ * ships it). SBC solutions are frozen per SBC definition (src/engine/sbcSolutions.ts), so every entry stays valid for the
+ * SBC that did not change; only the new or changed ones are solved afterwards (electron/sbcPrecompute.cjs, the daily job).
+ * Without this a local update (no GitHub package) left the new version without any solution. Nothing to carry: no file.
+ */
+export async function carrySbcSolutions(io: RunnerIO, dir: string, inUse: string | null): Promise<void> {
+  const inUseFile = inUse ? await io.store.readJson(`versions/${inUse}/${SBC_SOLUTIONS_FILE}`) : null;
+  const file = inUseFile ?? (await tryRead(() => io.bundled.readJson(SBC_SOLUTIONS_FILE)));
+  if (file && typeof file === 'object') await io.store.writeJson(`${dir}/${SBC_SOLUTIONS_FILE}`, file);
+}
+
 /** Reads a first_seen.json map; anything that is not a map of id -> string is ignored. */
 function asFirstSeen(raw: unknown): Record<string, string> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
@@ -461,6 +474,7 @@ export async function runUpdate(io: RunnerIO, options: { force?: boolean } = {})
       for (const [key, file] of Object.entries(DATA_FILES)) await io.store.writeJson(`versions/${current}/${file}`, result.bundle[key as keyof Bundle]);
       await io.store.writeJson(`versions/${current}/meta.json`, { ...meta, update: { configId: latest.id, builtAt: io.now().toISOString() } });
       await saveFirstSeen(io, `versions/${current}`, result.bundle, active ? state.current : null);
+      await carrySbcSolutions(io, `versions/${current}`, active ? state.current : null);
       const reused = await reuseFatalSquads(io, `versions/${current}`, result.bundle, active ? state.current : null);
       fatalPending = !reused && io.computeFatalSquads !== undefined;
     }

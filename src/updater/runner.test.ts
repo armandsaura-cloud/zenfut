@@ -677,3 +677,51 @@ describe('bounded downloads', () => {
     expect(peak).toBeLessThanOrEqual(8);
   });
 });
+
+describe('SBC solutions of a new data version (local update, no package)', () => {
+  const SOLUTIONS = { fileVersion: 1, solverVersion: 1, seed: 1, iterations: 1, entries: { 10020: { key: 'k', defKey: 'def-x', result: { slots: [], solutions: [], message: null, unmet: [] } } } };
+  /** A new SBC group on the server: a new data version on top of the one in use. */
+  const addGroup = (server: FakeServer) => {
+    const group = fixture('sbcGroups_27_14.json');
+    server.docs.set('sbcGroups/27_15', { ...group, name: group.name.replace(/27_14$/, '27_15'), fields: { ...group.fields, id: { integerValue: '15' } } });
+    server.docs.set('configs/27_47', fixture('configs_27_46.json'));
+    server.lists.set('sbcGroups', ['27_8', '27_14', '27_15']);
+    server.lists.set('configs', ['27_45', '27_46', '27_47']);
+  };
+  const withBundled = (io: RunnerIO, file: unknown) => {
+    const readBundled = io.bundled.readJson;
+    io.bundled.readJson = async (name) => {
+      if (name !== 'sbc_solutions.json') return readBundled(name);
+      if (file === null) throw new Error('ENOENT');
+      return file;
+    };
+  };
+
+  it('carries the solutions of the version in use into the new version (they are frozen per SBC)', async () => {
+    const server = serverWithNews();
+    const { io, store } = fakeIO(server);
+    withBundled(io, { fileVersion: 1, entries: {} });
+    await runUpdate(io);
+    const first = (await readState(io)).current;
+    store.set(`versions/${first}/sbc_solutions.json`, SOLUTIONS);
+    addGroup(server);
+    expect((await runUpdate(io)).status).toBe('updated');
+    const second = (await readState(io)).current;
+    expect(second).not.toBe(first);
+    expect(store.get(`versions/${second}/sbc_solutions.json`)).toEqual(SOLUTIONS);
+  });
+
+  it('starts from the installed solutions when no update was in use', async () => {
+    const { io, store } = fakeIO(serverWithNews());
+    withBundled(io, SOLUTIONS);
+    await runUpdate(io);
+    expect(store.get(`versions/${(await readState(io)).current}/sbc_solutions.json`)).toEqual(SOLUTIONS);
+  });
+
+  it('writes no file when there is none to carry (an installer without it): the app solves them itself', async () => {
+    const { io, store } = fakeIO(serverWithNews());
+    withBundled(io, null);
+    expect((await runUpdate(io)).status).toBe('updated');
+    expect(store.has(`versions/${(await readState(io)).current}/sbc_solutions.json`)).toBe(false);
+  });
+});

@@ -94,6 +94,15 @@ describe('installing a GitHub data package', () => {
     expect(state.lastResult?.status).toBe('updated');
   });
 
+  it('a package without SBC solutions keeps the ones in use (they are frozen per SBC; only new ones get solved here)', async () => {
+    const { io, store } = fakeIO();
+    await installPackage(io, makePackage());
+    const solutions = { fileVersion: 1, entries: { 10020: { defKey: 'def-x' } } };
+    store.set(`versions/${makePackage().manifest.versionName}/sbc_solutions.json`, solutions);
+    await installPackage(io, makePackage({ sequence: 6, versionName: 'v2026-12-02T07-00-00-000Z' }, (f) => f.delete('data/sbc_solutions.json')));
+    expect(store.get('versions/v2026-12-02T07-00-00-000Z/sbc_solutions.json')).toEqual(solutions);
+  });
+
   it('keeps the earlier "first seen" date of a card already shown as new here', async () => {
     const { io, store } = fakeIO();
     await installPackage(io, makePackage());

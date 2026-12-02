@@ -6,11 +6,13 @@ const { parentPort, workerData } = require('node:worker_threads');
  * the job once (the data is loaded once per worker); then, for each { type: 'poolTask', id, task: { mode, index } } message,
  * it solves that plantilla and replies { type: 'poolProgress' | 'poolDone' | 'poolError', id, ... } (see src/engine/taskPool.ts).
  * A plantilla never depends on another, so the result is the same whichever worker solves it.
+ * kind 'sbc' (electron/sbcPrecompute.cjs): job = SbcJob, tasks { sbcId }, each answered with the frozen SBC entry.
  * Unpacked from app.asar (see "asarUnpack" in package.json) so a worker can load it.
  */
 let solve;
 try {
-  solve = require(workerData.core).createJobSolver(workerData.kind, workerData.job);
+  const core = require(workerData.core);
+  solve = workerData.kind === 'sbc' ? core.createSbcSolver(workerData.job) : core.createJobSolver(workerData.kind, workerData.job);
 } catch (err) {
   parentPort.postMessage({ type: 'poolError', id: -1, message: err instanceof Error ? err.message : String(err) });
 }

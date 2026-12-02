@@ -66,6 +66,8 @@ const updater = createUpdater(resourceRoot(), {
   getSyncCode: () => getUserDataStore().getSyncCode(),
   // The default Fatal squads of a new version finished in the background: the open page loads them (no reload needed).
   onFatalSettled: (status) => broadcast('update:changed', { result: null, status }),
+  // The SBC solutions still missing were computed in the background: the open SBC page loads them (no reload needed).
+  onSbcSaved: (status) => broadcast('update:changed', { result: null, status, sbcSolutions: true }),
 });
 
 /**
@@ -216,15 +218,18 @@ const broadcast = (channel, value) => {
   for (const w of BrowserWindow.getAllWindows()) w.webContents.send(channel, value);
 };
 
-/** Delay after the window shows before the start-up check of the Best squads (it reads and hashes players.json). */
-const BEST_START_DELAY_MS = 20_000;
+/** Delay after the window shows before the start-up check of the SBC solutions and the Best squads (they read players.json). */
+const PRECOMPUTE_START_DELAY_MS = 20_000;
 /**
- * The Best squads computed by the open app (worker thread, the page picks them up from the update folder every 20 s).
- * Before 1.28.1 only the windowless scheduled run computed them: an update that ran with the app open left the
- * generator's Best waiting forever. A no-op ('ya estaban al día') when this week's file is already there.
+ * The SBC solutions still missing and then the Best squads, computed by the open app (worker threads). The SBC first:
+ * the SBC page shows them as soon as they are saved (onSbcSaved); the generator picks the Best up from the update folder
+ * every 20 s. Before 1.28.1 only the windowless scheduled run computed the Best: an update that ran with the app open left
+ * the generator's Best waiting forever. Each is a no-op when its file of the data in use is already complete.
  */
-function precomputeBestInApp() {
+function precomputeInApp() {
   return updater.waitFatal()
+    .then(() => updater.precomputeSbc())
+    .catch((err) => console.error('sbc precompute failed:', err))
     .then(() => updater.precomputeBest())
     .catch((err) => console.error('best precompute failed:', err));
 }
@@ -234,7 +239,7 @@ async function runUpdate({ notifyUser }) {
   const result = await updater.run();
   broadcast('update:changed', { result, status: await updater.status() });
   if (notifyUser) notify(result);
-  void precomputeBestInApp();
+  void precomputeInApp();
   return result;
 }
 
@@ -323,7 +328,10 @@ function setProcessPriority(priority) {
   }
 }
 
-/** The scheduled run without a window: update, notify, precompute the Best squads and the user's Fatal squads, quit (the toast stays in the action center). */
+/**
+ * The scheduled run without a window: update, notify, precompute the missing SBC solutions, the Best squads and the
+ * user's Fatal squads, quit (the toast stays in the action center).
+ */
 async function runHeadless() {
   // The windowless run may compute for a long while on several threads: below-normal priority keeps the PC responsive
   // (the worker threads share the process priority). Back to normal if the user opens the window meanwhile.
@@ -336,6 +344,8 @@ async function runHeadless() {
     // The default Fatal squads of the new version (background, ~15 min): the precomputes below build on them. If the
     // user opens the app meanwhile, the window shows at once and they keep computing in this same process.
     await Promise.race([updater.waitFatal(), windowRequested]);
+    // The SBC a local update left without a solution (a few seconds each; every solved SBC is saved at once).
+    if (!windowRequestedDuringUpdate) await updater.precomputeSbc();
     // After the notification: this takes ~15 min with the user's cards and its progress is saved plantilla by plantilla.
     if (!windowRequestedDuringUpdate) await updater.precomputeBest();
     if (!windowRequestedDuringUpdate) await updater.precomputePersonal();
@@ -362,10 +372,10 @@ async function startApp() {
   await updater.status().catch((err) => console.error('update status failed:', err));
   protocol.handle(SCHEME, serveResource);
   createWindow();
-  // Data the GitHub job published since the last scheduled run show at once (the page offers to reload). Then this week's
-  // Best may still be missing (an update ran with the app open, or the user opened it during the scheduled run); with a
-  // current package it is already there and the check is a no-op.
-  void checkPackageAtStart().finally(() => setTimeout(() => { void precomputeBestInApp(); }, BEST_START_DELAY_MS));
+  // Data the GitHub job published since the last scheduled run show at once (the page offers to reload). Then some SBC
+  // solutions or this week's Best may still be missing (a local update without a package, an update run with the app
+  // open, or the user opened it during the scheduled run); with a current package both checks are a no-op.
+  void checkPackageAtStart().finally(() => setTimeout(() => { void precomputeInApp(); }, PRECOMPUTE_START_DELAY_MS));
 }
 
 /** The newest GitHub data package, if any (see updater.checkPackage); never rejects. */

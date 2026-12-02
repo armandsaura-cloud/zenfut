@@ -11,5 +11,9 @@ export { bestSquadsJobKey, computeBestSquadsJob, type BestSquadsJob } from './be
 export { bestSeedsFromFiles, type BestSeeds } from '../engine/bestSquads';
 export { emptyPartialBest, readPartialBest, withPartialBestEntry } from '../engine/bestFile';
 export { createJobSolver, runJobParallel, type JobKind } from './parallelJobs';
-export { poolSize } from '../engine/taskPool';
+export { poolSize, runPool } from '../engine/taskPool';
+// The SBC solutions the app precomputes itself when no GitHub package brought them (electron/sbcPrecompute.cjs).
+export { createSbcSolver, type SbcJob } from '../daily/sbcJob';
+export { buildSolutionsFile, listSbcs, planSbcReuse, todayUtc } from '../engine/sbcSolutions';
+export { rowsToPlayers } from '../data/store';
 export { assertAllowedUrl, cleanText, isAllowedUrl, isSafeId } from './safeInput';

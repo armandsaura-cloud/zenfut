@@ -6,6 +6,7 @@ const fsp = require('node:fs/promises');
 const { createNodeSpawn, nodePoolSize } = require('./fatalSpawn.cjs');
 const { createFatalPrecompute } = require('./fatalPrecompute.cjs');
 const { createBestPrecompute } = require('./bestPrecompute.cjs');
+const { createSbcPrecompute } = require('./sbcPrecompute.cjs');
 const { createSquadsUploader } = require('./squadsUpload.cjs');
 const { isPngWithinLimit, MAX_PNG_SIDE } = require('./netLimits.cjs');
 const { createUpdateLog } = require('./updateLog.cjs');
@@ -22,6 +23,8 @@ const { createPackageSource } = require('./packageSource.cjs');
 const FATAL_TIMEOUT_MS = 45 * 60_000; // the 1.14 generator (changes of 1-5 cards) takes ~15 min for the 14 squads
 /** The Best squads use a bigger pool and may repeat searches (one card per evo): much longer than the default squads. */
 const BEST_TIMEOUT_MS = 120 * 60_000;
+/** The SBC still without a solution: ~10 s each on one thread; a whole season (~200) takes ~12 min on 4 cores. */
+const SBC_TIMEOUT_MS = 90 * 60_000;
 const USER_AGENT = `${brand.productName.replace(/\s+/g, '')} (uso personal)`;
 
 const CORE_FILE = path.join(__dirname, '..', 'dist', 'updater.cjs');
@@ -60,6 +63,32 @@ function runFatalWorker(job, { personal = false, best = false, onEntry } = {}) {
   return promise;
 }
 const computeFatalSquads = (job) => runFatalWorker(job);
+
+/**
+ * The SBC solutions still missing (sbcPrecompute.cjs) on several worker threads (electron/fatalSquadsWorker.cjs, kind
+ * 'sbc'): one { sbcId } task per SBC, `onResult(task, entry)` as each one finishes. The promise has `cancel()`.
+ */
+function runSbcWorker(job, tasks, onResult) {
+  let cancel = () => undefined;
+  const promise = new Promise((resolve, reject) => {
+    const c = core();
+    const spawn = createNodeSpawn({ workerFile: unpacked(path.join(__dirname, 'fatalSquadsWorker.cjs')), coreFile: unpacked(CORE_FILE) })('sbc', job);
+    const run = c.runPool({ tasks, size: nodePoolSize(c), spawn, onResult });
+    let settled = false;
+    const finish = (fn, value) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      run.cancel();
+      fn(value);
+    };
+    const timer = setTimeout(() => finish(reject, new Error('tiempo agotado')), SBC_TIMEOUT_MS);
+    cancel = () => finish(reject, new Error('cancelado'));
+    run.promise.then(() => finish(resolve), (err) => finish(reject, err));
+  });
+  promise.cancel = () => cancel();
+  return promise;
+}
 const storeRoot = () => path.join(app.getPath('userData'), 'updates');
 
 /** BGRA bitmap (Windows) → RGBA. */
@@ -110,8 +139,11 @@ const logPackage = (pkg) => (pkg.status === 'installed'
   : pkg.status === 'failed' ? appendLog(`paquete | error | ${pkg.message}`) : Promise.resolve());
 const log = (result) => appendLog(`${result.status} | ${result.summary}${result.errors.length ? ` | ${result.errors.join(' ')}` : ''}${result.warnings.length ? ` | avisos: ${result.warnings.join(' ')}` : ''}`);
 
-/** `fatalCache` (fatalCacheStore) and `getUserData()` (user-data.json values) feed the precompute of the personal squads. */
-function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onFatalSettled = () => undefined }) {
+/**
+ * `fatalCache` (fatalCacheStore) and `getUserData()` (user-data.json values) feed the precompute of the personal squads.
+ * `onSbcSaved(status)`: the SBC solutions of the version in use were (re)written by the precompute (the page reloads them).
+ */
+function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onFatalSettled = () => undefined, onSbcSaved = () => undefined }) {
   const io = createIO(resourceRoot);
   // The default Fatal squads of a new version are computed AFTER it is in use (completeFatalSquads), never inside the
   // run: the new cards show at once. `fatalJob` = that background computation; the page waits for it (status.fatalPending).
@@ -149,6 +181,12 @@ function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onF
     core, runWorker: runFatalWorker, readData, store: io.store, activeVersion: () => overlay.version, upload: squads.upload, note: (text) => appendLog(`fatal | best: ${text}`),
     // The user's own squads of these data are Best candidates too (when they need no evolved card): seeds of the search.
     getSeedFiles: () => (fatalCache ? Object.values(fatalCache.load() ?? {}) : []),
+  });
+
+  const sbcSolutions = createSbcPrecompute({
+    core, runSolver: runSbcWorker, readData, readBundled: (file) => io.bundled.readJson(file), store: io.store,
+    activeVersion: () => overlay.version, note: (text) => appendLog(`sbc | ${text}`),
+    onSaved: async () => onSbcSaved(await status()),
   });
 
   async function status() {
@@ -225,7 +263,9 @@ function createUpdater(resourceRoot, { fatalCache, getUserData, getSyncCode, onF
     precomputePersonal: () => status().then(() => personalFatal.run()),
     /** The Best squads, after the data update (headless run and open app; see bestPrecompute.cjs and main.cjs). */
     precomputeBest: () => status().then(() => bestFatal.run()),
-    cancelPrecompute: () => { bestFatal.cancel(); personalFatal.cancel(); },
+    /** The SBC solutions still missing in the version in use (headless run and open app; see sbcPrecompute.cjs). */
+    precomputeSbc: () => status().then(() => sbcSolutions.run()),
+    cancelPrecompute: () => { sbcSolutions.cancel(); bestFatal.cancel(); personalFatal.cancel(); },
     async rollback() {
       await core().rollback(io);
       return status();

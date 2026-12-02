@@ -1,6 +1,6 @@
 import { changeSummary, diffBundles, titleCase, type Bundle } from './buildUpdate';
 import { fatalSquadsJobKey } from './fatalSquadsJob';
-import { isActive, newImages, readBundle, readState, runUpdate, saveResult, tryRead, type RunnerIO, type RunResult, type UpdateState } from './runner';
+import { carrySbcSolutions, isActive, newImages, readBundle, readState, runUpdate, saveResult, tryRead, type RunnerIO, type RunResult, type UpdateState } from './runner';
 
 /**
  * The signed data package made twice a day by the GitHub job (tools/daily, .github/workflows/daily-data.yml), installed
@@ -134,6 +134,8 @@ export async function installPackage(io: RunnerIO, pkg: DataPackage): Promise<Pa
     for (const [name, json] of data) {
       await io.store.writeJson(`${dir}/${name}`, name === 'first_seen.json' ? mergeFirstSeen(json, inUseFirstSeen) : json);
     }
+    // A package without SBC solutions (an older or partial job run) keeps the frozen ones in use.
+    if (!data.has('sbc_solutions.json')) await carrySbcSolutions(io, dir, active ? state.current : null);
     for (const [path, bytes] of images) await io.store.writeBytes(path, bytes);
 
     const warnings: string[] = [];
