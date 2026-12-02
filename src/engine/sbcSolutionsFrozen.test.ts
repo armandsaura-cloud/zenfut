@@ -118,6 +118,11 @@ describe('frozen SBC solutions: what the daily job keeps and what it solves', ()
     expect(plan.entries.get(smallA.id)).toEqual(entryA);
   });
 
+  it('an SBC that had no squad on its first day is tried again (only a found squad is frozen)', () => {
+    const empty: SbcSolutionEntry = { ...entryA, result: { ...entryA.result, solutions: [] } };
+    expect(planSbcReuse([fileOf([[smallA.id, empty]])], players, formations, [smallA], TODAY).pending).toEqual([smallA.id]);
+  });
+
   it('a frozen entry with a card that no longer exists is solved again', () => {
     const gone = new Set(entryB.result.solutions[0].ids.slice(0, 1));
     const plan = planSbcReuse([fileOf([[smallB.id, entryB]])], players.filter((p) => !gone.has(p.id)), formations, [smallB], TODAY);

@@ -169,8 +169,8 @@ export interface SbcReusePlan {
 
 /**
  * The daily job's choice for every SBC: keep the stored squad or solve it now. `files` are earlier sbc_solutions.json
- * contents (unvalidated), newest first; the first usable entry of an SBC wins. Usable = a frozen entry of the same
- * definition whose cards all still exist, or a legacy entry whose full key still matches today's inputs (then it is
+ * contents (unvalidated), newest first; the first usable entry of an SBC wins. Usable = an entry with at least one squad
+ * and: a frozen entry of the same definition whose cards all still exist, or a legacy entry whose full key still matches today's inputs (then it is
  * upgraded to a frozen one dated `today`, keeping its squad). Never solves anything.
  */
 export function planSbcReuse(
@@ -186,7 +186,8 @@ export function planSbcReuse(
     let kept: SbcSolutionEntry | null = null;
     for (const file of files) {
       const entry = entryOf(file, sbc);
-      if (!entry || !cardsExist(entry.result, byId)) continue;
+      // A day without any squad is not a solution to freeze: it is tried again until one is found (then it stays).
+      if (!entry || !cardsExist(entry.result, byId) || !(entry.result.solutions?.length > 0)) continue;
       if (typeof entry.defKey === 'string') {
         if (entry.defKey === defKey) { kept = entry; break; }
         continue;
