@@ -3,6 +3,9 @@
  * Decides, after the data (and automatic Fatal squads) phases, what the rest of the CI run has to do, without computing the
  * heavy parts: does the version in use need new Best squads / SBC solutions, and is there anything to publish at all?
  * Cheap cases are settled here (a Best file carried over from the previous version, SBC solutions that are all reusable).
+ * SBC solutions are frozen (lib/sbc.cjs): need_sbc is true only when some SBC has no usable stored solution (a new SBC, a
+ * changed definition, a stored card gone, no earlier file), never just because new cards came out. --force (the manual
+ * workflow input force_all) is the explicit way to re-solve every SBC.
  * Writes <out>/plan.json and, when GITHUB_OUTPUT is set, the lines: version, publish, need_best, need_sbc.
  */
 const fs = require('node:fs');
@@ -32,9 +35,10 @@ async function settle({ io, dir, previousDir, force }) {
   plan.sbcTotal = sbc.sbcs.length;
   plan.sbcPending = sbc.pending.length;
   if (sbc.pending.length) {
-    plan.needSbc = true;
+    plan.needSbc = true; // a new or changed SBC (or no earlier file): the sbc job solves only those
   } else {
-    // Everything has a stored solution: writing the file is instant (and it may differ, e.g. an SBC that is gone).
+    // Everything has a stored solution: writing the file is instant (and it may differ, e.g. an SBC that is gone or a
+    // legacy entry upgraded to a frozen one).
     const before = JSON.stringify(await io.store.readJson(`${dir}/sbc_solutions.json`));
     await computeSbc({ io, dir, previousDir, jobs: 1, force: false, log });
     if (JSON.stringify(await io.store.readJson(`${dir}/sbc_solutions.json`)) !== before) plan.touched = true;

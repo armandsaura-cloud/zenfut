@@ -7,7 +7,7 @@
  *
  * Phases (all by default, in this order): data = runUpdate (new version folder under <state>/versions/); fatal = the 14
  * default Fatal squads of that version; best = the 14 Best squads (a subset or shard writes `<out>/fatal_best.shard-*.json`
- * and `merge` joins them); sbc = every SBC solved (sbc_solutions.json, unchanged SBCs reused). Results live in the version
+ * and `merge` joins them); sbc = sbc_solutions.json (frozen solutions: only new or changed SBCs are solved; --force re-solves all). Results live in the version
  * folder, next to the data, ready for tools/daily/package.cjs. `<out>/run.json` has the status and the timings.
  * Needs dist/updater.cjs and dist/daily.cjs (npm run build:updater). --jobs defaults to cores - 1.
  */

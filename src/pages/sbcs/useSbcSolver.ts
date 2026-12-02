@@ -16,11 +16,11 @@ const START_DELAY_MS = 200;
 
 /**
  * Solves the selected SBC in a Web Worker, unless the data package already brings its solution (sbc_solutions.json,
- * computed by the GitHub job with the same solver and accepted only when its key matches these cards and this SBC).
+ * computed once per SBC by the GitHub job and then frozen: accepted while this SBC definition is the same, see sbcSolutions.ts).
  * Results are cached per SBC for the session (the solver is deterministic); selecting another SBC terminates the running worker. While `active` is false (page
  * hidden) nothing new starts and the last state is kept.
  */
-/** The stored solution of this SBC for exactly these inputs, or null (missing, other cards, other solver). */
+/** The stored (frozen) solution of this SBC, or null (missing, changed SBC definition, a stored card gone). */
 function precomputed(data: DataBundle, sbc: Sbc): SbcSolveResult | null {
   if (!data.sbcSolutions) return null;
   try {

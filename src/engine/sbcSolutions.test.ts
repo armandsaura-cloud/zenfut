@@ -59,8 +59,9 @@ describe('sbc solutions file', () => {
     expect(sbcInputKey(changed, formations, smallB)).not.toBe(key);
   });
 
-  it('lookup returns the stored result only for a matching file, key and options', () => {
-    const entries = new Map([[smallA.id, solveSbcEntry(players, formations, smallA)]]);
+  it('lookup of a legacy entry (no definition key) returns it only for a matching file, key and options', () => {
+    const { key, result } = solveSbcEntry(players, formations, smallA);
+    const entries = new Map([[smallA.id, { key, result }]]);
     const file = buildSolutionsFile(entries);
     expect(lookupSbcSolution(file, players, formations, smallA)).toEqual(entries.get(smallA.id)?.result);
     expect(lookupSbcSolution(file, players, formations, smallB)).toBeNull(); // not in the file

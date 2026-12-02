@@ -16,8 +16,10 @@ on:
         description: 'Crear una versión de datos nueva aunque el servidor no tenga novedades'
         type: boolean
         default: false
+      # SBC solutions are frozen: each SBC is solved once, with the cards of the day it appears, and keeps that squad
+      # unless its definition changes. force_all is the only way to re-solve (and re-freeze) every SBC with today's cards.
       force_all:
-        description: 'Recalcular todo (datos, plantillas Fatal y Best, SBC)'
+        description: 'Recalcular todo (datos, plantillas Fatal y Best, SBC; las soluciones SBC fijadas se recalculan con las cartas de hoy)'
         type: boolean
         default: false
 

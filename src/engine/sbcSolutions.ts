@@ -5,9 +5,14 @@ import { DEFAULT_ITERATIONS, DEFAULT_SEED, solveSbc, type SbcSolution, type SbcS
 
 /**
  * Precomputed SBC solutions (sbc_solutions.json, made by the daily job tools/daily and shipped in the data package).
- * The solver is deterministic (fixed seed), so the app can use a stored result instead of searching, as long as the
- * stored key equals the key of its own inputs (sbcInputKey).
- * BUMP SBC_SOLVER_VERSION whenever the solver (sbcSolver.ts and what it uses) changes what it returns for the same input.
+ *
+ * Solutions are FROZEN: each SBC is solved once, with the cards that exist the day it is first solved, and that stored
+ * squad is kept from then on, even when new cards come out or the solver changes. An entry is tied to the SBC definition
+ * only (sbcDefinitionKey: id, formation, description, conditions, slots); a changed definition makes the old squad
+ * meaningless, so only then is the SBC solved again. The full input key (sbcInputKey, which also covers the card pool and
+ * the solver) is still written in every entry because app 1.31 and older accept an entry only on that key.
+ * BUMP SBC_SOLVER_VERSION whenever the solver (sbcSolver.ts and what it uses) changes what it returns for the same input:
+ * it applies to SBC solved after the bump; frozen entries keep the squad of the solver that made them.
  */
 export const SBC_SOLVER_VERSION = 1;
 /** Layout version of the file itself. */
@@ -18,9 +23,20 @@ export interface StoredSbcSolution {
   ids: string[]; chemistry: number; rating: number; cost: number; kind: SolutionKind; pool: string; reused: number;
 }
 export interface StoredSbcResult { slots: string[]; solutions: StoredSbcSolution[]; message: string | null; unmet: ConditionGap[] }
-export interface SbcSolutionEntry { key: string; result: StoredSbcResult }
+export interface SbcSolutionEntry {
+  /** Full input key at solve time (definition + card pool + solver); the only check of app 1.31 and older. */
+  key: string;
+  /** Definition key (sbcDefinitionKey). Present = frozen entry, valid while the SBC definition is unchanged. */
+  defKey?: string;
+  /** Solver version that made the squad. */
+  solverVersion?: number;
+  /** Day (YYYY-MM-DD, UTC) the squad was solved, or upgraded from a legacy entry. */
+  solvedAt?: string;
+  result: StoredSbcResult;
+}
 export interface SbcSolutionsFile {
   fileVersion: number;
+  /** Solver of the run that wrote the file (frozen entries may come from older ones, see SbcSolutionEntry.solverVersion). */
   solverVersion: number;
   seed: number;
   iterations: number;
@@ -40,17 +56,25 @@ export const sbcPool = (players: readonly Player[], sbc: Sbc): Player[] => playe
 export interface SbcSolveOptions { seed: number; iterations: number }
 export const DEFAULT_SBC_OPTIONS: SbcSolveOptions = { seed: DEFAULT_SEED, iterations: DEFAULT_ITERATIONS };
 
+const hash = (text: string): string => `${fnv(text, 0x811c9dc5).toString(16)}${fnv(text, 0x01000193).toString(16)}`;
+/** The SBC fields the solver reads (not the name, badge or rewards, which change without affecting the result) and its slots. */
+const definitionText = (sbc: Sbc, formations: readonly Formation[]): string =>
+  `${JSON.stringify([sbc.id, sbc.formation, sbc.desc, sbc.conditions])}|${JSON.stringify(slotsFor(sbc, formations))}`;
+
+/** Fingerprint of the SBC definition alone (no cards, no solver): what a frozen entry stays valid for. */
+export function sbcDefinitionKey(sbc: Sbc, formations: readonly Formation[]): string {
+  return `def-${hash(definitionText(sbc, formations))}`;
+}
+
 /**
- * Fingerprint of everything one SBC solution depends on: solver version, options, the SBC fields the solver reads (id,
- * formation, description for the squad size, conditions; not the name, badge or rewards, which change without affecting
- * the result), its slots and its card pool.
+ * Fingerprint of everything one SBC solution depends on: solver version, options, the SBC definition and its card pool.
  */
 export function sbcInputKey(
   players: readonly Player[], formations: readonly Formation[], sbc: Sbc, options: SbcSolveOptions = DEFAULT_SBC_OPTIONS,
 ): string {
   const pool = sbcPool(players, sbc);
-  const text = `${SBC_SOLVER_VERSION}|${options.seed}|${options.iterations}|${JSON.stringify([sbc.id, sbc.formation, sbc.desc, sbc.conditions])}|${JSON.stringify(slotsFor(sbc, formations))}|${JSON.stringify(pool)}`;
-  return `sbc${SBC_SOLVER_VERSION}-${fnv(text, 0x811c9dc5).toString(16)}${fnv(text, 0x01000193).toString(16)}-${pool.length}`;
+  const text = `${SBC_SOLVER_VERSION}|${options.seed}|${options.iterations}|${definitionText(sbc, formations)}|${JSON.stringify(pool)}`;
+  return `sbc${SBC_SOLVER_VERSION}-${hash(text)}-${pool.length}`;
 }
 
 export function toStoredResult(result: SbcSolveResult): StoredSbcResult {
@@ -73,12 +97,19 @@ export function fromStoredResult(stored: StoredSbcResult, byId: ReadonlyMap<stri
   return { slots: stored.slots, solutions, message: stored.message, unmet: stored.unmet };
 }
 
-/** Solves one SBC the way the SBC page does (default seed and iterations) and returns the entry to store. */
+/** Today as YYYY-MM-DD (UTC). */
+export const todayUtc = (): string => new Date().toISOString().slice(0, 10);
+
+/** Solves one SBC the way the SBC page does (default seed and iterations) and returns the frozen entry to store. */
 export function solveSbcEntry(
   players: readonly Player[], formations: readonly Formation[], sbc: Sbc, options: SbcSolveOptions = DEFAULT_SBC_OPTIONS,
+  solvedAt: string = todayUtc(),
 ): SbcSolutionEntry {
   const result = solveSbc(sbcPool(players, sbc), formations, sbc, options);
-  return { key: sbcInputKey(players, formations, sbc, options), result: toStoredResult(result) };
+  return {
+    key: sbcInputKey(players, formations, sbc, options), defKey: sbcDefinitionKey(sbc, formations), solverVersion: SBC_SOLVER_VERSION,
+    solvedAt, result: toStoredResult(result),
+  };
 }
 
 /** The file from per-SBC entries (ids in numeric order, so the same data always gives the same bytes). */
@@ -90,16 +121,85 @@ export function buildSolutionsFile(entries: ReadonlyMap<number, SbcSolutionEntry
   };
 }
 
-/** The stored result for this SBC when the file is of this solver and its key matches the inputs in hand; else null. */
+/** The entry of this SBC in an unvalidated file of this layout, or null. */
+function entryOf(file: unknown, sbc: Sbc): SbcSolutionEntry | null {
+  const f = file as Partial<SbcSolutionsFile> | null;
+  if (!f || typeof f !== 'object' || f.fileVersion !== SBC_SOLUTIONS_FILE_VERSION) return null;
+  const entry = f.entries?.[String(sbc.id)];
+  return entry && typeof entry === 'object' ? entry : null;
+}
+
+/** A legacy entry (no defKey) counts only for the solver and options of today: the old full-key rule. */
+function legacyFileMatches(file: unknown, options: SbcSolveOptions): boolean {
+  const f = file as SbcSolutionsFile;
+  return f.solverVersion === SBC_SOLVER_VERSION && f.seed === options.seed && f.iterations === options.iterations;
+}
+
+/**
+ * The stored result for this SBC, or null. A frozen entry (with defKey) counts while the SBC definition is the same,
+ * whatever the cards, solver version or options; a legacy entry only when its full key matches the inputs in hand.
+ * The caller still needs every stored card (fromStoredResult gives null otherwise, and the page solves as usual).
+ */
 export function lookupSbcSolution(
   file: unknown, players: readonly Player[], formations: readonly Formation[], sbc: Sbc, options: SbcSolveOptions = DEFAULT_SBC_OPTIONS,
 ): StoredSbcResult | null {
-  const f = file as SbcSolutionsFile | null;
-  if (!f || typeof f !== 'object' || f.fileVersion !== SBC_SOLUTIONS_FILE_VERSION || f.solverVersion !== SBC_SOLVER_VERSION) return null;
-  if (f.seed !== options.seed || f.iterations !== options.iterations) return null;
-  const entry = f.entries?.[String(sbc.id)];
-  if (!entry || typeof entry.key !== 'string') return null;
+  const entry = entryOf(file, sbc);
+  if (!entry) return null;
+  if (typeof entry.defKey === 'string') return entry.defKey === sbcDefinitionKey(sbc, formations) ? entry.result : null;
+  if (!legacyFileMatches(file, options) || typeof entry.key !== 'string') return null;
   // The key ends in the pool size: a different pool is told apart without hashing every card (the UI thread pays this).
   if (!entry.key.endsWith(`-${sbcPool(players, sbc).length}`)) return null;
   return entry.key === sbcInputKey(players, formations, sbc, options) ? entry.result : null;
+}
+
+/** True when the stored result is well formed and every card of it is still in the data. */
+function cardsExist(result: unknown, byId: ReadonlyMap<string, Player>): boolean {
+  const solutions = (result as StoredSbcResult | null)?.solutions;
+  return Array.isArray(solutions) && solutions.every((s) => Array.isArray(s?.ids) && s.ids.every((id) => byId.has(id)));
+}
+
+export interface SbcReusePlan {
+  /** SBC id -> entry to keep (frozen as it was, or a legacy entry upgraded to frozen). */
+  entries: Map<number, SbcSolutionEntry>;
+  /** SBC ids to solve now with today's cards (new SBC, changed definition, missing card, no usable entry). */
+  pending: number[];
+  /** How many of `entries` are legacy entries upgraded without solving. */
+  upgraded: number;
+}
+
+/**
+ * The daily job's choice for every SBC: keep the stored squad or solve it now. `files` are earlier sbc_solutions.json
+ * contents (unvalidated), newest first; the first usable entry of an SBC wins. Usable = a frozen entry of the same
+ * definition whose cards all still exist, or a legacy entry whose full key still matches today's inputs (then it is
+ * upgraded to a frozen one dated `today`, keeping its squad). Never solves anything.
+ */
+export function planSbcReuse(
+  files: readonly unknown[], players: readonly Player[], formations: readonly Formation[], sbcs: readonly Sbc[], today: string,
+): SbcReusePlan {
+  const byId = new Map(players.map((p) => [p.id, p]));
+  const entries = new Map<number, SbcSolutionEntry>();
+  const pending: number[] = [];
+  let upgraded = 0;
+  for (const sbc of sbcs) {
+    const defKey = sbcDefinitionKey(sbc, formations);
+    let fullKey: string | null = null; // costly (hashes the pool): only for legacy entries
+    let kept: SbcSolutionEntry | null = null;
+    for (const file of files) {
+      const entry = entryOf(file, sbc);
+      if (!entry || !cardsExist(entry.result, byId)) continue;
+      if (typeof entry.defKey === 'string') {
+        if (entry.defKey === defKey) { kept = entry; break; }
+        continue;
+      }
+      fullKey ??= sbcInputKey(players, formations, sbc);
+      if (legacyFileMatches(file, DEFAULT_SBC_OPTIONS) && entry.key === fullKey) {
+        kept = { key: entry.key, defKey, solverVersion: SBC_SOLVER_VERSION, solvedAt: today, result: entry.result };
+        upgraded += 1;
+        break;
+      }
+    }
+    if (kept) entries.set(sbc.id, kept);
+    else pending.push(sbc.id);
+  }
+  return { entries, pending, upgraded };
 }
