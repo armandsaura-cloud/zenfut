@@ -16,7 +16,8 @@ module.exports = {
   productName: brand.productName,
   // The packaged package.json keeps productName: Electron derives the userData folder from it.
   extraMetadata: { productName: brand.productName },
-  copyright: 'Uso personal',
+  // Shown in the Windows file properties of the installer and the app's .exe.
+  copyright: '© 2026 ZENFUT',
   directories: {
     output: 'release',
     buildResources: 'build',

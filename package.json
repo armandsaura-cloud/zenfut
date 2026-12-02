@@ -4,6 +4,7 @@
   "private": true,
   "description": "Offline companion app (ZENFUT)",
   "author": "ZENFUT",
+  "license": "UNLICENSED",
   "main": "electron/main.cjs",
   "engines": {
     "node": ">=22.12"
