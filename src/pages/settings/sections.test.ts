@@ -5,17 +5,21 @@ import { MAIN_PAGES, PAGES, PINNED_PAGES } from '../registry';
 const ids = (env: { desktop: boolean; sync: boolean }) => visibleSettingsSections(env).map((s) => s.id);
 
 describe('settings sections', () => {
-  it('shows updates, sync and about in the desktop app with sync', () => {
-    expect(ids({ desktop: true, sync: true })).toEqual(['updates', 'sync', 'about']);
+  it('shows appearance, updates, sync and about in the desktop app with sync', () => {
+    expect(ids({ desktop: true, sync: true })).toEqual(['appearance', 'updates', 'sync', 'about']);
   });
 
-  it('hides the data updates in the web build (desktop only) but keeps sync and about', () => {
-    expect(ids({ desktop: false, sync: true })).toEqual(['sync', 'about']);
+  it('hides the data updates in the web build (desktop only) but keeps appearance, sync and about', () => {
+    expect(ids({ desktop: false, sync: true })).toEqual(['appearance', 'sync', 'about']);
   });
 
-  it('hides sync where it does not exist and always keeps about', () => {
-    expect(ids({ desktop: true, sync: false })).toEqual(['updates', 'about']);
-    expect(ids({ desktop: false, sync: false })).toEqual(['about']);
+  it('hides sync where it does not exist and always keeps appearance and about', () => {
+    expect(ids({ desktop: true, sync: false })).toEqual(['appearance', 'updates', 'about']);
+    expect(ids({ desktop: false, sync: false })).toEqual(['appearance', 'about']);
+  });
+
+  it('puts the theme picker (Apariencia) first', () => {
+    expect(SETTINGS_SECTIONS[0]).toMatchObject({ id: 'appearance', title: 'Apariencia' });
   });
 
   it('has unique ids and a title for every block', () => {

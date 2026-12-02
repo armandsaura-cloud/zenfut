@@ -1,8 +1,8 @@
 /**
- * The blocks of the Configuración page, in display order. A new block (Apariencia, Idioma…) is one entry here plus its
+ * The blocks of the Configuración page, in display order. A new block (Idioma…) is one entry here plus its
  * component in SettingsPage's SECTION_VIEWS; `shows` decides where it exists (desktop app, web build, sync available).
  */
-export type SettingsSectionId = 'updates' | 'sync' | 'about';
+export type SettingsSectionId = 'appearance' | 'updates' | 'sync' | 'about';
 
 export interface SettingsEnv {
   /** Running inside the desktop app (the Electron bridge exists): data updates, version. */
@@ -21,6 +21,7 @@ export interface SettingsSectionDef {
 }
 
 export const SETTINGS_SECTIONS: readonly SettingsSectionDef[] = [
+  { id: 'appearance', title: 'Apariencia', kicker: 'TEMA', shows: () => true },
   { id: 'updates', title: 'Actualizaciones', kicker: 'DATOS', shows: (env) => env.desktop },
   { id: 'sync', title: 'Sincronización', kicker: 'NUBE', shows: (env) => env.sync },
   { id: 'about', title: 'Acerca de', kicker: 'INFORMACIÓN', shows: () => true },

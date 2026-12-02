@@ -5,6 +5,7 @@ import { visibleSettingsSections, type SettingsSectionDef, type SettingsSectionI
 import { UpdatesSection, type UpdateControls } from './settings/UpdatesSection';
 import { SyncSection } from './settings/SyncSection';
 import { AboutSection } from './settings/AboutSection';
+import { AppearanceSection } from './settings/AppearanceSection';
 import './settings/settings.css';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 
 /** The body of each block. A new block = an entry in sections.ts plus its view here. */
 const SECTION_VIEWS: Record<SettingsSectionId, (props: Props) => ReactNode> = {
+  appearance: () => <AppearanceSection />,
   updates: ({ updates }) => <UpdatesSection {...updates} />,
   sync: () => <SyncSection />,
   about: () => <AboutSection />,

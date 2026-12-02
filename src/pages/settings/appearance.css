@@ -1,0 +1,79 @@
+/* ---- Configuración > Apariencia: theme picker. The tiles and the stage use the ACTIVE theme; each .tm mock carries its
+   own data-theme, so its tokens (themes.css) only apply inside it. Mock sizes are in em: one font-size scales it all. ---- */
+
+.theme-stage { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.theme-stage-kicker { margin: 0; color: var(--neon-text); font-size: 10px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+.theme-stage-name { margin: 3px 0 0; font-size: 22px; }
+.theme-stage-mood { margin: 3px 0 0; color: var(--text-2); font-size: 13px; }
+.theme-stage .updates-actions { margin-bottom: 0; }
+
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.theme-tile {
+  position: relative; display: grid; gap: 8px; padding: 8px 8px 10px; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(var(--well-2-rgb), .55);
+  color: var(--text); text-align: left; cursor: pointer;
+  transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);
+}
+.theme-tile:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.theme-tile.on { border-color: var(--neon); background: var(--neon-soft); box-shadow: var(--glow); }
+.theme-tile:focus-visible { outline: 2px solid var(--neon-text); outline-offset: 2px; }
+.theme-tile-text { display: grid; gap: 2px; min-width: 0; }
+.theme-tile-name { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-tile-mood { color: var(--text-3); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme-tile-badge {
+  position: absolute; top: 13px; right: 13px; padding: 1px 7px; border-radius: 999px;
+  background: var(--neon); color: var(--on-neon); font-size: 10px; font-weight: 800; letter-spacing: .04em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-tile { transition: none; }
+  .theme-tile:hover { transform: none; }
+}
+@media (max-width: 900px) { .theme-stage { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- The mock app (ThemeMock.tsx). ---- */
+.tm {
+  display: grid; grid-template-columns: 26% minmax(0, 1fr); grid-template-rows: 2.6em minmax(0, 1fr);
+  width: 100%; aspect-ratio: 16 / 9.5; overflow: hidden; border: 1px solid var(--line); border-radius: 1.2em;
+  background: radial-gradient(120% 80% at 75% -10%, rgba(var(--neon-2-rgb), .22), transparent 60%), var(--bg-0);
+  color: var(--text); font-size: 4.4px; line-height: 1.2; text-align: left; pointer-events: none;
+}
+.tm--large { grid-template-columns: 30% minmax(0, 1fr); font-size: 10px; border-radius: .9em; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+/* Zero-specificity default: every part is a block unless its own class says flex / grid. */
+:where(.tm) span { display: block; }
+.tm-bar {
+  grid-column: 1 / -1; display: flex; align-items: center; padding: 0 1em;
+  background: linear-gradient(180deg, rgba(var(--raised-2-rgb), .95), rgba(var(--well-rgb), .9)); border-bottom: 1px solid var(--line);
+}
+.tm-wordmark { width: 7em; height: .9em; border-radius: .45em; background: linear-gradient(90deg, var(--neon-light), var(--neon), var(--neon-2)); }
+.tm--large .tm-wordmark {
+  width: auto; height: auto; border-radius: 0; font-size: 1.1em; font-weight: 800; letter-spacing: .02em;
+  background: linear-gradient(180deg, var(--neon-light) 0%, var(--neon) 48%, var(--neon-2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tm-side {
+  display: grid; align-content: start; gap: .5em; padding: 1em .7em; min-width: 0;
+  background: linear-gradient(180deg, rgba(var(--raised-rgb), .85), rgba(var(--bg-1-rgb), .85)); border-right: 1px solid var(--line);
+}
+.tm-nav { display: flex; align-items: center; gap: .7em; padding: .5em .6em; min-width: 0; border: 1px solid transparent; border-radius: .6em; color: var(--text-2); }
+.tm-nav.on { border-color: var(--line-strong); background: var(--neon-soft); box-shadow: var(--glow); color: var(--text); }
+.tm-tile { flex: none; width: 2.2em; height: 2.2em; border-radius: .7em; background: linear-gradient(160deg, var(--tile-hi), var(--tile-lo)); box-shadow: inset 0 0 0 .25em var(--tile-face-lo); }
+.tm-nav.on .tm-tile { box-shadow: inset 0 0 0 .25em var(--tile-face-lo), 0 0 0 1px rgba(var(--neon-rgb), .55), 0 0 1.2em rgba(var(--neon-rgb), .45); }
+.tm-line { flex: 1; height: .7em; border-radius: .4em; background: var(--text-3); }
+.tm-nav.on .tm-line { background: var(--text); }
+.tm-nav-label { min-width: 0; overflow: hidden; font-size: 1.05em; white-space: nowrap; text-overflow: ellipsis; }
+.tm-main { min-width: 0; padding: 1.4em; }
+.tm-panel { display: grid; gap: .8em; padding: 1.4em 1.6em; border: 1px solid var(--line); border-radius: 1em; background: var(--surface); }
+.tm-kicker { width: 6em; height: .7em; border-radius: .35em; background: var(--neon-text); }
+.tm-heading { width: 14em; height: 1.4em; border-radius: .5em; background: var(--text); }
+.tm-line--copy { flex: none; width: 85%; background: var(--text-2); }
+.tm--large .tm-kicker, .tm--large .tm-heading { width: auto; height: auto; border-radius: 0; background: none; }
+.tm--large .tm-kicker { color: var(--neon-text); font-size: .8em; font-weight: 750; letter-spacing: .14em; }
+.tm--large .tm-heading { color: var(--text); font-size: 1.6em; font-weight: 700; font-style: var(--title-style); letter-spacing: var(--tracking-title); }
+.tm-copy { color: var(--text-2); font-size: 1.05em; line-height: 1.4; }
+.tm-row { display: flex; align-items: center; gap: .8em; margin-top: .3em; }
+.tm-btn {
+  display: grid; place-items: center; min-width: 7em; height: 2.6em; padding: 0 1em; border-radius: .6em;
+  border: 1px solid rgba(var(--neon-rgb), .55); background: var(--neon-soft); color: var(--neon-text); font-weight: 650;
+}
+.tm-btn--solid { border-color: transparent; background: var(--neon); color: var(--on-neon); box-shadow: var(--glow); }
+.tm-switch { position: relative; flex: none; width: 4.2em; height: 2.4em; margin-left: auto; border: 1px solid var(--line-strong); border-radius: 99em; background: var(--neon-soft); }
+.tm-switch i { position: absolute; top: .3em; right: .3em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--neon); box-shadow: 0 0 .9em var(--neon); }
